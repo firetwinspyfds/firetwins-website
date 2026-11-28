@@ -357,7 +357,9 @@ add("about.html", "About",
     <li><strong>Published validation.</strong> We test our tools against the FDS validation suite and publish the outcome, including the differences.</li>
     <li><strong>Honest limits.</strong> Results are engineering aids. They need review by a qualified engineer.</li>
   </ul>
-  <!-- OWNER: add a short, factual biography and background here before launch. -->
+  <h2>Who we are</h2>
+  <p>Background of the team: to be added.</p>
+  <!-- OWNER: replace the line above with a short, factual biography and background before launch. -->
   <h2>Get in touch</h2>
   <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </section>
