@@ -32,13 +32,13 @@ NAV = [("index.html", "Home"), ("services.html", "Services"), ("validation.html"
 CASES = {
     "aalto": dict(name="Aalto Woods", folder="aalto", page="aalto.html",
                   blurb="Wood combustion cases from the FDS validation suite: spruce and pine, flaming and smouldering, with and without nitrogen, plus two room-corner cases.",
-                  hasl2="One case (spruce, flaming, 25 kW/m²)"),
+                  hasl2="1 of 16 (spruce, flaming, 25 kW/m²)"),
     "arup": dict(name="ARUP Tunnel", folder="arup", page="arup.html",
                  blurb="A tunnel fire case from the FDS validation suite.", hasl2=False),
     "atf": dict(name="ATF Corridors", folder="atf_corridors", page="atf-corridors.html",
                 blurb="Corridor fire cases at 50, 100, 240, 250 and 500 kW and a mixed-power case.", hasl2=False),
     "disp": dict(name="Atmospheric Dispersion", folder="atmospheric_dispersion", page="atmospheric-dispersion.html",
-                 blurb="Three plume-rise cases from the FDS validation suite.", hasl2="Two of three cases"),
+                 blurb="Three plume-rise cases from the FDS validation suite.", hasl2="2 of 3 (third in progress)"),
 }
 
 
@@ -215,7 +215,7 @@ rows = ""
 for c in CASES.values():
     n, k = case_counts(c["folder"])
     rows += (f'<tr><td><a href="{{ROOT}}validation/{c["page"]}">{c["name"]}</a></td><td>{n}</td><td>{k} of {n}</td>'
-             f'<td>{("Yes" if c["hasl2"] is True else c["hasl2"]) if c["hasl2"] else "Not yet published"}</td></tr>')
+             f'<td>{c["hasl2"] if c["hasl2"] else f"0 of {n} (not yet published)"}</td></tr>')
 add("validation.html", "Validation",
     "Open validation cases from the FDS validation suite: input reproduction and results comparison, with downloadable files.",
     f"""
@@ -231,7 +231,7 @@ add("validation.html", "Validation",
   </div>
   <h2>The cases</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Case</th><th>Input files compared</th><th>No real difference</th><th>Results comparison</th></tr></thead>
+    <thead><tr><th>Case</th><th>Input files compared</th><th>No real difference</th><th>Cases with a results comparison</th></tr></thead>
     <tbody>{rows}</tbody>
   </table></div>
   <p class="small">Reference inputs: the Validation folder of the FDS repository (firemodels/fds). Results use FDS {FDS_VERSION}.</p>
