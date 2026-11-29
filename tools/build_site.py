@@ -32,7 +32,7 @@ NAV = [("index.html", "Home"), ("services.html", "Services"), ("validation.html"
 CASES = {
     "aalto": dict(name="Aalto Woods", folder="aalto", page="aalto.html",
                   blurb="Wood combustion cases from the FDS validation suite: spruce and pine, flaming and smouldering, with and without nitrogen, plus two room-corner cases.",
-                  hasl2=True),
+                  hasl2="One case (spruce, flaming, 25 kW/m²)"),
     "arup": dict(name="ARUP Tunnel", folder="arup", page="arup.html",
                  blurb="A tunnel fire case from the FDS validation suite.", hasl2=False),
     "atf": dict(name="ATF Corridors", folder="atf_corridors", page="atf-corridors.html",
