@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atmospheric Dispersion validation | FireTwins</title>
-<meta name="description" content="Atmospheric Dispersion: FireTwins input reproduction against the official FDS validation inputs.">
+<meta name="description" content="Atmospheric Dispersion: FireTwins input reproduction against the official FDS validation inputs and results comparison.">
 <link rel="canonical" href="https://www.fire-twins.com/validation/atmospheric-dispersion.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FireTwins">
 <meta property="og:title" content="Atmospheric Dispersion validation | FireTwins">
-<meta property="og:description" content="Atmospheric Dispersion: FireTwins input reproduction against the official FDS validation inputs.">
+<meta property="og:description" content="Atmospheric Dispersion: FireTwins input reproduction against the official FDS validation inputs and results comparison.">
 <meta property="og:url" content="https://www.fire-twins.com/validation/atmospheric-dispersion.html">
 <meta property="og:image" content="https://www.fire-twins.com/assets/media/hero-couch-fire-poster.jpg">
 <meta name="theme-color" content="#0f2742">
@@ -41,8 +41,21 @@
     <li><a href="../validation/files/atmospheric_dispersion/diff_report.md">Comparison report (text)</a></li>
   </ul>
   
-<h2>Level 2: results comparison</h2>
-<p>Not yet published for this case. Until the run has been completed and reviewed, this page claims Level 1 only.</p>
+<h2>Level 2: results comparison (two of three cases)</h2>
+<p>A 75 m stack emits SO<sub>2</sub> with hot air into a 5 m/s wind in a stably stratified atmosphere. The plume height is the height of the peak SO<sub>2</sub> concentration far downwind (1800 m). FDS 6.10.1 ran the input built in FireTwins for 900 s. The reference is the empirical plume-rise correlation of Stull, as used in the NIST validation guide (section 15.3). Each case is a single run on a 12-mesh model of about 1.5 million cells.</p>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Temperature gradient</th><th>Correlation</th><th>FDS mean, 400 to 900 s</th><th>FDS range</th><th>Difference of the mean</th></tr></thead><tbody>
+<tr><td>plume_rise_1</td><td>-4.8 K/km</td><td>290 m</td><td>332 m</td><td>212 to 412 m</td><td>+15 %</td></tr>
+<tr><td>plume_rise_2</td><td>-8.8 K/km</td><td>443 m</td><td>419 m</td><td>244 to 652 m</td><td>-5 %</td></tr>
+<tr><td>plume_rise_3</td><td>+5.2 K/km</td><td>224 m</td><td colspan="3">Run in progress. Not yet published.</td></tr>
+</tbody></table></div>
+<h3>Plume height over time</h3>
+<figure class="plot"><img src="../assets/img/plume_rise_1_height.png" width="1040" height="546" loading="lazy" alt="Case 1: plume height over 900 s, the FDS value fluctuates between about 210 and 410 m around a mean of 332 m, above the correlation value of 290 m."><figcaption>Case 1. The shaded part (400 to 900 s) is the averaging window. Before about 340 s the plume has not yet reached the measuring position.</figcaption></figure>
+<figure class="plot"><img src="../assets/img/plume_rise_2_height.png" width="1040" height="546" loading="lazy" alt="Case 2: plume height over 900 s, the FDS value fluctuates between about 245 and 650 m around a mean of 419 m, close to the correlation value of 443 m."><figcaption>Case 2. The measured height jumps between about 245 and 650 m.</figcaption></figure>
+<h3>Contours on the centre plane at 900 s</h3>
+<figure class="plot"><img src="../assets/img/plume_rise_1_so2.png" width="1300" height="572" loading="lazy" alt="Case 1: SO2 mass fraction on the centre plane, the plume rises from the 75 m stack and spreads downwind between about 100 and 400 m height."><figcaption>Case 1: SO<sub>2</sub> mass fraction (logarithmic scale). The dashed line is the correlation height.</figcaption></figure>
+<figure class="plot"><img src="../assets/img/plume_rise_2_so2.png" width="1300" height="572" loading="lazy" alt="Case 2: SO2 mass fraction on the centre plane, a deeper and higher plume than case 1."><figcaption>Case 2: SO<sub>2</sub> mass fraction. The weaker stability lets the plume rise higher.</figcaption></figure>
+<figure class="plot"><img src="../assets/img/plume_rise_2_temperature.png" width="1300" height="572" loading="lazy" alt="Case 2: air temperature on the centre plane, with the hot exhaust close to the stack and a stable temperature gradient above."><figcaption>Case 2: air temperature. White areas have no mesh: the model is built from nested blocks.</figcaption></figure>
+<p>What this shows: the peak position moves a lot in time, so one mean value does not describe it well. We report the mean, the range and the scatter as they are. The NIST validation guide states no tolerance for this case and shows its own FDS curves against the correlation. Those curves scatter in a similar way (case 1 above the correlation, case 2 swinging widely), so these runs behave as that guide shows. The input built in FireTwins has no real difference from the official input (Level 1 above).</p>
   <h2>Repeat it</h2>
   <p>The generated and reference input files are in the comparison download above. Run both with FDS 6.10.1 and compare the output. The reference data and experiment descriptions are in the NIST FDS Validation Guide.</p>
 </section>

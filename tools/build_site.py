@@ -38,7 +38,7 @@ CASES = {
     "atf": dict(name="ATF Corridors", folder="atf_corridors", page="atf-corridors.html",
                 blurb="Corridor fire cases at 50, 100, 240, 250 and 500 kW and a mixed-power case.", hasl2=False),
     "disp": dict(name="Atmospheric Dispersion", folder="atmospheric_dispersion", page="atmospheric-dispersion.html",
-                 blurb="Three plume-rise cases from the FDS validation suite.", hasl2=False),
+                 blurb="Three plume-rise cases from the FDS validation suite.", hasl2="Two of three cases"),
 }
 
 
@@ -215,7 +215,7 @@ rows = ""
 for c in CASES.values():
     n, k = case_counts(c["folder"])
     rows += (f'<tr><td><a href="{{ROOT}}validation/{c["page"]}">{c["name"]}</a></td><td>{n}</td><td>{k} of {n}</td>'
-             f'<td>{"Yes" if c["hasl2"] else "Not yet published"}</td></tr>')
+             f'<td>{("Yes" if c["hasl2"] is True else c["hasl2"]) if c["hasl2"] else "Not yet published"}</td></tr>')
 add("validation.html", "Validation",
     "Open validation cases from the FDS validation suite: input reproduction and results comparison, with downloadable files.",
     f"""
@@ -262,6 +262,23 @@ def case_page(key, c):
 <tr><td>RMS difference from the experiment</td><td>25.94 (FireTwins input) and 25.91 (reference input) kW/m²</td></tr>
 </tbody></table></div>
 <p>What this shows: an input built in FireTwins gives the same FDS result as the official input. It also shows that FDS under-predicts this experiment in both cases, which is consistent with the FDS curve published in the NIST validation guide. We report the difference as it is.</p>"""
+    elif key == "disp":
+        l2 = f"""
+<h2>Level 2: results comparison (two of three cases)</h2>
+<p>A 75 m stack emits SO<sub>2</sub> with hot air into a 5 m/s wind in a stably stratified atmosphere. The plume height is the height of the peak SO<sub>2</sub> concentration far downwind (1800 m). FDS {FDS_VERSION} ran the input built in FireTwins for 900 s. The reference is the empirical plume-rise correlation of Stull, as used in the NIST validation guide (section 15.3). Each case is a single run on a 12-mesh model of about 1.5 million cells.</p>
+<div class="table-wrap"><table><thead><tr><th>Case</th><th>Temperature gradient</th><th>Correlation</th><th>FDS mean, 400 to 900 s</th><th>FDS range</th><th>Difference of the mean</th></tr></thead><tbody>
+<tr><td>plume_rise_1</td><td>-4.8 K/km</td><td>290 m</td><td>332 m</td><td>212 to 412 m</td><td>+15 %</td></tr>
+<tr><td>plume_rise_2</td><td>-8.8 K/km</td><td>443 m</td><td>419 m</td><td>244 to 652 m</td><td>-5 %</td></tr>
+<tr><td>plume_rise_3</td><td>+5.2 K/km</td><td>224 m</td><td colspan="3">Run in progress. Not yet published.</td></tr>
+</tbody></table></div>
+<h3>Plume height over time</h3>
+<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_1_height.png" width="1040" height="546" loading="lazy" alt="Case 1: plume height over 900 s, the FDS value fluctuates between about 210 and 410 m around a mean of 332 m, above the correlation value of 290 m."><figcaption>Case 1. The shaded part (400 to 900 s) is the averaging window. Before about 340 s the plume has not yet reached the measuring position.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_2_height.png" width="1040" height="546" loading="lazy" alt="Case 2: plume height over 900 s, the FDS value fluctuates between about 245 and 650 m around a mean of 419 m, close to the correlation value of 443 m."><figcaption>Case 2. The measured height jumps between about 245 and 650 m.</figcaption></figure>
+<h3>Contours on the centre plane at 900 s</h3>
+<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_1_so2.png" width="1300" height="572" loading="lazy" alt="Case 1: SO2 mass fraction on the centre plane, the plume rises from the 75 m stack and spreads downwind between about 100 and 400 m height."><figcaption>Case 1: SO<sub>2</sub> mass fraction (logarithmic scale). The dashed line is the correlation height.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_2_so2.png" width="1300" height="572" loading="lazy" alt="Case 2: SO2 mass fraction on the centre plane, a deeper and higher plume than case 1."><figcaption>Case 2: SO<sub>2</sub> mass fraction. The weaker stability lets the plume rise higher.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_2_temperature.png" width="1300" height="572" loading="lazy" alt="Case 2: air temperature on the centre plane, with the hot exhaust close to the stack and a stable temperature gradient above."><figcaption>Case 2: air temperature. White areas have no mesh: the model is built from nested blocks.</figcaption></figure>
+<p>What this shows: the peak position moves a lot in time, so one mean value does not describe it well. We report the mean, the range and the scatter as they are. The NIST validation guide states no tolerance for this case and shows its own FDS curves against the correlation. Those curves scatter in a similar way (case 1 above the correlation, case 2 swinging widely), so these runs behave as that guide shows. The input built in FireTwins has no real difference from the official input (Level 1 above).</p>"""
     else:
         l2 = """
 <h2>Level 2: results comparison</h2>
