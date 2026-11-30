@@ -104,6 +104,7 @@ def frame(rel: str, title: str, desc: str, body: str, og_image: str = "assets/me
       <li><a href="{root}validation.html">Validation</a></li>
       <li><a href="{root}software.html">Software</a></li>
       <li><a href="{root}legal.html">Legal and licence</a></li>
+      <li><a href="{root}privacy.html">Privacy policy</a></li>
     </ul>
     <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
   </div>
@@ -422,9 +423,40 @@ add("legal.html", "Legal and licence",
   <h2 id="disclaimer">Disclaimer</h2>
   <p>Simulation results are engineering aids. They depend on the model and its assumptions, and must be checked by a qualified engineer before they are used for design or safety decisions. The software and the information on this site are provided without warranty.</p>
   <h2 id="privacy">Privacy</h2>
-  <p>This site sets no cookies and uses no analytics. If you email us, we use your address and message only to reply to you. The hosting provider may keep standard server logs.</p>
+  <p>This site sets no cookies and uses no analytics. If you email us, we use your address and message only to reply to you. The hosting provider may keep standard server logs. See the full <a href="{{ROOT}}privacy.html">privacy policy</a>.</p>
   <h2 id="names">Names</h2>
   <p>FireTwins is the name of this software and service. Other product names belong to their owners.</p>
+</section>
+""")
+
+# ---- Privacy ----------------------------------------------------------------------------------------------------------
+add("privacy.html", "Privacy policy",
+    "What the FireTwins program and this website do and do not collect.",
+    f"""
+<section class="wrap section page-head"><h1>Privacy policy</h1><p class="lead2">Last updated: 30 November 2026.</p></section>
+<section class="wrap section prose">
+  <p>FireTwins is free software that runs on your own computer. We keep this policy short because we collect almost nothing.</p>
+  <h2>The FireTwins program</h2>
+  <ul>
+    <li>The program does not collect, send or share any data about you, your models or your results. It has no accounts, no telemetry, no analytics and no advertising.</li>
+    <li>Your models, simulation input files and results are stored only on your computer, in the folders you choose.</li>
+    <li>The program does not need an internet connection to work. When it starts the Fire Dynamics Simulator (FDS), the simulation also runs on your computer.</li>
+    <li>If you add a third-party plug-in or a script that connects to the internet, that plug-in is responsible for what it sends. FireTwins itself sends nothing.</li>
+  </ul>
+  <h2>This website</h2>
+  <ul>
+    <li>The site sets no cookies and uses no analytics or tracking tools.</li>
+    <li>The hosting provider may keep standard server logs, for example your IP address, the page requested and the time. We use them only to keep the site secure and working.</li>
+    <li>If you click the download link, the file is served by a file-hosting service. That service has its own privacy policy and may log your request.</li>
+  </ul>
+  <h2>If you write to us</h2>
+  <p>If you email <a href="mailto:{EMAIL}">{EMAIL}</a>, we use your address and your message only to reply to you and to handle your enquiry. We do not sell or share them, and we do not add you to a mailing list. We keep the correspondence for as long as it is needed for the enquiry, and delete it on request.</p>
+  <h2>Your rights</h2>
+  <p>You can ask us what we hold about you, ask us to correct or delete it, or ask us to stop using it, by writing to the address above. We will reply within a reasonable time.</p>
+  <h2>Changes</h2>
+  <p>If we change how the program or the site handles data, we will update this page and its date.</p>
+  <h2>Contact</h2>
+  <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </section>
 """)
 
