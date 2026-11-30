@@ -282,6 +282,10 @@ def case_page(key, c):
 <figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_3_so2.png" width="1300" height="572" loading="lazy" alt="Case 3: SO2 mass fraction on the centre plane, a lower plume than cases 1 and 2."><figcaption>Case 3: SO<sub>2</sub> mass fraction. The temperature rises with height here, which keeps the plume low.</figcaption></figure>
 <figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_3_temperature.png" width="1300" height="572" loading="lazy" alt="Case 3: air temperature on the centre plane."><figcaption>Case 3: air temperature.</figcaption></figure>
 <p>What this shows: the peak position moves a lot in time, so one mean value does not describe it well. We report the mean, the range and the scatter as they are. The NIST validation guide states no tolerance for this case and shows its own FDS curves against the correlation. Those curves scatter in a similar way (case 1 above the correlation, case 2 swinging widely, case 3 close to it), so these runs behave as that guide shows. The input built in FireTwins has no real difference from the official input (Level 1 above).</p>"""
+    elif key == "atf":
+        l2 = f"""
+<h2>Level 2: results comparison</h2>
+<p>Not yet available for this case. The official input files use a bi-directional probe velocity device. FDS {FDS_VERSION}, the version we use, does not know this quantity and stops before the first time step. The official NIST input stops in the same way, so the cause is the FDS version and not the input built in FireTwins. Level 2 for this case needs a newer FDS release. Until then this page claims Level 1 only.</p>"""
     else:
         l2 = """
 <h2>Level 2: results comparison</h2>
