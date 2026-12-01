@@ -143,17 +143,54 @@ org_ld = f"""<script type="application/ld+json">{{"@context":"https://schema.org
 add("index.html", "FireTwins: fire simulation you can verify",
     "FDS fire and smoke modelling for buildings, tunnels and industrial spaces, backed by open tools and published validation.",
     f"""
-<section class="hero">
-  <div class="hero-bg">{video("hero-couch-fire", "Animated 3D view of a simulated couch fire with smoke and temperature slices", "Couch-fire demonstration model, computed with FDS and shown in the FireTwins results viewer.", hero=True)}</div>
-  <div class="wrap hero-text">
-    <p class="eyebrow">Fire dynamics consulting</p>
-    <h1>FireTwins</h1>
-    <ol class="pillars">
-      <li><a href="{{ROOT}}services.html"><span class="n">1</span><strong>Fire dynamics simulations using FDS/SMV</strong><span class="more">Our services &rarr;</span></a></li>
-      <li><a href="{{ROOT}}software.html"><span class="n">2</span><strong>Free, open-source graphical user interface for FDS/SMV, using NIST's FDS/SMV solvers</strong><span class="more">The software &rarr;</span></a></li>
-      <li><a href="{{ROOT}}validation.html"><span class="n">3</span><strong>FireTwins you can verify</strong><span class="more">See the verification and validation &rarr;</span></a></li>
-    </ol>
-    <p class="cta"><a class="btn" href="mailto:{EMAIL}?subject=Project%20enquiry">Request a consultation</a></p>
+<section class="hero slider" aria-roledescription="carousel" aria-label="FireTwins highlights">
+  <div class="slides">
+    <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 4">
+      <div class="slide-bg"><video class="slide-video" muted loop playsinline preload="none" poster="{{ROOT}}assets/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices"><source data-src="{{ROOT}}assets/media/hero-couch-fire.webm" type="video/webm"><source data-src="{{ROOT}}assets/media/hero-couch-fire.mp4" type="video/mp4"></video></div>
+      <div class="slide-text">
+        <p class="eyebrow">01 &middot; Fire dynamics simulation</p>
+        <h1>Fire dynamics simulations using FDS/SMV</h1>
+        <p class="lead">Fire and smoke studies for buildings, tunnels and industrial spaces, run with the NIST Fire Dynamics Simulator and Smokeview.</p>
+        <p class="cta"><a class="btn" href="{{ROOT}}services.html">Our services</a> <a class="btn ghost" href="mailto:{EMAIL}?subject=Project%20enquiry">Request a consultation</a></p>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+      <div class="wrap slide-grid">
+        <div class="slide-text">
+          <p class="eyebrow">02 &middot; The software</p>
+          <h1>Free, open-source graphical interface for FDS/SMV</h1>
+          <p class="lead">FireTwins builds, runs and views FDS models on your desktop. The calculations are done by NIST's own FDS/SMV solvers.</p>
+          <p class="cta"><a class="btn" href="{{ROOT}}software.html">About the software</a></p>
+        </div>
+        <figure class="shot"><img src="{{ROOT}}assets/img/app-model.webp" width="1200" height="655" alt="The FireTwins model editor showing a 3D building model" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+      <div class="wrap slide-grid">
+        <div class="slide-text">
+          <p class="eyebrow">03 &middot; Verification and validation</p>
+          <h1>FireTwins you can verify</h1>
+          <p class="lead">No real differences from the official FDS input in <strong>{ident_files} of {total_files}</strong> input files checked, and results compared with experiment and NIST reference data.</p>
+          <p class="cta"><a class="btn" href="{{ROOT}}validation.html">See the verification and validation</a></p>
+        </div>
+        <figure class="shot light"><img src="{{ROOT}}assets/img/aalto-hrr.png" width="1120" height="644" alt="Heat release rate from the Aalto Woods case compared with the experiment" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+      <div class="slide-bg"><video class="slide-video" muted loop playsinline preload="none" poster="{{ROOT}}assets/media/room-temperature-poster.jpg" aria-label="Animated temperature slice through a compartment with a door opening"><source data-src="{{ROOT}}assets/media/room-temperature.webm" type="video/webm"><source data-src="{{ROOT}}assets/media/room-temperature.mp4" type="video/mp4"></video></div>
+      <div class="slide-text">
+        <p class="eyebrow">04 &middot; Consulting</p>
+        <h1>Smoke control, tenability and model review</h1>
+        <p class="lead">Independent, checkable fire-simulation studies for clients worldwide, starting in the Gulf region.</p>
+        <p class="cta"><a class="btn" href="mailto:{EMAIL}?subject=Project%20enquiry">Request a consultation</a> <a class="btn ghost" href="{{ROOT}}gallery.html">See the gallery</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="slider-ui wrap" hidden>
+    <button class="s-prev" type="button" aria-label="Previous slide">&#8249;</button>
+    <div class="s-dots"></div>
+    <button class="s-next" type="button" aria-label="Next slide">&#8250;</button>
+    <button class="s-pause" type="button" aria-label="Pause slideshow">Pause</button>
   </div>
 </section>
 
@@ -524,19 +561,52 @@ h3{margin:.2em 0 .3em}
 .hero-bg .vbtn{display:none}
 .hero-text{position:relative;padding-top:72px;padding-bottom:84px}
 .hero-text h1{max-width:14em}
-.pillars{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:16px;max-width:44em}
-.pillars li{position:relative;padding-left:30px}
-.pillars li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 8px rgba(255,122,26,.8)}
-.pillars a{display:block;color:#fff;text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6);font-size:1.15em;line-height:1.35}
-.pillars a:hover strong,.pillars a:focus-visible strong{text-decoration:underline}
-.pillars .n{display:none}
-.pillars .more{display:block;font-size:.8em;opacity:.9;margin-top:2px}
+/* --- engineering theme + slider --- */
+:root{--navy:#0a1c2e;--navy2:#12304a;--accent:#f26b1d;--accent-d:#c24a08;--cyan:#3fb8d6}
+.site-header{border-bottom:3px solid var(--accent)}
+.hero.slider{background:linear-gradient(135deg,#071524,#0f2d4a);min-height:520px;display:flex;flex-direction:column}
+.hero.slider::after{display:none}
+.slides{position:relative;flex:1;min-height:470px}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s;display:flex;align-items:center;z-index:1}
+.slide.on{opacity:1;visibility:visible;z-index:2}
+.slide::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(63,184,214,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(63,184,214,.07) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:1}
+.slide-bg{position:absolute;inset:0}
+.slide-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,36,.94) 0%,rgba(7,21,36,.7) 45%,rgba(7,21,36,.25) 100%)}
+.slide-bg video{width:100%;height:100%;object-fit:cover;opacity:.9}
+.slide-text{position:relative;z-index:2}
+.slide>.slide-text{width:100%;max-width:var(--max);margin:0 auto;padding:56px 16px}
+.slide>.slide-text>*{max-width:34em}
+.slide .eyebrow{color:var(--cyan)}
+.slide h1{font-size:clamp(1.8rem,4.2vw,2.8rem);max-width:16em;color:#fff}
+.slide .lead{color:#dbe6f3}
+.slide-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding-top:32px;padding-bottom:32px}
+.shot{margin:0;border-radius:10px;overflow:hidden;border:1px solid rgba(63,184,214,.5);box-shadow:0 10px 40px rgba(0,0,0,.5);background:#0b1b2b}
+.shot.light{background:#fff}
+.shot img{width:100%;height:auto}
+.slider-ui{width:100%;position:relative;z-index:5;display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:14px}
+.slider-ui[hidden]{display:none}
+.slider-ui button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;cursor:pointer;font:inherit;padding:4px 12px;min-height:34px}
+.slider-ui button:hover{background:rgba(255,255,255,.25)}
+.s-prev,.s-next{font-size:1.4rem;line-height:1;padding:2px 12px!important}
+.s-dots{display:flex;gap:8px;flex:1}
+.s-dots button{width:38px;height:6px;min-height:0;padding:0;border-radius:3px;border:0;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.s-dots button[aria-current="true"]::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:sfill var(--dur,7s) linear forwards}
+.slider.paused .s-dots button[aria-current="true"]::after{animation:none;transform:none}
+@keyframes sfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:820px){.slide-grid{grid-template-columns:1fr}.shot{display:none}.hero.slider,.slides{min-height:480px}.s-dots button{width:26px}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}.s-dots button[aria-current="true"]::after{animation:none;transform:none}}
+.card{border-top:3px solid var(--accent);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(10,28,46,.15)}
+.band{background:linear-gradient(135deg,#0a1c2e,#12304a);color:#e6ebf0}
+.band h2,.band .lead2{color:#fff}
+.band a:not(.btn){color:#8fd8ec}
+.page-head{border-bottom:1px solid var(--line);background-image:linear-gradient(rgba(10,28,46,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(10,28,46,.04) 1px,transparent 1px);background-size:32px 32px}
+h2{border-left:4px solid var(--accent);padding-left:12px}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,39,66,.92),rgba(15,39,66,.35));pointer-events:none}
 .hero-text{z-index:2}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .two-cards{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
-.band{background:var(--bg2)}
+.card{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:16px 18px;background:var(--bg)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
@@ -580,6 +650,34 @@ JS = r"""(function(){
       else{v.pause();}});},{threshold:0.25});
     io.observe(v);
   });
+  var sl=document.querySelector('.slider');
+  if(sl){
+    var slides=[].slice.call(sl.querySelectorAll('.slide')),ui=sl.querySelector('.slider-ui'),dots=sl.querySelector('.s-dots'),pb=sl.querySelector('.s-pause');
+    var cur=0,timer=null,DUR=7000,userPaused=reduce||save,hover=false;
+    sl.style.setProperty('--dur',(DUR/1000)+'s');
+    slides.forEach(function(sd,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Go to slide '+(i+1));d.addEventListener('click',function(){go(i);});dots.appendChild(d);});
+    ui.hidden=false;
+    function vids(sd){return sd.querySelectorAll('video.slide-video');}
+    function loadV(v){if(!v.querySelector('source').src){v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src;s.removeAttribute('data-src');});v.load();}}
+    function go(i){
+      cur=(i+slides.length)%slides.length;
+      slides.forEach(function(sd,k){var on=k===cur;sd.classList.toggle('on',on);sd.setAttribute('aria-hidden',on?'false':'true');
+        vids(sd).forEach(function(v){if(on&&!reduce&&!save){loadV(v);var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});});
+      [].forEach.call(dots.children,function(d,k){d.removeAttribute('aria-current');if(k===cur){void d.offsetWidth;d.setAttribute('aria-current','true');}});
+      arm();
+    }
+    function arm(){clearTimeout(timer);if(!userPaused&&!hover){timer=setTimeout(function(){go(cur+1);},DUR);}sl.classList.toggle('paused',userPaused||hover);}
+    sl.querySelector('.s-prev').addEventListener('click',function(){go(cur-1);});
+    sl.querySelector('.s-next').addEventListener('click',function(){go(cur+1);});
+    pb.addEventListener('click',function(){userPaused=!userPaused;pb.textContent=userPaused?'Play':'Pause';pb.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');arm();});
+    sl.addEventListener('mouseenter',function(){hover=true;arm();});
+    sl.addEventListener('mouseleave',function(){hover=false;arm();});
+    sl.addEventListener('focusin',function(){hover=true;arm();});
+    sl.addEventListener('focusout',function(){hover=false;arm();});
+    sl.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur-1);}else if(e.key==='ArrowRight'){go(cur+1);}});
+    if(userPaused){pb.textContent='Play';}
+    go(0);
+  }
 })();
 """
 

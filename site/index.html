@@ -28,24 +28,54 @@
 </header>
 <main id="main">
 
-<section class="hero">
-  <div class="hero-bg"><figure class="media hero-media">
-  <video muted loop playsinline preload="none" poster="assets/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices" controls>
-    <source data-src="assets/media/hero-couch-fire.webm" type="video/webm">
-    <source data-src="assets/media/hero-couch-fire.mp4" type="video/mp4">
-  </video>
-  <button class="vbtn" type="button" aria-label="Pause animation" hidden>Pause</button>
-  <figcaption>Couch-fire demonstration model, computed with FDS and shown in the FireTwins results viewer.</figcaption>
-</figure></div>
-  <div class="wrap hero-text">
-    <p class="eyebrow">Fire dynamics consulting</p>
-    <h1>FireTwins</h1>
-    <ol class="pillars">
-      <li><a href="services.html"><span class="n">1</span><strong>Fire dynamics simulations using FDS/SMV</strong><span class="more">Our services &rarr;</span></a></li>
-      <li><a href="software.html"><span class="n">2</span><strong>Free, open-source graphical user interface for FDS/SMV, using NIST's FDS/SMV solvers</strong><span class="more">The software &rarr;</span></a></li>
-      <li><a href="validation.html"><span class="n">3</span><strong>FireTwins you can verify</strong><span class="more">See the verification and validation &rarr;</span></a></li>
-    </ol>
-    <p class="cta"><a class="btn" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Request a consultation</a></p>
+<section class="hero slider" aria-roledescription="carousel" aria-label="FireTwins highlights">
+  <div class="slides">
+    <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 4">
+      <div class="slide-bg"><video class="slide-video" muted loop playsinline preload="none" poster="assets/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices"><source data-src="assets/media/hero-couch-fire.webm" type="video/webm"><source data-src="assets/media/hero-couch-fire.mp4" type="video/mp4"></video></div>
+      <div class="slide-text">
+        <p class="eyebrow">01 &middot; Fire dynamics simulation</p>
+        <h1>Fire dynamics simulations using FDS/SMV</h1>
+        <p class="lead">Fire and smoke studies for buildings, tunnels and industrial spaces, run with the NIST Fire Dynamics Simulator and Smokeview.</p>
+        <p class="cta"><a class="btn" href="services.html">Our services</a> <a class="btn ghost" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Request a consultation</a></p>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+      <div class="wrap slide-grid">
+        <div class="slide-text">
+          <p class="eyebrow">02 &middot; The software</p>
+          <h1>Free, open-source graphical interface for FDS/SMV</h1>
+          <p class="lead">FireTwins builds, runs and views FDS models on your desktop. The calculations are done by NIST's own FDS/SMV solvers.</p>
+          <p class="cta"><a class="btn" href="software.html">About the software</a></p>
+        </div>
+        <figure class="shot"><img src="assets/img/app-model.webp" width="1200" height="655" alt="The FireTwins model editor showing a 3D building model" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+      <div class="wrap slide-grid">
+        <div class="slide-text">
+          <p class="eyebrow">03 &middot; Verification and validation</p>
+          <h1>FireTwins you can verify</h1>
+          <p class="lead">No real differences from the official FDS input in <strong>26 of 26</strong> input files checked, and results compared with experiment and NIST reference data.</p>
+          <p class="cta"><a class="btn" href="validation.html">See the verification and validation</a></p>
+        </div>
+        <figure class="shot light"><img src="assets/img/aalto-hrr.png" width="1120" height="644" alt="Heat release rate from the Aalto Woods case compared with the experiment" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+      <div class="slide-bg"><video class="slide-video" muted loop playsinline preload="none" poster="assets/media/room-temperature-poster.jpg" aria-label="Animated temperature slice through a compartment with a door opening"><source data-src="assets/media/room-temperature.webm" type="video/webm"><source data-src="assets/media/room-temperature.mp4" type="video/mp4"></video></div>
+      <div class="slide-text">
+        <p class="eyebrow">04 &middot; Consulting</p>
+        <h1>Smoke control, tenability and model review</h1>
+        <p class="lead">Independent, checkable fire-simulation studies for clients worldwide, starting in the Gulf region.</p>
+        <p class="cta"><a class="btn" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Request a consultation</a> <a class="btn ghost" href="gallery.html">See the gallery</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="slider-ui wrap" hidden>
+    <button class="s-prev" type="button" aria-label="Previous slide">&#8249;</button>
+    <div class="s-dots"></div>
+    <button class="s-next" type="button" aria-label="Next slide">&#8250;</button>
+    <button class="s-pause" type="button" aria-label="Pause slideshow">Pause</button>
   </div>
 </section>
 
