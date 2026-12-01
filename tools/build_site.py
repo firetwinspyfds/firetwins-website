@@ -592,11 +592,10 @@ h3{margin:.2em 0 .3em}
 .s-prev,.s-next{font-size:1.4rem;line-height:1;padding:2px 12px!important}
 .s-dots{display:flex;gap:8px;flex:1}
 .s-dots button{width:38px;height:6px;min-height:0;padding:0;border-radius:3px;border:0;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.s-dots button[aria-current="true"]::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:sfill var(--dur,7s) linear forwards}
+.s-dots button[aria-current="true"]::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:sfill var(--dur,2s) linear forwards}
 .slider.paused .s-dots button[aria-current="true"]::after{animation:none;transform:none}
 @keyframes sfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:820px){.slide-grid{grid-template-columns:1fr}.shot{display:none}.hero.slider,.slides{min-height:480px}.s-dots button{width:26px}}
-@media (prefers-reduced-motion:reduce){.slide{transition:none}.s-dots button[aria-current="true"]::after{animation:none;transform:none}}
 .card{border-top:3px solid var(--accent);transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(10,28,46,.15)}
 .band{background:linear-gradient(135deg,#0a1c2e,#12304a);color:#e6ebf0}
@@ -655,7 +654,7 @@ JS = r"""(function(){
   var sl=document.querySelector('.slider');
   if(sl){
     var slides=[].slice.call(sl.querySelectorAll('.slide')),ui=sl.querySelector('.slider-ui'),dots=sl.querySelector('.s-dots'),pb=sl.querySelector('.s-pause');
-    var cur=0,timer=null,DUR=7000,userPaused=reduce||save,hover=false;
+    var cur=0,timer=null,DUR=2000,userPaused=save,hover=false;
     sl.style.setProperty('--dur',(DUR/1000)+'s');
     slides.forEach(function(sd,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Go to slide '+(i+1));d.addEventListener('click',function(){go(i);});dots.appendChild(d);});
     ui.hidden=false;
@@ -664,7 +663,7 @@ JS = r"""(function(){
     function go(i){
       cur=(i+slides.length)%slides.length;
       slides.forEach(function(sd,k){var on=k===cur;sd.classList.toggle('on',on);sd.setAttribute('aria-hidden',on?'false':'true');
-        vids(sd).forEach(function(v){if(on&&!reduce&&!save){loadV(v);var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});});
+        vids(sd).forEach(function(v){if(on&&!save){loadV(v);var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});});
       [].forEach.call(dots.children,function(d,k){d.removeAttribute('aria-current');if(k===cur){void d.offsetWidth;d.setAttribute('aria-current','true');}});
       arm();
     }
