@@ -147,9 +147,13 @@ add("index.html", "FireTwins: fire simulation you can verify",
   <div class="hero-bg">{video("hero-couch-fire", "Animated 3D view of a simulated couch fire with smoke and temperature slices", "Couch-fire demonstration model, computed with FDS and shown in the FireTwins results viewer.", hero=True)}</div>
   <div class="wrap hero-text">
     <p class="eyebrow">Fire dynamics consulting</p>
-    <h1>Fire simulation you can verify.</h1>
-    <p class="lead">FDS fire and smoke modelling for buildings, tunnels and industrial spaces. Open tools, and validation cases you can download and repeat.</p>
-    <p class="cta"><a class="btn" href="mailto:{EMAIL}?subject=Project%20enquiry">Request a consultation</a> <a class="btn ghost" href="{{ROOT}}validation.html">See the validation</a></p>
+    <h1>FireTwins</h1>
+    <ol class="pillars">
+      <li><a href="{{ROOT}}services.html"><span class="n">1</span><strong>Fire dynamics simulations using FDS/SMV</strong><span class="more">Our services &rarr;</span></a></li>
+      <li><a href="{{ROOT}}software.html"><span class="n">2</span><strong>Free, open-source graphical user interface for FDS/SMV, using NIST's FDS/SMV solvers</strong><span class="more">The software &rarr;</span></a></li>
+      <li><a href="{{ROOT}}validation.html"><span class="n">3</span><strong>FireTwins you can verify</strong><span class="more">See the verification and validation &rarr;</span></a></li>
+    </ol>
+    <p class="cta"><a class="btn" href="mailto:{EMAIL}?subject=Project%20enquiry">Request a consultation</a></p>
   </div>
 </section>
 
@@ -520,6 +524,11 @@ h3{margin:.2em 0 .3em}
 .hero-bg .vbtn{display:none}
 .hero-text{position:relative;padding-top:72px;padding-bottom:84px}
 .hero-text h1{max-width:14em}
+.pillars{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:12px;max-width:44em}
+.pillars a{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:center;padding:14px 18px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(15,39,66,.55);color:#fff;text-decoration:none}
+.pillars a:hover,.pillars a:focus-visible{background:rgba(15,39,66,.85);border-color:#fff}
+.pillars .n{grid-row:span 2;width:32px;height:32px;border-radius:50%;background:#fff;color:#0f2742;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pillars .more{font-size:.9em;opacity:.85}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,39,66,.92),rgba(15,39,66,.35));pointer-events:none}
 .hero-text{z-index:2}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
