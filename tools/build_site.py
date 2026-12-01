@@ -715,7 +715,7 @@ def themed_css(css, name):
     return css
 
 
-THEME = os.environ.get("THEME", "navy")
+THEME = os.environ.get("THEME", "indigo")
 if "--theme" in sys.argv:
     THEME = sys.argv[sys.argv.index("--theme") + 1]
 if THEME not in THEMES:
