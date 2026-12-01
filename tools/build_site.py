@@ -524,11 +524,13 @@ h3{margin:.2em 0 .3em}
 .hero-bg .vbtn{display:none}
 .hero-text{position:relative;padding-top:72px;padding-bottom:84px}
 .hero-text h1{max-width:14em}
-.pillars{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:12px;max-width:44em}
-.pillars a{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:center;padding:14px 18px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(15,39,66,.55);color:#fff;text-decoration:none}
-.pillars a:hover,.pillars a:focus-visible{background:rgba(15,39,66,.85);border-color:#fff}
-.pillars .n{grid-row:span 2;width:32px;height:32px;border-radius:50%;background:#fff;color:#0f2742;font-weight:700;display:flex;align-items:center;justify-content:center}
-.pillars .more{font-size:.9em;opacity:.85}
+.pillars{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:16px;max-width:44em}
+.pillars li{position:relative;padding-left:30px}
+.pillars li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:#ff7a1a;box-shadow:0 0 8px rgba(255,122,26,.8)}
+.pillars a{display:block;color:#fff;text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.6);font-size:1.15em;line-height:1.35}
+.pillars a:hover strong,.pillars a:focus-visible strong{text-decoration:underline}
+.pillars .n{display:none}
+.pillars .more{display:block;font-size:.8em;opacity:.9;margin-top:2px}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,39,66,.92),rgba(15,39,66,.35));pointer-events:none}
 .hero-text{z-index:2}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
