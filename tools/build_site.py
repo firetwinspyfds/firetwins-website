@@ -592,7 +592,7 @@ h3{margin:.2em 0 .3em}
 .s-prev,.s-next{font-size:1.4rem;line-height:1;padding:2px 12px!important}
 .s-dots{display:flex;gap:8px;flex:1}
 .s-dots button{width:38px;height:6px;min-height:0;padding:0;border-radius:3px;border:0;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.s-dots button[aria-current="true"]::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:sfill var(--dur,2s) linear forwards}
+.s-dots button[aria-current="true"]::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:sfill var(--dur,3s) linear forwards}
 .slider.paused .s-dots button[aria-current="true"]::after{animation:none;transform:none}
 @keyframes sfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:820px){.slide-grid{grid-template-columns:1fr}.shot{display:none}.hero.slider,.slides{min-height:480px}.s-dots button{width:26px}}
@@ -654,7 +654,7 @@ JS = r"""(function(){
   var sl=document.querySelector('.slider');
   if(sl){
     var slides=[].slice.call(sl.querySelectorAll('.slide')),ui=sl.querySelector('.slider-ui'),dots=sl.querySelector('.s-dots'),pb=sl.querySelector('.s-pause');
-    var cur=0,timer=null,DUR=2000,userPaused=save,hover=false;
+    var cur=0,timer=null,DUR=3000,userPaused=save,hover=false;
     sl.style.setProperty('--dur',(DUR/1000)+'s');
     slides.forEach(function(sd,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Go to slide '+(i+1));d.addEventListener('click',function(){go(i);});dots.appendChild(d);});
     ui.hidden=false;

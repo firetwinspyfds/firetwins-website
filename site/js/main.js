@@ -20,7 +20,7 @@
   var sl=document.querySelector('.slider');
   if(sl){
     var slides=[].slice.call(sl.querySelectorAll('.slide')),ui=sl.querySelector('.slider-ui'),dots=sl.querySelector('.s-dots'),pb=sl.querySelector('.s-pause');
-    var cur=0,timer=null,DUR=2000,userPaused=save,hover=false;
+    var cur=0,timer=null,DUR=3000,userPaused=save,hover=false;
     sl.style.setProperty('--dur',(DUR/1000)+'s');
     slides.forEach(function(sd,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Go to slide '+(i+1));d.addEventListener('click',function(){go(i);});dots.appendChild(d);});
     ui.hidden=false;
