@@ -22,7 +22,7 @@ EMAIL = "support@fire-twins.com"
 REPO = "https://github.com/KumaranBabu/firetwins"          # public source repository (confirm before launch)
 RELEASES = REPO + "/releases"
 INSTALLER_VERSION = "0.3.0"
-INSTALLER = "https://drive.google.com/file/d/1LPBOi9uGnz14r5eNVUb1h2WFnziVBt1J/view?usp=drive_link"
+INSTALLER = RELEASES + "/download/v" + INSTALLER_VERSION + "/FireTwins-Setup-" + INSTALLER_VERSION + ".exe"
 INSTALLER_SHA256 = "b780916c5dbaed602f7e3aa1c5c97368fffe812888aa94122a07dcdf558e6f96"
 INSTALLER_SIZE = "250 MB"
 FDS_VERSION = "6.10.1"
@@ -371,7 +371,7 @@ add("software.html", "Software",
   <h2>Download</h2>
   <p><a href="{INSTALLER}">FireTwins-Setup-{INSTALLER_VERSION}.exe</a> for Windows, {INSTALLER_SIZE}. The source code is on <a href="{REPO}">GitHub</a>.</p>
   <p>To check the download, compare its SHA-256 checksum:<br><code>{INSTALLER_SHA256}</code></p>
-  <p>The file is hosted on Google Drive. Because it is large, Google says it cannot scan it for viruses: choose <strong>Download anyway</strong>. To check the file, compare its SHA-256 with the value above (on Windows: <code>certutil -hashfile FireTwins-Setup-0.3.0.exe SHA256</code>).</p>
+  <p>The file is hosted on GitHub Releases. It installs for the current user only and needs no administrator rights. It is not code-signed, so Windows may show a SmartScreen warning: choose <strong>More info</strong>, then <strong>Run anyway</strong>, after checking the checksum above (on Windows: <code>certutil -hashfile FireTwins-Setup-{INSTALLER_VERSION}.exe SHA256</code>). The checksum is also published in the <a href="{REPO}/blob/main/SHA256SUMS">repository</a>.</p>
   <p>The installer is not code-signed, so Windows may show a warning on first run. FDS and Smokeview are installed separately.</p>
 </section>
 <section class="wrap section two">
@@ -498,7 +498,7 @@ add("privacy.html", "Privacy policy",
   <ul>
     <li>The site sets no cookies and uses no analytics or tracking tools.</li>
     <li>The hosting provider may keep standard server logs, for example your IP address, the page requested and the time. We use them only to keep the site secure and working.</li>
-    <li>If you click the download link, the file is served by a file-hosting service. That service has its own privacy policy and may log your request.</li>
+    <li>If you click the download link, the file is served by GitHub. GitHub has its own privacy policy and may log your request.</li>
   </ul>
   <h2>If you write to us</h2>
   <p>If you email <a href="mailto:{EMAIL}">{EMAIL}</a>, we use your address and your message only to reply to you and to handle your enquiry. We do not sell or share them, and we do not add you to a mailing list. We keep the correspondence for as long as it is needed for the enquiry, and delete it on request.</p>
