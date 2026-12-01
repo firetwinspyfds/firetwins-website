@@ -34,7 +34,7 @@ NAV = [("index.html", "Home"), ("services.html", "Services"), ("validation.html"
 CASES = {
     "aalto": dict(name="Aalto Woods", folder="aalto", page="aalto.html",
                   blurb="Wood combustion cases from the FDS validation suite: spruce and pine, flaming and smouldering, with and without nitrogen, plus two room-corner cases.",
-                  hasl2="1 of 16 (spruce, flaming, 25 kW/m²)"),
+                  hasl2="2 of 16 (spruce, flaming, 25 and 35 kW/m²)"),
     "arup": dict(name="ARUP Tunnel", folder="arup", page="arup.html",
                  blurb="A tunnel fire case from the FDS validation suite.", hasl2=False),
     "atf": dict(name="ATF Corridors", folder="atf_corridors", page="atf-corridors.html",
@@ -295,7 +295,8 @@ def case_page(key, c):
     if key == "aalto":
         l2 = f"""
 <h2>Level 2: results comparison</h2>
-<p>Case: spruce, flaming, 25 kW/m². We ran the input built in FireTwins and the official reference input with the same FDS version ({FDS_VERSION}) and compared the heat release rate per unit area with the experiment.</p>
+<h3>Spruce, flaming, 25 kW/m²</h3>
+<p> We ran the input built in FireTwins and the official reference input with the same FDS version ({FDS_VERSION}) and compared the heat release rate per unit area with the experiment.</p>
 <figure class="plot"><img src="{{ROOT}}assets/img/aalto-hrr.png" width="1120" height="644" loading="lazy" alt="Heat release rate per unit area over 30 minutes: the experiment, the reference input run and the FireTwins-built input run. The two FDS curves lie on top of each other and stay below the experiment.">
 <figcaption>The two FDS curves coincide. Both stay below the experiment in the early peak and the second maximum.</figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
@@ -305,7 +306,20 @@ def case_page(key, c):
 <tr><td>Largest difference between the two FDS runs</td><td>0.44 kW/m²</td></tr>
 <tr><td>RMS difference from the experiment</td><td>25.94 (FireTwins input) and 25.91 (reference input) kW/m²</td></tr>
 </tbody></table></div>
-<p>What this shows: an input built in FireTwins gives the same FDS result as the official input. It also shows that FDS under-predicts this experiment in both cases, which is consistent with the FDS curve published in the NIST validation guide. We report the difference as it is.</p>"""
+<p>What this shows: an input built in FireTwins gives the same FDS result as the official input. It also shows that FDS under-predicts this experiment in both cases, which is consistent with the FDS curve published in the NIST validation guide. We report the difference as it is.</p>
+<h3>Spruce, flaming, 35 kW/m²</h3>
+<p>Same method: the input built in FireTwins and the official input, both run with FDS {FDS_VERSION}, compared with the experiment.</p>
+<figure class="plot"><img src="{{ROOT}}assets/img/aalto-hrr-spruce-35.png" width="1690" height="600" loading="lazy" alt="Spruce flaming 35 kW/m2: heat release rate per unit area for the experiment, the official input run and the FireTwins input run, and the difference between the two runs.">
+<figcaption>Left: the two FDS curves coincide and differ from the experiment in the same way. Right: difference between the two runs.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
+<tr><td>Peak, experiment</td><td>151.3 kW/m² (at 40 s)</td></tr>
+<tr><td>Peak, official input run</td><td>108.0 kW/m² (at 60 s)</td></tr>
+<tr><td>Peak, input built in FireTwins</td><td>109.6 kW/m² (at 60 s)</td></tr>
+<tr><td>FireTwins run against official run: MAE / RMSE / largest difference</td><td>0.13 / 0.27 / 2.15 kW/m² (0.25 % of the official peak, RMS)</td></tr>
+<tr><td>Official run against experiment: MAE / RMSE</td><td>18.2 / 23.6 kW/m²</td></tr>
+<tr><td>FireTwins run against experiment: MAE / RMSE</td><td>18.2 / 23.6 kW/m²</td></tr>
+</tbody></table></div>
+<p>What this shows: the FireTwins-built input reproduces the official run to within 0.3 % RMS. FDS under-predicts the early peak and the second maximum of this experiment, for both inputs. This is a model result, not an input difference.</p>"""
     elif key == "disp":
         l2 = f"""
 <h2>Level 2: results comparison (three cases)</h2>
