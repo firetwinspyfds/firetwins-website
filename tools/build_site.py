@@ -382,9 +382,17 @@ add("about.html", "About",
     <li><strong>Published validation.</strong> We test our tools against the FDS validation suite and publish the outcome, including the differences.</li>
     <li><strong>Honest limits.</strong> Results are engineering aids. They need review by a qualified engineer.</li>
   </ul>
-  <h2>Who we are</h2>
-  <p>Background of the team: to be added.</p>
-  <!-- OWNER: replace the line above with a short, factual biography and background before launch. -->
+  <h2 id="expertise">Our expertise</h2>
+  <p>FireTwins is backed by a panel of senior computational fluid dynamics (CFD) engineers with more than 30 years of combined hands-on experience. They have developed and owned CFD software across many fields, not only fire.</p>
+  <ul>
+    <li><strong>Fire and smoke.</strong> Compartment fires, smoke movement, tunnels and ventilation.</li>
+    <li><strong>Combustion.</strong> Combustors, burners and reacting flows.</li>
+    <li><strong>Groundwater.</strong> Flow and transport simulation in porous media.</li>
+    <li><strong>Nuclear and atomic.</strong> Simulation work for the atomic energy sector.</li>
+  </ul>
+  <p>This breadth lets us judge a fire model the way a CFD specialist does: meshes, numerical settings, boundary conditions and what the results can and cannot support.</p>
+  <h2 id="quality">How the software is checked</h2>
+  <p>The calculations in FireTwins are done by FDS and Smokeview from NIST. FireTwins is only the graphical interface around them: it builds the input, runs FDS and shows the results. Its quality is therefore shown by <a href="{{ROOT}}validation.html">verification and validation</a>: we build published NIST cases through FireTwins and compare the results with the NIST reference data, differences included.</p>
   <h2>Get in touch</h2>
   <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </section>
