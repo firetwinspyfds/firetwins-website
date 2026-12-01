@@ -8,7 +8,9 @@ Domain, contact email and repository address are set once in the SETTINGS block 
 from __future__ import annotations
 
 import html
+import os
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -692,10 +694,39 @@ def write(path: Path, text: str):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+# ---- colour themes: "navy" is the default; try others with  python tools/build_site.py --theme forest  (or THEME=forest) ------
+THEMES = {
+    "navy": None,
+    "forest": dict(n0="#06201d", n1="#0a2e2a", n2="#12423c", n0rgb="6,32,29", acc="#f5a300", accd="#b87800", cy="#5fd3a8", cyrgb="95,211,168", cyl="#9be8cb"),
+    "charcoal": dict(n0="#101215", n1="#171a1f", n2="#242a31", n0rgb="16,18,21", acc="#e63b2e", accd="#b32a1f", cy="#ffb347", cyrgb="255,179,71", cyl="#ffd08a"),
+    "indigo": dict(n0="#0f0c2b", n1="#17133f", n2="#272060", n0rgb="15,12,43", acc="#ff6b5a", accd="#d0422f", cy="#8ea2ff", cyrgb="142,162,255", cyl="#bcc8ff"),
+}
+
+
+def themed_css(css, name):
+    p = THEMES.get(name)
+    if not p:
+        return css
+    css = css.replace("#0f2d4a", p["n2"])
+    for k, rep in [("#071524", p["n0"]), ("#0a1c2e", p["n1"]), ("#12304a", p["n2"]), ("#f26b1d", p["acc"]), ("#c24a08", p["accd"]),
+                   ("#3fb8d6", p["cy"]), ("#8fd8ec", p["cyl"]), ("rgba(7,21,36", "rgba(" + p["n0rgb"]),
+                   ("rgba(63,184,214", "rgba(" + p["cyrgb"]), ("rgba(10,28,46", "rgba(" + p["n0rgb"])]:
+        css = css.replace(k, rep)
+    return css
+
+
+THEME = os.environ.get("THEME", "navy")
+if "--theme" in sys.argv:
+    THEME = sys.argv[sys.argv.index("--theme") + 1]
+if THEME not in THEMES:
+    sys.exit("unknown theme %r; choose from %s" % (THEME, ", ".join(THEMES)))
+
+
+
 def main():
     for rel, text in PAGES.items():
         write(SITE / rel, text)
-    write(SITE / "css" / "style.css", CSS)
+    write(SITE / "css" / "style.css", themed_css(CSS, THEME))
     write(SITE / "js" / "main.js", JS)
     write(SITE / "assets" / "img" / "logo.svg", LOGO)
     write(SITE / "assets" / "img" / "favicon.svg", FAVICON)
