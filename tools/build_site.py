@@ -722,10 +722,104 @@ if THEME not in THEMES:
 
 
 
+# ---- review build: python tools/build_site.py --new   writes ../site_new (a copy of site/ plus the improvements below); site/ is untouched
+NEW = "--new" in sys.argv
+if NEW:
+    SITE = HERE.parent / "site_new"
+
+NEW_CSS = """
+/* --- review build additions --- */
+.hide-s{display:inline}
+@media (max-width:480px){.hide-s{display:none}}
+.hdr-cta{margin:0 0 0 12px;padding:8px 14px;font-size:.92rem;white-space:nowrap}
+.bar nav{margin-left:auto}
+@media (max-width:760px){.hdr-cta{margin-left:auto;padding:7px 10px;font-size:.85rem}.nav-toggle{margin-left:8px}.bar nav{margin-left:0}}
+.stats{background:var(--bg2);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding-top:18px;padding-bottom:18px}
+.stat{text-align:center;padding:6px 8px}
+.stat b{display:block;font-size:1.9rem;line-height:1.1;color:var(--accent-d)}
+.stat span{font-size:.92rem;color:var(--muted)}
+.steps{list-style:none;counter-reset:st;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.steps li{counter-increment:st;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.steps li::before{content:counter(st);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;align-items:center;justify-content:center;margin-bottom:6px}
+.steps strong{display:block}
+.steps span{font-size:.92rem;color:var(--muted)}
+.who{background:var(--bg2)}
+.quick{margin:14px 0 4px;padding-left:1.2em}
+@media (prefers-color-scheme:dark){.stat b{color:#ff9a8c}}
+"""
+
+HOME_EXTRA_AFTER_HERO = """
+<section class="stats" aria-label="Key facts">
+  <div class="wrap">
+    <div class="stat"><b>{ident_files} of {total_files}</b><span>input files reproduce the official FDS input</span></div>
+    <div class="stat"><b>{ncases}</b><span>FDS validation case sets published</span></div>
+    <div class="stat"><b>FDS {FDS_VERSION}</b><span>NIST solver, Smokeview for results</span></div>
+    <div class="stat"><b>GPL</b><span>free software, public source code</span></div>
+  </div>
+</section>
+"""
+
+HOME_EXTRA_BEFORE_VALIDATION = """
+<section class="wrap section">
+  <h2>How a project works</h2>
+  <ol class="steps">
+    <li><strong>Enquiry</strong><span>You describe the building, the question and the criteria that apply.</span></li>
+    <li><strong>Scope and quote</strong><span>We agree scenarios, deliverables and the time frame.</span></li>
+    <li><strong>Model and run</strong><span>We build the FDS model, check it and run the cases.</span></li>
+    <li><strong>Report</strong><span>Inputs, assumptions, FDS version and results, stated in full.</span></li>
+    <li><strong>Review</strong><span>You or a third party can repeat and check the work.</span></li>
+  </ol>
+</section>
+<section class="who"><div class="wrap section">
+  <h2>Who is behind it</h2>
+  <p class="lead2">A panel of senior CFD engineers with more than 30 years of combined experience in fire, combustion, groundwater and nuclear simulation. <a href="{ROOT}about.html#expertise">About our expertise</a></p>
+</div></section>
+"""
+
+SOFTWARE_EXTRA = """
+<section class="wrap section">
+  <h2>Getting started</h2>
+  <ol class="quick">
+    <li>Download and run the installer. It installs for your user account only and needs no administrator rights.</li>
+    <li>Install FDS and Smokeview from NIST. In FireTwins, use <strong>Analysis &rarr; Run Simulation &rarr; Locate FDS...</strong> if it does not find them.</li>
+    <li>Build or import a model, check it, and choose <strong>Analysis &rarr; Run Simulation</strong>.</li>
+    <li>Open the results in the built-in viewer (<strong>FireTwins Results</strong>).</li>
+  </ol>
+  <p class="small"><strong>System:</strong> 64-bit Windows. A recent graphics driver is recommended for the 3D views. FDS needs enough memory for your mesh.</p>
+</section>
+"""
+
+
+def apply_new_build(pages):
+    cta = f'<a class="btn hdr-cta" href="mailto:{EMAIL}?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>'
+    for rel in list(pages):
+        h = pages[rel]
+        h = h.replace("</nav>\n  </div>\n</header>", "</nav>\n    " + cta + "\n  </div>\n</header>", 1)
+        if rel == "index.html":
+            root = ""
+            extra1 = HOME_EXTRA_AFTER_HERO.replace("{ident_files}", str(ident_files)).replace("{total_files}", str(total_files)) \
+                .replace("{ncases}", str(len(CASES))).replace("{FDS_VERSION}", FDS_VERSION)
+            extra2 = HOME_EXTRA_BEFORE_VALIDATION.replace("{ROOT}", root)
+            h = h.replace("</section>\n\n<section class=\"wrap section\">\n  <h2>What we do</h2>", "</section>\n" + extra1 + "\n<section class=\"wrap section\">\n  <h2>What we do</h2>", 1)
+            h = h.replace('<section class="band">', extra2 + '\n<section class="band">', 1)
+        if rel == "software.html":
+            h = h.replace('<section class="wrap section two">', SOFTWARE_EXTRA + '\n<section class="wrap section two">', 1)
+        pages[rel] = h
+
+
+
+
 def main():
+    if NEW:
+        import shutil
+        src = HERE.parent / "site"
+        shutil.rmtree(SITE, ignore_errors=True)
+        shutil.copytree(src, SITE)
+        apply_new_build(PAGES)
     for rel, text in PAGES.items():
         write(SITE / rel, text)
-    write(SITE / "css" / "style.css", themed_css(CSS, THEME))
+    write(SITE / "css" / "style.css", themed_css(CSS + (NEW_CSS if NEW else ""), THEME))
     write(SITE / "js" / "main.js", JS)
     write(SITE / "assets" / "img" / "logo.svg", LOGO)
     write(SITE / "assets" / "img" / "favicon.svg", FAVICON)
