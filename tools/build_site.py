@@ -23,7 +23,7 @@ REPO = "https://github.com/KumaranBabu/firetwins"          # public source repos
 RELEASES = REPO + "/releases"
 INSTALLER_VERSION = "0.3.0"
 INSTALLER = "https://drive.google.com/file/d/1LPBOi9uGnz14r5eNVUb1h2WFnziVBt1J/view?usp=drive_link"
-INSTALLER_SHA256 = "1d81ff526f94e4cb291467a5f92ff1170014e744ceca4183bfe6e72e021ed4ba"
+INSTALLER_SHA256 = "b780916c5dbaed602f7e3aa1c5c97368fffe812888aa94122a07dcdf558e6f96"
 INSTALLER_SIZE = "250 MB"
 FDS_VERSION = "6.10.1"
 # --------------------------------------------------------------------------------------------------------------------
