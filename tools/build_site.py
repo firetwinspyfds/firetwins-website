@@ -737,9 +737,9 @@ if THEME not in THEMES:
 
 
 # ---- review build: python tools/build_site.py --new   writes ../site_new (a copy of site/ plus the improvements below); site/ is untouched
-NEW = "--new" in sys.argv
-if NEW:
-    SITE = HERE.parent / "site_new"
+NEW = True   # the review additions are now part of the normal build (confirmed by owner 2026-12-02)
+if "--new" in sys.argv:
+    SITE = HERE.parent / "site_new"   # optional: build into a scratch copy instead of site/
 
 NEW_CSS = """
 /* --- review build additions --- */
@@ -826,10 +826,6 @@ def apply_new_build(pages):
 
 def main():
     if NEW:
-        import shutil
-        src = HERE.parent / "site"
-        shutil.rmtree(SITE, ignore_errors=True)
-        shutil.copytree(src, SITE)
         apply_new_build(PAGES)
     for rel, text in PAGES.items():
         write(SITE / rel, text)
