@@ -29,54 +29,17 @@
 </header>
 <main id="main">
 
-<section class="hero slider" aria-roledescription="carousel" aria-label="FireTwins highlights">
-  <div class="slides">
-    <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 of 4">
-      <div class="slide-bg"><video class="slide-video" muted loop playsinline preload="none" poster="assets/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices"><source data-src="assets/media/hero-couch-fire.webm" type="video/webm"><source data-src="assets/media/hero-couch-fire.mp4" type="video/mp4"></video></div>
-      <div class="slide-text">
-        <p class="eyebrow">01 &middot; Fire dynamics simulation</p>
-        <h1>Fire dynamics simulations using FDS/SMV</h1>
-        <p class="lead">Fire and smoke studies for buildings, tunnels and industrial spaces, run with the NIST Fire Dynamics Simulator and Smokeview.</p>
-        <p class="cta"><a class="btn" href="services.html">Our services</a> <a class="btn ghost" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Request a consultation</a></p>
-      </div>
-    </div>
-    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
-      <div class="wrap slide-grid">
-        <div class="slide-text">
-          <p class="eyebrow">02 &middot; The software</p>
-          <h1>Free, open-source graphical interface for FDS/SMV</h1>
-          <p class="lead">FireTwins builds, runs and views FDS models on your desktop. The calculations are done by NIST's own FDS/SMV solvers.</p>
-          <p class="cta"><a class="btn" href="software.html">About the software</a></p>
-        </div>
-        <figure class="shot"><img src="assets/img/app-model.webp" width="1200" height="655" alt="The FireTwins model editor showing a 3D building model" loading="lazy"></figure>
-      </div>
-    </div>
-    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
-      <div class="wrap slide-grid">
-        <div class="slide-text">
-          <p class="eyebrow">03 &middot; Verification and validation</p>
-          <h1>FireTwins you can verify</h1>
-          <p class="lead">No real differences from the official FDS input in <strong>26 of 26</strong> input files checked, and results compared with experiment and NIST reference data.</p>
-          <p class="cta"><a class="btn" href="validation.html">See the verification and validation</a></p>
-        </div>
-        <figure class="shot light"><img src="assets/img/aalto-hrr.png" width="1120" height="644" alt="Heat release rate from the Aalto Woods case compared with the experiment" loading="lazy"></figure>
-      </div>
-    </div>
-    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
-      <div class="slide-bg"><video class="slide-video" muted loop playsinline preload="none" poster="assets/media/room-temperature-poster.jpg" aria-label="Animated temperature slice through a compartment with a door opening"><source data-src="assets/media/room-temperature.webm" type="video/webm"><source data-src="assets/media/room-temperature.mp4" type="video/mp4"></video></div>
-      <div class="slide-text">
-        <p class="eyebrow">04 &middot; Consulting</p>
-        <h1>Smoke control, tenability and model review</h1>
-        <p class="lead">Independent, checkable fire-simulation studies for clients worldwide, starting in the Gulf region.</p>
-        <p class="cta"><a class="btn" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Request a consultation</a> <a class="btn ghost" href="gallery.html">See the gallery</a></p>
-      </div>
-    </div>
-  </div>
-  <div class="slider-ui wrap" hidden>
-    <button class="s-prev" type="button" aria-label="Previous slide">&#8249;</button>
-    <div class="s-dots"></div>
-    <button class="s-next" type="button" aria-label="Next slide">&#8250;</button>
-    <button class="s-pause" type="button" aria-label="Pause slideshow">Pause</button>
+<section class="hero hero-single" aria-label="FireTwins">
+  <div class="slide-bg"><video class="hero-video" muted loop playsinline preload="none" poster="assets/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices"><source data-src="assets/media/hero-couch-fire.webm" type="video/webm"><source data-src="assets/media/hero-couch-fire.mp4" type="video/mp4"></video></div>
+  <div class="hero-inner wrap">
+    <p class="eyebrow">Fire engineering &middot; CFD experts</p>
+    <h1>FireTwins</h1>
+    <ul class="hero-points">
+      <li>Fire dynamics simulations using FDS/SMV</li>
+      <li>Extensive Verification &amp; Validation</li>
+      <li>Free, open-source graphical user interface for FDS/SMV</li>
+    </ul>
+    <p class="cta"><a class="btn" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Request a consultation</a> <a class="btn ghost" href="validation.html">See the validation</a> <a class="btn ghost" href="software.html">Get the software</a></p>
   </div>
 </section>
 
@@ -94,7 +57,7 @@
   <div class="cards">
     <article class="card"><h3>Fire and smoke modelling</h3><p>Fire scenarios in buildings and infrastructure, modelled with the NIST Fire Dynamics Simulator.</p></article>
     <article class="card"><h3>Smoke control and ventilation</h3><p>Smoke movement, ventilation and tenability studies, checked against your design criteria.</p></article>
-    <article class="card"><h3>Model review and training</h3><p>Independent review of existing FDS models, and practical training for engineering teams.</p></article>
+    <article class="card"><h3>Expert-run studies and reports</h3><p>Our CFD engineers run the simulations and write the report, with every input and assumption stated so the work can be checked.</p></article>
   </div>
   <p><a href="services.html">All services</a></p>
 </section>
@@ -103,11 +66,10 @@
 <section class="wrap section">
   <h2>How a project works</h2>
   <ol class="steps">
-    <li><strong>Enquiry</strong><span>You describe the building, the question and the criteria that apply.</span></li>
-    <li><strong>Scope and quote</strong><span>We agree scenarios, deliverables and the time frame.</span></li>
-    <li><strong>Model and run</strong><span>We build the FDS model, check it and run the cases.</span></li>
-    <li><strong>Report</strong><span>Inputs, assumptions, FDS version and results, stated in full.</span></li>
-    <li><strong>Review</strong><span>You or a third party can repeat and check the work.</span></li>
+    <li><strong>Brief</strong><span>You share the drawings, the fire-safety question and the criteria that apply.</span></li>
+    <li><strong>Expert modelling</strong><span>Our CFD engineers build the FDS model and record every assumption.</span></li>
+    <li><strong>Simulation and checks</strong><span>We run FDS, check the mesh and numerics, and test sensitivity.</span></li>
+    <li><strong>Report</strong><span>Results, inputs and assumptions delivered, open to independent review.</span></li>
   </ol>
 </section>
 <section class="who"><div class="wrap section">
