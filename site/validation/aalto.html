@@ -11,7 +11,7 @@
 <meta property="og:title" content="Aalto Woods validation | FireTwins">
 <meta property="og:description" content="Aalto Woods: FireTwins input reproduction against the official FDS validation inputs and results comparison.">
 <meta property="og:url" content="https://www.fire-twins.com/validation/aalto.html">
-<meta property="og:image" content="https://www.fire-twins.com/assets/media/hero-couch-fire-poster.jpg">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
 <meta name="theme-color" content="#0f2742">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/style.css">
@@ -23,14 +23,14 @@
   <div class="wrap bar">
     <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../services.html">Services</a></li><li><a href="../validation.html" aria-current="page">Validation</a></li><li><a href="../software.html">Software</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
     <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
   </div>
 </header>
 <main id="main">
 
 <section class="wrap section page-head">
-  <p class="eyebrow"><a href="../validation.html">Validation</a></p>
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
   <h1>Aalto Woods</h1>
   <p class="lead2">Wood combustion cases from the FDS validation suite: spruce and pine, flaming and smouldering, with and without nitrogen, plus two room-corner cases.</p>
 </section>
@@ -45,7 +45,7 @@
 <h2>Level 2: results comparison</h2>
 <h3>Spruce, flaming, 25 kW/m²</h3>
 <p> We ran the input built in FireTwins and the official reference input with the same FDS version (6.10.1) and compared the heat release rate per unit area with the experiment.</p>
-<figure class="plot"><img src="../assets/img/aalto-hrr.png" width="1120" height="644" loading="lazy" alt="Heat release rate per unit area over 30 minutes: the experiment, the reference input run and the FireTwins-built input run. The two FDS curves lie on top of each other and stay below the experiment.">
+<figure class="plot"><img src="../validation/img/aalto-hrr.png" width="1120" height="644" loading="lazy" alt="Heat release rate per unit area over 30 minutes: the experiment, the reference input run and the FireTwins-built input run. The two FDS curves lie on top of each other and stay below the experiment.">
 <figcaption>The two FDS curves coincide. Both stay below the experiment in the early peak and the second maximum.</figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
 <tr><td>Peak, experiment</td><td>141.8 kW/m²</td></tr>
@@ -57,7 +57,7 @@
 <p>What this shows: an input built in FireTwins gives the same FDS result as the official input. It also shows that FDS under-predicts this experiment in both cases, which is consistent with the FDS curve published in the NIST validation guide. We report the difference as it is.</p>
 <h3>Spruce, flaming, 35 kW/m²</h3>
 <p>Same method: the input built in FireTwins and the official input, both run with FDS 6.10.1, compared with the experiment.</p>
-<figure class="plot"><img src="../assets/img/aalto-hrr-spruce-35.png" width="1690" height="600" loading="lazy" alt="Spruce flaming 35 kW/m2: heat release rate per unit area for the experiment, the official input run and the FireTwins input run, and the difference between the two runs.">
+<figure class="plot"><img src="../validation/img/aalto-hrr-spruce-35.png" width="1690" height="600" loading="lazy" alt="Spruce flaming 35 kW/m2: heat release rate per unit area for the experiment, the official input run and the FireTwins input run, and the difference between the two runs.">
 <figcaption>Left: the two FDS curves coincide and differ from the experiment in the same way. Right: difference between the two runs.</figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
 <tr><td>Peak, experiment</td><td>151.3 kW/m² (at 40 s)</td></tr>
@@ -80,9 +80,9 @@
       <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
     </div>
     <ul class="foot-links">
-      <li><a href="../services.html">Services</a></li>
-      <li><a href="../validation.html">Validation</a></li>
-      <li><a href="../software.html">Software</a></li>
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
       <li><a href="../legal.html">Legal and licence</a></li>
       <li><a href="../privacy.html">Privacy policy</a></li>
     </ul>

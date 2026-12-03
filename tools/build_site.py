@@ -2,7 +2,7 @@
 
 Run:  python webpage/tools/build_site.py
 Re-running rewrites every .html, css/style.css, js/main.js, the logo/favicon, sitemap.xml and robots.txt.
-It never touches assets/media, assets/img (photos, plots) or validation/files (copied validation material).
+It never touches simulation/media, validation/img, validation/files, software/img (animations, plots, copied validation material) or assets/img (logo).
 Domain, contact email and repository address are set once in the SETTINGS block below.
 """
 from __future__ import annotations
@@ -29,8 +29,8 @@ INSTALLER_SIZE = "250 MB"
 FDS_VERSION = "6.10.1"
 # --------------------------------------------------------------------------------------------------------------------
 
-NAV = [("index.html", "Home"), ("services.html", "Services"), ("validation.html", "Validation"),
-       ("software.html", "Software"), ("gallery.html", "Gallery"), ("about.html", "About"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("simulation/index.html", "Simulation"), ("validation/index.html", "Validation"),
+       ("software/index.html", "Software"), ("about.html", "About"), ("contact.html", "Contact")]
 
 CASES = {
     "aalto": dict(name="Aalto Woods", folder="aalto", page="aalto.html",
@@ -55,13 +55,13 @@ def case_counts(folder: str):
 
 
 # ---- shared page frame -----------------------------------------------------------------------------------------------
-def frame(rel: str, title: str, desc: str, body: str, og_image: str = "assets/media/hero-couch-fire-poster.jpg", ld: str = "") -> str:
+def frame(rel: str, title: str, desc: str, body: str, og_image: str = "simulation/media/hero-couch-fire-poster.jpg", ld: str = "") -> str:
     depth = rel.count("/")
     root = "../" * depth
     url = f"{DOMAIN}/{rel}" if rel != "index.html" else DOMAIN + "/"
     nav = ""
     for href, label in NAV:
-        cur = ' aria-current="page"' if (href == rel or (rel.startswith("validation/") and href == "validation.html")) else ""
+        cur = ' aria-current="page"' if (href == rel or (href != "index.html" and "/" in href and rel.startswith(href.split("/")[0] + "/"))) else ""
         nav += f'<li><a href="{root}{href}"{cur}>{label}</a></li>'
     full_title = title if title.startswith("FireTwins") else f"{title} | FireTwins"
     return f"""<!doctype html>
@@ -103,9 +103,9 @@ def frame(rel: str, title: str, desc: str, body: str, og_image: str = "assets/me
       <a href="mailto:{EMAIL}">{EMAIL}</a>
     </div>
     <ul class="foot-links">
-      <li><a href="{root}services.html">Services</a></li>
-      <li><a href="{root}validation.html">Validation</a></li>
-      <li><a href="{root}software.html">Software</a></li>
+      <li><a href="{root}simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="{root}validation/index.html">Validation</a></li>
+      <li><a href="{root}software/index.html">Software</a></li>
       <li><a href="{root}legal.html">Legal and licence</a></li>
       <li><a href="{root}privacy.html">Privacy policy</a></li>
     </ul>
@@ -121,9 +121,9 @@ def frame(rel: str, title: str, desc: str, body: str, og_image: str = "assets/me
 def video(name: str, label: str, caption: str, hero: bool = False) -> str:
     cls = "media hero-media" if hero else "media"
     return f"""<figure class="{cls}">
-  <video muted loop playsinline preload="none" poster="{{ROOT}}assets/media/{name}-poster.jpg" aria-label="{html.escape(label)}" controls>
-    <source data-src="{{ROOT}}assets/media/{name}.webm" type="video/webm">
-    <source data-src="{{ROOT}}assets/media/{name}.mp4" type="video/mp4">
+  <video muted loop playsinline preload="none" poster="{{ROOT}}simulation/media/{name}-poster.jpg" aria-label="{html.escape(label)}" controls>
+    <source data-src="{{ROOT}}simulation/media/{name}.webm" type="video/webm">
+    <source data-src="{{ROOT}}simulation/media/{name}.mp4" type="video/mp4">
   </video>
   <button class="vbtn" type="button" aria-label="Pause animation" hidden>Pause</button>
   <figcaption>{caption}</figcaption>
@@ -147,16 +147,15 @@ add("index.html", "FireTwins: fire simulation you can verify",
     "FDS fire and smoke modelling for buildings, tunnels and industrial spaces, backed by open tools and published validation.",
     f"""
 <section class="hero hero-single" aria-label="FireTwins">
-  <div class="slide-bg"><video class="hero-video" muted loop playsinline preload="none" poster="{{ROOT}}assets/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices"><source data-src="{{ROOT}}assets/media/hero-couch-fire.webm" type="video/webm"><source data-src="{{ROOT}}assets/media/hero-couch-fire.mp4" type="video/mp4"></video></div>
+  <div class="slide-bg"><video class="hero-video" muted loop playsinline preload="none" poster="{{ROOT}}simulation/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices"><source data-src="{{ROOT}}simulation/media/hero-couch-fire.webm" type="video/webm"><source data-src="{{ROOT}}simulation/media/hero-couch-fire.mp4" type="video/mp4"></video></div>
   <div class="hero-inner wrap">
     <p class="eyebrow">Fire engineering &middot; CFD experts</p>
     <h1>FireTwins</h1>
     <ul class="hero-points">
-      <li>Fire dynamics simulations using FDS/SMV</li>
-      <li>Extensive Verification &amp; Validation</li>
-      <li>Free, open-source graphical user interface for FDS/SMV</li>
+      <li><a href="{{ROOT}}simulation/index.html">Fire dynamics simulations using FDS/SMV</a></li>
+      <li><a href="{{ROOT}}validation/index.html">Extensive Verification &amp; Validation</a></li>
+      <li><a href="{{ROOT}}software/index.html">Free, open-source graphical user interface for FDS/SMV</a></li>
     </ul>
-    <p class="cta"><a class="btn" href="mailto:{EMAIL}?subject=Project%20enquiry">Request a consultation</a> <a class="btn ghost" href="{{ROOT}}validation.html">See the validation</a> <a class="btn ghost" href="{{ROOT}}software.html">Get the software</a></p>
   </div>
 </section>
 
@@ -167,14 +166,14 @@ add("index.html", "FireTwins: fire simulation you can verify",
     <article class="card"><h3>Smoke control and ventilation</h3><p>Smoke movement, ventilation and tenability studies, checked against your design criteria.</p></article>
     <article class="card"><h3>Expert-run studies and reports</h3><p>Our CFD engineers run the simulations and write the report, with every input and assumption stated so the work can be checked.</p></article>
   </div>
-  <p><a href="{{ROOT}}services.html">All services</a></p>
+  <p><a href="{{ROOT}}simulation/index.html">All services</a></p>
 </section>
 
 <section class="band">
   <div class="wrap section">
     <h2>Validation in the open</h2>
     <p class="lead2">We publish our validation work so you can check it. Today that is {len(CASES)} case sets from the FDS validation suite: FireTwins builds each FDS input file, and an automatic comparison against the official input shows <strong>no real differences in {ident_files} of {total_files} input files</strong>. The Aalto Woods case also compares simulated results with the experiment.</p>
-    <p><a class="btn" href="{{ROOT}}validation.html">Open the validation</a></p>
+    <p><a class="btn" href="{{ROOT}}validation/index.html">Open the validation</a></p>
   </div>
 </section>
 
@@ -182,14 +181,14 @@ add("index.html", "FireTwins: fire simulation you can verify",
   <div>
     <h2>Free, open-source software</h2>
     <p>FireTwins is a desktop program for building, running and viewing FDS models. It is free software under the GNU General Public License, and its source code is public.</p>
-    <p><a class="btn ghost-dark" href="{{ROOT}}software.html">About the software</a></p>
+    <p><a class="btn ghost-dark" href="{{ROOT}}software/index.html">About the software</a></p>
   </div>
   <div>{video("room-temperature", "Animated temperature slice through a compartment with a door opening", "Compartment with a door opening, temperature slice. Demonstration model.")}</div>
 </section>
 """, ld=org_ld)
 
 # ---- Services ---------------------------------------------------------------------------------------------------------
-add("services.html", "Consulting services",
+add("simulation/index.html", "Consulting services",
     "FDS fire simulation run and reported by senior CFD experts: fire and smoke modelling, smoke control and tenability studies.",
     f"""
 <section class="wrap section page-head">
@@ -203,6 +202,7 @@ add("services.html", "Consulting services",
     <article class="card"><h3>Smoke control and tenability</h3><p>Ventilation and smoke-control concepts, and conditions along escape routes over time, compared with the criteria you specify.</p></article>
     <article class="card"><h3>A report you can check</h3><p>Results, conclusions, inputs, assumptions and FDS version, stated in full so an independent reviewer can repeat the work.</p></article>
   </div>
+  <p><a href="{{ROOT}}simulation/gallery.html">See animations from our simulations (gallery)</a></p>
   <p class="small">We provide simulation studies and reports. We do not sell training or software support packages.</p>
 </section>
 <section class="band"><div class="wrap section">
@@ -224,7 +224,7 @@ for c in CASES.values():
     n, k = case_counts(c["folder"])
     rows += (f'<tr><td><a href="{{ROOT}}validation/{c["page"]}">{c["name"]}</a></td><td>{n}</td><td>{k} of {n}</td>'
              f'<td>{c["hasl2"] if c["hasl2"] else f"0 of {n} (not yet published)"}</td></tr>')
-add("validation.html", "Validation",
+add("validation/index.html", "Validation",
     "Open validation cases from the FDS validation suite: input reproduction and results comparison, with downloadable files.",
     f"""
 <section class="wrap section page-head">
@@ -261,7 +261,7 @@ def case_page(key, c):
 <h2>Level 2: results comparison</h2>
 <h3>Spruce, flaming, 25 kW/m²</h3>
 <p> We ran the input built in FireTwins and the official reference input with the same FDS version ({FDS_VERSION}) and compared the heat release rate per unit area with the experiment.</p>
-<figure class="plot"><img src="{{ROOT}}assets/img/aalto-hrr.png" width="1120" height="644" loading="lazy" alt="Heat release rate per unit area over 30 minutes: the experiment, the reference input run and the FireTwins-built input run. The two FDS curves lie on top of each other and stay below the experiment.">
+<figure class="plot"><img src="{{ROOT}}validation/img/aalto-hrr.png" width="1120" height="644" loading="lazy" alt="Heat release rate per unit area over 30 minutes: the experiment, the reference input run and the FireTwins-built input run. The two FDS curves lie on top of each other and stay below the experiment.">
 <figcaption>The two FDS curves coincide. Both stay below the experiment in the early peak and the second maximum.</figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
 <tr><td>Peak, experiment</td><td>141.8 kW/m²</td></tr>
@@ -273,7 +273,7 @@ def case_page(key, c):
 <p>What this shows: an input built in FireTwins gives the same FDS result as the official input. It also shows that FDS under-predicts this experiment in both cases, which is consistent with the FDS curve published in the NIST validation guide. We report the difference as it is.</p>
 <h3>Spruce, flaming, 35 kW/m²</h3>
 <p>Same method: the input built in FireTwins and the official input, both run with FDS {FDS_VERSION}, compared with the experiment.</p>
-<figure class="plot"><img src="{{ROOT}}assets/img/aalto-hrr-spruce-35.png" width="1690" height="600" loading="lazy" alt="Spruce flaming 35 kW/m2: heat release rate per unit area for the experiment, the official input run and the FireTwins input run, and the difference between the two runs.">
+<figure class="plot"><img src="{{ROOT}}validation/img/aalto-hrr-spruce-35.png" width="1690" height="600" loading="lazy" alt="Spruce flaming 35 kW/m2: heat release rate per unit area for the experiment, the official input run and the FireTwins input run, and the difference between the two runs.">
 <figcaption>Left: the two FDS curves coincide and differ from the experiment in the same way. Right: difference between the two runs.</figcaption></figure>
 <div class="table-wrap"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
 <tr><td>Peak, experiment</td><td>151.3 kW/m² (at 40 s)</td></tr>
@@ -294,15 +294,15 @@ def case_page(key, c):
 <tr><td>plume_rise_3</td><td>+5.2 K/km</td><td>224 m</td><td>229 m</td><td>196 to 276 m</td><td>+2 %</td></tr>
 </tbody></table></div>
 <h3>Plume height over time</h3>
-<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_1_height.png" width="1040" height="546" loading="lazy" alt="Case 1: plume height over 900 s, the FDS value fluctuates between about 210 and 410 m around a mean of 332 m, above the correlation value of 290 m."><figcaption>Case 1. The shaded part (400 to 900 s) is the averaging window. Before about 340 s the plume has not yet reached the measuring position.</figcaption></figure>
-<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_2_height.png" width="1040" height="546" loading="lazy" alt="Case 2: plume height over 900 s, the FDS value fluctuates between about 245 and 650 m around a mean of 419 m, close to the correlation value of 443 m."><figcaption>Case 2. The measured height jumps between about 245 and 650 m.</figcaption></figure>
-<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_3_height.png" width="1040" height="546" loading="lazy" alt="Case 3: plume height over 900 s, the FDS value fluctuates between about 196 and 276 m around a mean of 229 m, close to the correlation value of 224 m."><figcaption>Case 3. The FDS mean is within 2 % of the correlation. The height moves in steps because the peak jumps from one grid cell to the next.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}validation/img/plume_rise_1_height.png" width="1040" height="546" loading="lazy" alt="Case 1: plume height over 900 s, the FDS value fluctuates between about 210 and 410 m around a mean of 332 m, above the correlation value of 290 m."><figcaption>Case 1. The shaded part (400 to 900 s) is the averaging window. Before about 340 s the plume has not yet reached the measuring position.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}validation/img/plume_rise_2_height.png" width="1040" height="546" loading="lazy" alt="Case 2: plume height over 900 s, the FDS value fluctuates between about 245 and 650 m around a mean of 419 m, close to the correlation value of 443 m."><figcaption>Case 2. The measured height jumps between about 245 and 650 m.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}validation/img/plume_rise_3_height.png" width="1040" height="546" loading="lazy" alt="Case 3: plume height over 900 s, the FDS value fluctuates between about 196 and 276 m around a mean of 229 m, close to the correlation value of 224 m."><figcaption>Case 3. The FDS mean is within 2 % of the correlation. The height moves in steps because the peak jumps from one grid cell to the next.</figcaption></figure>
 <h3>Contours on the centre plane at 900 s</h3>
-<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_1_so2.png" width="1300" height="572" loading="lazy" alt="Case 1: SO2 mass fraction on the centre plane, the plume rises from the 75 m stack and spreads downwind between about 100 and 400 m height."><figcaption>Case 1: SO<sub>2</sub> mass fraction (logarithmic scale). The dashed line is the correlation height.</figcaption></figure>
-<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_2_so2.png" width="1300" height="572" loading="lazy" alt="Case 2: SO2 mass fraction on the centre plane, a deeper and higher plume than case 1."><figcaption>Case 2: SO<sub>2</sub> mass fraction. The weaker stability lets the plume rise higher.</figcaption></figure>
-<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_2_temperature.png" width="1300" height="572" loading="lazy" alt="Case 2: air temperature on the centre plane, with the hot exhaust close to the stack and a stable temperature gradient above."><figcaption>Case 2: air temperature. White areas have no mesh: the model is built from nested blocks.</figcaption></figure>
-<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_3_so2.png" width="1300" height="572" loading="lazy" alt="Case 3: SO2 mass fraction on the centre plane, a lower plume than cases 1 and 2."><figcaption>Case 3: SO<sub>2</sub> mass fraction. The temperature rises with height here, which keeps the plume low.</figcaption></figure>
-<figure class="plot"><img src="{{ROOT}}assets/img/plume_rise_3_temperature.png" width="1300" height="572" loading="lazy" alt="Case 3: air temperature on the centre plane."><figcaption>Case 3: air temperature.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}validation/img/plume_rise_1_so2.png" width="1300" height="572" loading="lazy" alt="Case 1: SO2 mass fraction on the centre plane, the plume rises from the 75 m stack and spreads downwind between about 100 and 400 m height."><figcaption>Case 1: SO<sub>2</sub> mass fraction (logarithmic scale). The dashed line is the correlation height.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}validation/img/plume_rise_2_so2.png" width="1300" height="572" loading="lazy" alt="Case 2: SO2 mass fraction on the centre plane, a deeper and higher plume than case 1."><figcaption>Case 2: SO<sub>2</sub> mass fraction. The weaker stability lets the plume rise higher.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}validation/img/plume_rise_2_temperature.png" width="1300" height="572" loading="lazy" alt="Case 2: air temperature on the centre plane, with the hot exhaust close to the stack and a stable temperature gradient above."><figcaption>Case 2: air temperature. White areas have no mesh: the model is built from nested blocks.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}validation/img/plume_rise_3_so2.png" width="1300" height="572" loading="lazy" alt="Case 3: SO2 mass fraction on the centre plane, a lower plume than cases 1 and 2."><figcaption>Case 3: SO<sub>2</sub> mass fraction. The temperature rises with height here, which keeps the plume low.</figcaption></figure>
+<figure class="plot"><img src="{{ROOT}}validation/img/plume_rise_3_temperature.png" width="1300" height="572" loading="lazy" alt="Case 3: air temperature on the centre plane."><figcaption>Case 3: air temperature.</figcaption></figure>
 <p>What this shows: the peak position moves a lot in time, so one mean value does not describe it well. We report the mean, the range and the scatter as they are. The NIST validation guide states no tolerance for this case and shows its own FDS curves against the correlation. Those curves scatter in a similar way (case 1 above the correlation, case 2 swinging widely, case 3 close to it), so these runs behave as that guide shows. The input built in FireTwins has no real difference from the official input (Level 1 above).</p>"""
     elif key == "atf":
         l2 = f"""
@@ -314,7 +314,7 @@ def case_page(key, c):
 <p>Not yet published for this case. Until the run has been completed and reviewed, this page claims Level 1 only.</p>"""
     body = f"""
 <section class="wrap section page-head">
-  <p class="eyebrow"><a href="{{ROOT}}validation.html">Validation</a></p>
+  <p class="eyebrow"><a href="{{ROOT}}validation/index.html">Validation</a></p>
   <h1>{c['name']}</h1>
   <p class="lead2">{c['blurb']}</p>
 </section>
@@ -337,7 +337,7 @@ for key, c in CASES.items():
 
 # ---- Software ---------------------------------------------------------------------------------------------------------
 sw_ld = f"""<script type="application/ld+json">{{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FireTwins","applicationCategory":"EngineeringApplication","operatingSystem":"Windows","license":"https://www.gnu.org/licenses/gpl-3.0.html","isAccessibleForFree":true,"url":"{DOMAIN}/software.html"}}</script>"""
-add("software.html", "Software",
+add("software/index.html", "Software",
     "FireTwins is free, open-source software for building, running and viewing FDS fire models.",
     f"""
 <section class="wrap section page-head">
@@ -364,7 +364,7 @@ add("software.html", "Software",
     </ul>
     <p class="small">FDS and Smokeview are developed by NIST and are installed separately. They are not part of FireTwins.</p>
   </div>
-  <div><figure class="plot"><img src="{{ROOT}}assets/img/app-model.webp" width="1200" height="655" loading="lazy" alt="The FireTwins window with the project tree on the left and a 3D model of a test enclosure"><figcaption>The FireTwins editor with a validation model open.</figcaption></figure></div>
+  <div><figure class="plot"><img src="{{ROOT}}software/img/app-model.webp" width="1200" height="655" loading="lazy" alt="The FireTwins window with the project tree on the left and a 3D model of a test enclosure"><figcaption>The FireTwins editor with a validation model open.</figcaption></figure></div>
 </section>
 <section class="band"><div class="wrap section">
   <h2>Licence</h2>
@@ -373,7 +373,7 @@ add("software.html", "Software",
 """, ld=sw_ld)
 
 # ---- Gallery ----------------------------------------------------------------------------------------------------------
-add("gallery.html", "Gallery",
+add("simulation/gallery.html", "Gallery",
     "Animated FDS simulations rendered in the FireTwins results viewer.",
     f"""
 <section class="wrap section page-head">
@@ -413,7 +413,7 @@ add("about.html", "About",
   </ul>
   <p>This breadth lets us judge a fire model the way a CFD specialist does: meshes, numerical settings, boundary conditions and what the results can and cannot support.</p>
   <h2 id="quality">How the software is checked</h2>
-  <p>The calculations in FireTwins are done by FDS and Smokeview from NIST. FireTwins is only the graphical interface around them: it builds the input, runs FDS and shows the results. Its quality is therefore shown by <a href="{{ROOT}}validation.html">verification and validation</a>: we build published NIST cases through FireTwins and compare the results with the NIST reference data, differences included.</p>
+  <p>The calculations in FireTwins are done by FDS and Smokeview from NIST. FireTwins is only the graphical interface around them: it builds the input, runs FDS and shows the results. Its quality is therefore shown by <a href="{{ROOT}}validation/index.html">verification and validation</a>: we build published NIST cases through FireTwins and compare the results with the NIST reference data, differences included.</p>
   <h2>Get in touch</h2>
   <p>Write to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </section>
@@ -553,9 +553,14 @@ h3{margin:.2em 0 .3em}
 .hero-inner{width:100%;box-sizing:border-box;position:relative;z-index:2;padding-top:64px;padding-bottom:64px}
 .hero-inner .eyebrow{color:var(--cyan)}
 .hero-inner h1{font-size:clamp(2.4rem,6vw,3.8rem);color:#fff;margin:.15em 0 .3em}
-.hero-points{list-style:none;margin:0 0 22px;padding:0;max-width:34em}
-.hero-points li{position:relative;padding:8px 0 8px 34px;font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;line-height:1.3;color:#fff}
-.hero-points li::before{content:"";position:absolute;left:4px;top:.85em;width:14px;height:14px;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
+.hero-points{list-style:none;margin:6px 0 0;padding:0}
+.hero-points li{position:relative;padding:10px 0 10px 38px;font-size:clamp(1.3rem,3.4vw,2.15rem);font-weight:700;line-height:1.25}
+.hero-points li::before{content:"";position:absolute;left:5px;top:1.05em;width:15px;height:15px;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
+.hero-points a{color:#fff;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .15s,color .15s}
+.hero-points a::after{content:" 92";color:var(--accent);opacity:.0;transition:opacity .15s}
+.hero-points a:hover,.hero-points a:focus-visible{color:#ffd2b8;border-bottom-color:var(--accent)}
+.hero-points a:hover::after,.hero-points a:focus-visible::after{opacity:1}
+@media (min-width:1000px){.hero-points li{white-space:nowrap}}
 @media (max-width:820px){.hero-single{min-height:460px}}
 .card{border-top:3px solid var(--accent);transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(10,28,46,.15)}
@@ -686,17 +691,6 @@ NEW_CSS = """
 @media (prefers-color-scheme:dark){.stat b{color:#ff9a8c}}
 """
 
-HOME_EXTRA_AFTER_HERO = """
-<section class="stats" aria-label="Key facts">
-  <div class="wrap">
-    <div class="stat"><b>{ident_files} of {total_files}</b><span>input files reproduce the official FDS input</span></div>
-    <div class="stat"><b>{ncases}</b><span>FDS validation case sets published</span></div>
-    <div class="stat"><b>FDS {FDS_VERSION}</b><span>NIST solver, Smokeview for results</span></div>
-    <div class="stat"><b>GPL</b><span>free software, public source code</span></div>
-  </div>
-</section>
-"""
-
 HOME_EXTRA_BEFORE_VALIDATION = """
 <section class="wrap section">
   <h2>How a project works</h2>
@@ -734,12 +728,9 @@ def apply_new_build(pages):
         h = h.replace("</nav>\n  </div>\n</header>", "</nav>\n    " + cta + "\n  </div>\n</header>", 1)
         if rel == "index.html":
             root = ""
-            extra1 = HOME_EXTRA_AFTER_HERO.replace("{ident_files}", str(ident_files)).replace("{total_files}", str(total_files)) \
-                .replace("{ncases}", str(len(CASES))).replace("{FDS_VERSION}", FDS_VERSION)
             extra2 = HOME_EXTRA_BEFORE_VALIDATION.replace("{ROOT}", root)
-            h = h.replace("</section>\n\n<section class=\"wrap section\">\n  <h2>What we do</h2>", "</section>\n" + extra1 + "\n<section class=\"wrap section\">\n  <h2>What we do</h2>", 1)
             h = h.replace('<section class="band">', extra2 + '\n<section class="band">', 1)
-        if rel == "software.html":
+        if rel == "software/index.html":
             h = h.replace('<section class="wrap section two">', SOFTWARE_EXTRA + '\n<section class="wrap section two">', 1)
         pages[rel] = h
 

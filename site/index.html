@@ -11,7 +11,7 @@
 <meta property="og:title" content="FireTwins: fire simulation you can verify">
 <meta property="og:description" content="FDS fire and smoke modelling for buildings, tunnels and industrial spaces, backed by open tools and published validation.">
 <meta property="og:url" content="https://www.fire-twins.com/">
-<meta property="og:image" content="https://www.fire-twins.com/assets/media/hero-couch-fire-poster.jpg">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
 <meta name="theme-color" content="#0f2742">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
@@ -23,32 +23,22 @@
   <div class="wrap bar">
     <a class="brand" href="index.html" aria-label="FireTwins home"><img src="assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
-    <nav id="site-nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="services.html">Services</a></li><li><a href="validation.html">Validation</a></li><li><a href="software.html">Software</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="simulation/index.html">Simulation</a></li><li><a href="validation/index.html">Validation</a></li><li><a href="software/index.html">Software</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
     <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
   </div>
 </header>
 <main id="main">
 
 <section class="hero hero-single" aria-label="FireTwins">
-  <div class="slide-bg"><video class="hero-video" muted loop playsinline preload="none" poster="assets/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices"><source data-src="assets/media/hero-couch-fire.webm" type="video/webm"><source data-src="assets/media/hero-couch-fire.mp4" type="video/mp4"></video></div>
+  <div class="slide-bg"><video class="hero-video" muted loop playsinline preload="none" poster="simulation/media/hero-couch-fire-poster.jpg" aria-label="Animated 3D view of a simulated couch fire with smoke and temperature slices"><source data-src="simulation/media/hero-couch-fire.webm" type="video/webm"><source data-src="simulation/media/hero-couch-fire.mp4" type="video/mp4"></video></div>
   <div class="hero-inner wrap">
     <p class="eyebrow">Fire engineering &middot; CFD experts</p>
     <h1>FireTwins</h1>
     <ul class="hero-points">
-      <li>Fire dynamics simulations using FDS/SMV</li>
-      <li>Extensive Verification &amp; Validation</li>
-      <li>Free, open-source graphical user interface for FDS/SMV</li>
+      <li><a href="simulation/index.html">Fire dynamics simulations using FDS/SMV</a></li>
+      <li><a href="validation/index.html">Extensive Verification &amp; Validation</a></li>
+      <li><a href="software/index.html">Free, open-source graphical user interface for FDS/SMV</a></li>
     </ul>
-    <p class="cta"><a class="btn" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Request a consultation</a> <a class="btn ghost" href="validation.html">See the validation</a> <a class="btn ghost" href="software.html">Get the software</a></p>
-  </div>
-</section>
-
-<section class="stats" aria-label="Key facts">
-  <div class="wrap">
-    <div class="stat"><b>26 of 26</b><span>input files reproduce the official FDS input</span></div>
-    <div class="stat"><b>4</b><span>FDS validation case sets published</span></div>
-    <div class="stat"><b>FDS 6.10.1</b><span>NIST solver, Smokeview for results</span></div>
-    <div class="stat"><b>GPL</b><span>free software, public source code</span></div>
   </div>
 </section>
 
@@ -59,7 +49,7 @@
     <article class="card"><h3>Smoke control and ventilation</h3><p>Smoke movement, ventilation and tenability studies, checked against your design criteria.</p></article>
     <article class="card"><h3>Expert-run studies and reports</h3><p>Our CFD engineers run the simulations and write the report, with every input and assumption stated so the work can be checked.</p></article>
   </div>
-  <p><a href="services.html">All services</a></p>
+  <p><a href="simulation/index.html">All services</a></p>
 </section>
 
 
@@ -81,7 +71,7 @@
   <div class="wrap section">
     <h2>Validation in the open</h2>
     <p class="lead2">We publish our validation work so you can check it. Today that is 4 case sets from the FDS validation suite: FireTwins builds each FDS input file, and an automatic comparison against the official input shows <strong>no real differences in 26 of 26 input files</strong>. The Aalto Woods case also compares simulated results with the experiment.</p>
-    <p><a class="btn" href="validation.html">Open the validation</a></p>
+    <p><a class="btn" href="validation/index.html">Open the validation</a></p>
   </div>
 </section>
 
@@ -89,12 +79,12 @@
   <div>
     <h2>Free, open-source software</h2>
     <p>FireTwins is a desktop program for building, running and viewing FDS models. It is free software under the GNU General Public License, and its source code is public.</p>
-    <p><a class="btn ghost-dark" href="software.html">About the software</a></p>
+    <p><a class="btn ghost-dark" href="software/index.html">About the software</a></p>
   </div>
   <div><figure class="media">
-  <video muted loop playsinline preload="none" poster="assets/media/room-temperature-poster.jpg" aria-label="Animated temperature slice through a compartment with a door opening" controls>
-    <source data-src="assets/media/room-temperature.webm" type="video/webm">
-    <source data-src="assets/media/room-temperature.mp4" type="video/mp4">
+  <video muted loop playsinline preload="none" poster="simulation/media/room-temperature-poster.jpg" aria-label="Animated temperature slice through a compartment with a door opening" controls>
+    <source data-src="simulation/media/room-temperature.webm" type="video/webm">
+    <source data-src="simulation/media/room-temperature.mp4" type="video/mp4">
   </video>
   <button class="vbtn" type="button" aria-label="Pause animation" hidden>Pause</button>
   <figcaption>Compartment with a door opening, temperature slice. Demonstration model.</figcaption>
@@ -110,9 +100,9 @@
       <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
     </div>
     <ul class="foot-links">
-      <li><a href="services.html">Services</a></li>
-      <li><a href="validation.html">Validation</a></li>
-      <li><a href="software.html">Software</a></li>
+      <li><a href="simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="validation/index.html">Validation</a></li>
+      <li><a href="software/index.html">Software</a></li>
       <li><a href="legal.html">Legal and licence</a></li>
       <li><a href="privacy.html">Privacy policy</a></li>
     </ul>
