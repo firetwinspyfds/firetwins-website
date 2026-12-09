@@ -21,10 +21,10 @@ DOMAIN = "https://www.fire-twins.com"
 EMAIL = "support@fire-twins.com"
 REPO = "https://github.com/KumaranBabu/firetwins"          # public source repository (confirm before launch)
 RELEASES = REPO + "/releases"
-INSTALLER_VERSION = "0.3.1"
-RELEASE_TAG = "v0.3.1"   # GitHub tag of the Release that holds the installer
+INSTALLER_VERSION = "0.3.2"
+RELEASE_TAG = "v0.3.2"   # GitHub tag of the Release that holds the installer
 INSTALLER = RELEASES + "/download/" + RELEASE_TAG + "/FireTwins-Setup-" + INSTALLER_VERSION + ".exe"
-INSTALLER_SHA256 = "17fb052d09b48662f4edf0aedc3e66f39e0f44451488fe9b75e95369e1ac6462"
+INSTALLER_SHA256 = "7f4dde390cc6e932b7cf43350b6e19848204ee4ed8e41bb016e62ece52dc29ed"
 INSTALLER_SIZE = "250 MB"
 FDS_VERSION = "6.10.1"
 # --------------------------------------------------------------------------------------------------------------------
