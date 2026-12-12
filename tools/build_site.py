@@ -35,7 +35,7 @@ NAV = [("index.html", "Home"), ("simulation/index.html", "Simulation"), ("valida
 CASES = {
     "aalto": dict(name="Aalto Woods", folder="aalto", page="aalto.html",
                   blurb="Wood combustion cases from the FDS validation suite: spruce and pine, flaming and smouldering, with and without nitrogen, plus two room-corner cases.",
-                  hasl2="2 of 16 (spruce, flaming, 25 and 35 kW/m²)"),
+                  hasl2="14 of 16 (all cone-calorimeter cases; the two room-corner cases are not run)"),
     "arup": dict(name="ARUP Tunnel", folder="arup", page="arup.html",
                  blurb="A tunnel fire case from the FDS validation suite.", hasl2=False),
     "atf": dict(name="ATF Corridors", folder="atf_corridors", page="atf-corridors.html",
@@ -284,6 +284,7 @@ def case_page(key, c):
 <tr><td>FireTwins run against experiment: MAE / RMSE</td><td>18.2 / 23.6 kW/m²</td></tr>
 </tbody></table></div>
 <p>What this shows: the FireTwins-built input reproduces the official run to within 0.3 % RMS. FDS under-predicts the early peak and the second maximum of this experiment, for both inputs. This is a model result, not an input difference.</p>"""
+        l2 += (Path(__file__).with_name("aalto_more.html").read_text(encoding="utf-8")).replace("{FDS_VERSION}", FDS_VERSION)
     elif key == "disp":
         l2 = f"""
 <h2>Level 2: results comparison (three cases)</h2>
