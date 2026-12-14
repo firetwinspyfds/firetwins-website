@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built from the guide alone | FireTwins</title>
+<meta name="description" content="Inputs for the NIST validation cases built from the validation guide text alone, compared with the official inputs: what matches, what does not, and why.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/guide-only.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="Built from the guide alone | FireTwins">
+<meta property="og:description" content="Inputs for the NIST validation cases built from the validation guide text alone, compared with the official inputs: what matches, what does not, and why.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/guide-only.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>Built from the guide alone</h1>
+  <p class="lead2">A test of how much the validation guide really specifies. We build each case in FireTwins using only the guide's text, tables and figures, and then compare the result with the official NIST input.</p>
+</section>
+<section class="wrap section">
+  <h2>Method</h2>
+  <ol>
+    <li>Read the guide's description of the case. Write down what it gives and what it leaves open.</li>
+    <li>Build the case with the FireTwins programming interface. Each value in the build script is tagged: given in the guide, derived from it, or assumed.</li>
+    <li>Compare the generated input with the official input, after normalising order and defaults. Every difference is counted.</li>
+    <li>Only after that would a case be run. None has been so far, and no case is called verified from this step.</li>
+  </ol>
+  <h2>Status</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Guide section</th><th>Case</th><th>Input files</th><th>Real differences from the official input</th></tr></thead>
+    <tbody><tr><td>3.5</td><td>Backward Facing Step</td><td>1 of 3</td><td>about 300</td></tr><tr><td>3.6</td><td>Beyler Hood</td><td>47</td><td>about 1,630 per file</td></tr><tr><td>3.7</td><td>BGC/GRI LNG Fires</td><td>13</td><td>about 70 per file</td></tr><tr><td>3.8</td><td>Bittern Sprinkler</td><td>21</td><td>56 to 58 per file</td></tr><tr><td>3.9</td><td>Bouchair Solar Chimney</td><td>40</td><td>265 to 457 per file</td></tr></tbody>
+  </table></div>
+  <p class="small">106 of the 111 case sets are still to do. The first four case sets of the guide (Aalto Woods, ARUP Tunnel, ATF Corridors, Atmospheric Dispersion) are on the validation page; they were built with the official input at hand and reproduce it. Reference inputs: the Validation folder of the FDS repository (firemodels/fds).</p>
+  <h2>What we found, case by case</h2>
+  <h3>3.5 Backward Facing Step</h3><p>The guide leaves open the sub-inlet heights, the inlet velocity profile, the eddy length (0.03 m in the guide, 0.003 m in the NIST input) and several numerical settings.</p><h3>3.6 Beyler Hood</h3><p>The guide gives the case table, the 100 cm by 48 cm hood, 3 cm cells, two-step chemistry and a 500 C critical flame temperature. It does not give the staircase shape of the hood, the exhaust flow, the soot and CO yields or the ignition temperatures. Most differences are the hood geometry.</p><h3>3.7 BGC/GRI LNG Fires</h3><p>Fuel, radiative fraction, radiation path length, wind roughness and Obukhov length, and the burning rates agree with the NIST input. The domain, ambient conditions, wind direction and measuring devices are not in the guide. The NIST input uses 3.6 m/s for test 1, where the guide's table says 3.8 m/s.</p><h3>3.8 Bittern Sprinkler</h3><p>Room, materials, sprinklers, fire size, heat of combustion and chemistry come from the guide and its plan. The heat release curve, the cell size, the thermocouple layout and the way sprinkler activation is wired are not in the guide.</p><h3>3.9 Bouchair Solar Chimney</h3><p>The guide's figure does not settle where the hot cavity sits or how tall it is. We read it as a short chimney on the roof; the NIST input uses a vertical channel beside the room. The geometry therefore differs throughout.</p>
+  <h2>What this tells us</h2>
+  <ul>
+    <li>The guide describes the experiments, not complete simulation inputs. A model built from it alone differs from the official input, mostly in geometry, mesh, run time and measuring devices. That is expected, and it is the reason the official inputs are published.</li>
+    <li>Building the cases also showed gaps in FireTwins itself. Each one found so far has been fixed and tested: two-step simple chemistry, ignition-temperature exclusion zone, radiation path length, surface ramp time and default-surface settings, and 155 output quantities that FDS supports but the editor did not offer.</li>
+  </ul>
+  <h2>What this does not claim</h2>
+  <ul>
+    <li>A difference from the official input is not an error in either input. The official input uses choices the guide does not state.</li>
+    <li>No result of FDS is shown on this page. NIST does not endorse FireTwins or our services.</li>
+  </ul>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

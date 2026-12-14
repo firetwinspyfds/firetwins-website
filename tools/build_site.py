@@ -45,6 +45,21 @@ CASES = {
 }
 
 
+# Guide-only generation programme (Validation Guide chapter 3): inputs built from the guide text alone, then compared with the NIST inputs.
+GUIDE_ONLY = [
+    dict(sec="3.5", name="Backward Facing Step", files="1 of 3", diff="about 300",
+         why="The guide leaves open the sub-inlet heights, the inlet velocity profile, the eddy length (0.03 m in the guide, 0.003 m in the NIST input) and several numerical settings."),
+    dict(sec="3.6", name="Beyler Hood", files=47, diff="about 1,630 per file",
+         why="The guide gives the case table, the 100 cm by 48 cm hood, 3 cm cells, two-step chemistry and a 500 C critical flame temperature. It does not give the staircase shape of the hood, the exhaust flow, the soot and CO yields or the ignition temperatures. Most differences are the hood geometry."),
+    dict(sec="3.7", name="BGC/GRI LNG Fires", files=13, diff="about 70 per file",
+         why="Fuel, radiative fraction, radiation path length, wind roughness and Obukhov length, and the burning rates agree with the NIST input. The domain, ambient conditions, wind direction and measuring devices are not in the guide. The NIST input uses 3.6 m/s for test 1, where the guide's table says 3.8 m/s."),
+    dict(sec="3.8", name="Bittern Sprinkler", files=21, diff="56 to 58 per file",
+         why="Room, materials, sprinklers, fire size, heat of combustion and chemistry come from the guide and its plan. The heat release curve, the cell size, the thermocouple layout and the way sprinkler activation is wired are not in the guide."),
+    dict(sec="3.9", name="Bouchair Solar Chimney", files=40, diff="265 to 457 per file",
+         why="The guide's figure does not settle where the hot cavity sits or how tall it is. We read it as a short chimney on the roof; the NIST input uses a vertical channel beside the room. The geometry therefore differs throughout."),
+]
+
+
 def case_counts(folder: str):
     """(files compared, files with no real difference) read from the comparison index that sits in the case folder."""
     p = SITE / "validation" / "files" / folder / "diff_html" / "index.html"
@@ -243,10 +258,52 @@ add("validation/index.html", "Validation",
     <tbody>{rows}</tbody>
   </table></div>
   <p class="small">Reference inputs: the Validation folder of the FDS repository (firemodels/fds). Results use FDS {FDS_VERSION}.</p>
+  <h2>Programme: all 111 cases from the guide</h2>
+  <p>The NIST validation guide describes 111 case sets. We are building every one of them with FireTwins from the guide text alone, then comparing our input with the official one. So far five case sets have been generated this way (the four cases above were built with the official input at hand, so they test a different thing) and <strong>none matches the official input</strong>: the guide does not contain everything the official input does. We list the differences and the reasons, case by case, on <a href="{{ROOT}}validation/guide-only.html">one page</a>. No case in this programme has been simulated yet, and none is called verified.</p>
   <h2>What this does not claim</h2>
   <ul>
     <li>NIST develops and validates FDS. These cases test how FireTwins prepares and runs FDS. NIST does not endorse FireTwins or our services.</li>
     <li>Level 1 does not show that FDS predicts a given fire. Level 2 does, for the cases where it is published, and only within the stated differences.</li>
+  </ul>
+</section>
+""")
+
+
+_go_rows = "".join(f'<tr><td>{g["sec"]}</td><td>{g["name"]}</td><td>{g["files"]}</td><td>{g["diff"]}</td></tr>' for g in GUIDE_ONLY)
+_go_notes = "".join(f'<h3>{g["sec"]} {g["name"]}</h3><p>{g["why"]}</p>' for g in GUIDE_ONLY)
+add("validation/guide-only.html", "Built from the guide alone",
+    "Inputs for the NIST validation cases built from the validation guide text alone, compared with the official inputs: what matches, what does not, and why.",
+    f"""
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="{{ROOT}}validation/index.html">Validation</a></p>
+  <h1>Built from the guide alone</h1>
+  <p class="lead2">A test of how much the validation guide really specifies. We build each case in FireTwins using only the guide's text, tables and figures, and then compare the result with the official NIST input.</p>
+</section>
+<section class="wrap section">
+  <h2>Method</h2>
+  <ol>
+    <li>Read the guide's description of the case. Write down what it gives and what it leaves open.</li>
+    <li>Build the case with the FireTwins programming interface. Each value in the build script is tagged: given in the guide, derived from it, or assumed.</li>
+    <li>Compare the generated input with the official input, after normalising order and defaults. Every difference is counted.</li>
+    <li>Only after that would a case be run. None has been so far, and no case is called verified from this step.</li>
+  </ol>
+  <h2>Status</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Guide section</th><th>Case</th><th>Input files</th><th>Real differences from the official input</th></tr></thead>
+    <tbody>{_go_rows}</tbody>
+  </table></div>
+  <p class="small">106 of the 111 case sets are still to do. The first four case sets of the guide (Aalto Woods, ARUP Tunnel, ATF Corridors, Atmospheric Dispersion) are on the validation page; they were built with the official input at hand and reproduce it. Reference inputs: the Validation folder of the FDS repository (firemodels/fds).</p>
+  <h2>What we found, case by case</h2>
+  {_go_notes}
+  <h2>What this tells us</h2>
+  <ul>
+    <li>The guide describes the experiments, not complete simulation inputs. A model built from it alone differs from the official input, mostly in geometry, mesh, run time and measuring devices. That is expected, and it is the reason the official inputs are published.</li>
+    <li>Building the cases also showed gaps in FireTwins itself. Each one found so far has been fixed and tested: two-step simple chemistry, ignition-temperature exclusion zone, radiation path length, surface ramp time and default-surface settings, and 155 output quantities that FDS supports but the editor did not offer.</li>
+  </ul>
+  <h2>What this does not claim</h2>
+  <ul>
+    <li>A difference from the official input is not an error in either input. The official input uses choices the guide does not state.</li>
+    <li>No result of FDS is shown on this page. NIST does not endorse FireTwins or our services.</li>
   </ul>
 </section>
 """)
