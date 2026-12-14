@@ -481,9 +481,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 64,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-46",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.47",
@@ -521,9 +522,10 @@
    "topic": "Tunnels",
    "ref_files": 100,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-50",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.51",
@@ -540,10 +542,10 @@
    "name": "NBS Multi-Room Experiments",
    "topic": "Compartments and enclosures",
    "ref_files": 3,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 165 to 189 per file (3 files)",
+   "page": "nbs-multi-room.html",
+   "guide_only": true
   },
   {
    "sec": "3.53",
@@ -604,9 +606,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 15,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-58",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.59",
@@ -677,9 +680,10 @@
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 8,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-65",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.66",
@@ -1971,6 +1975,51 @@
    "zip": "validation/files/mccaffrey/mccaffrey_guide_only.zip",
    "zip_kb": 20
   },
+  "3.52": {
+   "folder": "nbs_multi_room",
+   "script": "nbs_multi_room.py",
+   "built": "3 of 3 files",
+   "gen": "fds",
+   "what": "A 100 kW natural gas burner against the rear wall of a small room, a 12.2 m corridor and a second small room, with the end door open or closed. The test checks the hot gas layer temperature and depth.",
+   "given": [
+    "The three tests used, fire size 110 kW and radiative fractions 0.20 and 0.30",
+    "Which tests had the door open",
+    "Drawing: corridor, rooms, doorways and burner dimensions"
+   ],
+   "open": [
+    "Wall and ceiling materials and thicknesses, cell size, run time",
+    "The end door position, run length",
+    "Acetylene content of the fuel in two tests, soot yield",
+    "Thermocouple positions"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "NIST models only the burn room in two meshes (9.8 to 12.2 m, 24 by 34 by 22 cells) and treats the corridor as a boundary; ours models the whole suite in one mesh of 136 by 63 by 27 cells."
+    ],
+    [
+     "Fire",
+     "NIST's burner is at 10.9 to 11.2 m in x, 0.4 to 0.5 m high, driven by a ramp; mine is centred in the room, so the burner position is off by about 0.1 m, and the fire is a constant 110 kW."
+    ],
+    [
+     "Materials",
+     "NIST uses gypsum at 930 kg/m3, 0.17 W/m/K and 1.09 kJ/kg/K plus calcium silicate, ceramic fibre, fire brick, concrete and steel; ours has one gypsum with assumed values."
+    ],
+    [
+     "Reaction",
+     "NIST sets soot yield 0.005; ours leaves the default. Ours writes the radiative fraction, NIST's file does not."
+    ],
+    [
+     "Mode and output",
+     "NIST sets simulation mode SVLES and writes HRR every 15 s; ours writes devices every second."
+    ]
+   ],
+   "gaps": [
+    "None new."
+   ],
+   "zip": "validation/files/nbs_multi_room/nbs_multi_room_guide_only.zip",
+   "zip_kb": 8
+  },
   "3.68": {
    "folder": "nist_vent",
    "script": "nist_vent.py",
@@ -2754,6 +2803,26 @@
    "name": "Lattimer Tilted Wall",
    "gives": "Wall size, burner size, fire sizes 20 to 75 kW, a table of 5 tests with angles and timings, measurement spacing, the gauge heat flux correction",
    "lacks": "18 reference files include geometry-versus-obstruction, coarse and fine variants and single angles; the guide does not say which settings belong to which file, and gives no cell sizes, wall materials or domain."
+  },
+  "3.46": {
+   "name": "LLNL Enclosure Experiments",
+   "gives": "Enclosure 6 x 4 x 4.5 m, burner size, 64-row test matrix (configuration code, burner height, fire size, exhaust flow, ambient temperature, end time), inlet duct and leakage formulae",
+   "lacks": "Wall, ceiling and floor properties are 'from the test report' and not given; inlet duct positions are 'not specified'; the leak area needs the measured pressure of each test, which is not tabulated; the plenum split and the grate and extension configurations have no dimensions."
+  },
+  "3.50": {
+   "name": "Memorial Tunnel Experiments",
+   "gives": "Tunnel size and grade, fan size and flow, ceiling height for transverse tests, fire sizes, two test matrices (test number, sequence, fire size)",
+   "lacks": "The ventilation of each sequence (which fans, vents and flow rates), pan layout, fuel burn history and materials are not given; the reference uses parameter files and ventilation text files outside the guide for 133 input files."
+  },
+  "3.65": {
+   "name": "NIST Smoke Alarm Experiments",
+   "gives": "Manufactured home outline 19.92 x 3.96 m, wall thickness, peaked ceiling heights and slope, smoke alarm station letters, a table of 8 tests with fire source, room, t-squared size, growth time and time offset",
+   "lacks": "Positions of the interior walls and doorways are only sketched, the fire source coordinates and the furniture package sizes are not given, and the ignition source history is described but not tabulated."
+  },
+  "3.58": {
+   "name": "NIST/NRC Compartment Experiments",
+   "gives": "Compartment 21.7 x 7.1 x 3.8 m, wall layers and thicknesses, door, ventilation of tests 4, 5, 10, 16 (about 5 air changes per hour), fire pan 1 x 2 m with a 1 m circular pool, fuels, radiative fractions and soot yields",
+   "lacks": "15 reference files but no per-test table: fire size, fuel flow history, door state and leakage area of each test are not given, and the material properties are by reference only."
   }
  }
 }
