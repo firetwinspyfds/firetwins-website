@@ -424,10 +424,10 @@
    "name": "Lattimer Corridor Ceiling",
    "topic": "Heat flux and surface heating",
    "ref_files": 24,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 61 per file (24 files)",
+   "page": "lattimer-corridor-ceiling.html",
+   "guide_only": true
   },
   {
    "sec": "3.42",
@@ -915,10 +915,10 @@
    "name": "Steckler Compartment Experiments",
    "topic": "Compartments and enclosures",
    "ref_files": 55,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 84 to 88 per file (55 files)",
+   "page": "steckler-compartment.html",
+   "guide_only": true
   },
   {
    "sec": "3.89",
@@ -958,10 +958,10 @@
    "name": "UL/NIST Vent Experiments",
    "topic": "Compartments and enclosures",
    "ref_files": 4,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 141 to 153 per file (4 files)",
+   "page": "ul-nist-vents.html",
+   "guide_only": true
   },
   {
    "sec": "3.93",
@@ -1083,10 +1083,10 @@
    "name": "Vettori Flat Ceiling Experiments",
    "topic": "Flames, plumes and burners",
    "ref_files": 18,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 118 to 162 per file (18 files)",
+   "page": "vettori-flat-ceiling.html",
+   "guide_only": true
   },
   {
    "sec": "3.105",
@@ -1686,6 +1686,51 @@
    "zip": "validation/files/kashiwagi/kashiwagi_guide_only.zip",
    "zip_kb": 15
   },
+  "3.41": {
+   "folder": "lattimer_ceiling",
+   "script": "lattimer_ceiling.py",
+   "built": "24 of 24 files (8 tests x 3 cell sizes)",
+   "gen": "fds",
+   "what": "A propane fire under a 2.4 m by 1.2 m corridor ceiling impinges on the ceiling. The test checks the gauge heat flux and gas temperature at four places along the ceiling, for 8 combinations of fire size and burner height.",
+   "given": [
+    "Corridor and apparatus dimensions, side wall depths, elevation above the floor",
+    "Burner size and the burner top distance H below the ceiling",
+    "The table of the 8 tests: fire size and H",
+    "Positions of the heat flux gauges and thermocouples along the ceiling"
+   ],
+   "open": [
+    "Cell sizes (taken from the file names: 12.5, 25 and 50 mm)",
+    "Wall and ceiling material and thickness, burner stand, domain around the apparatus, run time",
+    "Soot and CO yields of the propane reaction"
+   ],
+   "causes": [
+    [
+     "Domain and symmetry",
+     "NIST models half the corridor (a symmetry plane) with a small domain placed at negative x and a mesh multiplier; ours is the whole apparatus in one mesh, with 144 by 112 by 92 cells at 25 mm."
+    ],
+    [
+     "Materials",
+     "NIST uses 25.4 mm ceramic fibre insulation and a concrete block; ours uses one assumed board of 25 mm."
+    ],
+    [
+     "Reaction",
+     "NIST sets soot yield 0.024 and CO yield 0.005; ours leaves the FDS defaults."
+    ],
+    [
+     "Burner",
+     "NIST burner is 0.45 m deep with its top 0.15 m below the lip of the box walls; the heights agree with the table but the depth is 0.45 against my 0.46 m from the guide text."
+    ],
+    [
+     "Run and output",
+     "NIST runs 200 s with a time-shrink factor and writes boundary files and profile devices; ours runs 600 s with the gauge devices."
+    ]
+   ],
+   "gaps": [
+    "None new."
+   ],
+   "zip": "validation/files/lattimer_ceiling/lattimer_ceiling_guide_only.zip",
+   "zip_kb": 29
+  },
   "3.45": {
    "folder": "lemta_ugent",
    "script": "lemta_ugent.py",
@@ -1834,6 +1879,151 @@
    ],
    "zip": "validation/files/pool_fires/pool_fires_guide_only.zip",
    "zip_kb": 20
+  },
+  "3.88": {
+   "folder": "steckler",
+   "script": "steckler.py",
+   "built": "55 of 55 files",
+   "gen": "fds",
+   "what": "A 2.8 m square compartment with a door of different widths and heights holds a 30 cm methane burner at several positions and fire sizes. The test checks the temperature and velocity profiles in the doorway and the room.",
+   "given": [
+    "Compartment size 2.8 by 2.8 by 2.13 m and the layers of floor, walls and ceiling with thicknesses",
+    "Methane burner 30 cm diameter, fire sizes 31.6 to 158 kW",
+    "The 55-test table: door width and height, fire size and burner location",
+    "Drawing of the room and the burner positions A to H"
+   ],
+   "open": [
+    "Material properties, cell size, domain around the room, run time",
+    "Where the door is in the wall and how its sill is set",
+    "Height of the raised burner",
+    "Positions of the doorway and in-room profile devices"
+   ],
+   "causes": [
+    [
+     "Domain and symmetry",
+     "Reference models half the room (a symmetry plane through the burner) with the door in a different wall, a smaller mesh multiplier and the area outside the door; ours is the full room."
+    ],
+    [
+     "Burner",
+     "Reference gives a heat release per area of 1048 kW/m2 for 62.9 kW (burner area 0.06 m2) and builds the burner from several vents; ours is one disc of 30 cm diameter at 890 kW/m2."
+    ],
+    [
+     "Walls",
+     "Reference makes the walls from 10 cm fibre board obstructions with an insulation material; ours uses thin sheets with the layers from the guide."
+    ],
+    [
+     "Run",
+     "Run time 1800 against 600 s; ambient 22 against 20 C; a time-shrink factor in the reference."
+    ],
+    [
+     "Output",
+     "Reference writes a slice and thermocouples with a property; ours has plain thermocouples and velocity devices."
+    ]
+   ],
+   "gaps": [
+    "None new."
+   ],
+   "zip": "validation/files/steckler/steckler_guide_only.zip",
+   "zip_kb": 72
+  },
+  "3.92": {
+   "folder": "ul_nist_vents",
+   "script": "ul_nist_vents.py",
+   "built": "4 of 4 files",
+   "gen": "fds",
+   "what": "A 6.1 by 4.3 by 2.4 m compartment has a natural gas burner, one door and two ceiling vents that are opened and closed in steps. The test checks the compartment temperature in 31 time intervals across four fires.",
+   "given": [
+    "Compartment size, door and vent sizes, burner size and height (from the drawing)",
+    "For each of the 31 intervals: end time, fire size and number of open vents",
+    "Thermocouple arrays and instrumentation described, without positions"
+   ],
+   "open": [
+    "Wall materials, cell size, domain around the compartment",
+    "Burner position, door position, vent position (read from a perspective drawing)",
+    "How fast the fire size changes between intervals",
+    "Thermocouple positions"
+   ],
+   "causes": [
+    [
+     "Door and burner position",
+     "My reading of the perspective drawing put the door in the short end wall and the burner at the left end. NIST's input has the door in the long wall, 0.9 m from the right end, and the burner in the back-left corner. This is a real misreading by me, or an ambiguity of the drawing, and it is left as generated."
+    ],
+    [
+     "Vents",
+     "NIST makes one 2.4 by 1.2 m opening with 0.1 m curbs and two controls; ours has two 1.3 m square holes timed with devices and controls, and curbs of 0.55 m."
+    ],
+    [
+     "Walls",
+     "NIST uses gypsum, concrete floor and steel plate with 10 cm obstructions; ours has one assumed wall material."
+    ],
+    [
+     "Fire",
+     "NIST burner is 0.8 m square with a heat release per area of 1562.5 kW/m2 and a time table; ours is 0.76 m square with a ramp."
+    ],
+    [
+     "Run",
+     "NIST runs 1800 s with a time-shrink factor; ours runs until the last interval of each fire."
+    ],
+    [
+     "Output",
+     "NIST writes slices and several devices; ours has two thermocouple arrays at assumed positions."
+    ]
+   ],
+   "gaps": [
+    "None new."
+   ],
+   "zip": "validation/files/ul_nist_vents/ul_nist_vents_guide_only.zip",
+   "zip_kb": 10
+  },
+  "3.104": {
+   "folder": "vettori_flat",
+   "script": "vettori_flat.py",
+   "built": "18 of 18 files",
+   "gen": "fds",
+   "what": "A 9.2 by 5.6 by 2.6 m room has a methane burner with a slow, medium or fast growing fire at a corner, a wall or away from a wall, under a smooth ceiling or a ceiling with wood beams. The test checks sprinkler activation and ceiling temperatures.",
+   "given": [
+    "Room size and beam size and spacing (text and drawing)",
+    "Heat release tables for the three growth rates",
+    "Burner location names, with footprint dimensions in the plan drawing",
+    "Smooth ceiling = beams covered by gypsum board"
+   ],
+   "open": [
+    "Burner area and height (the drawing shows 0.7 m by 1.0 m; I used 0.7 m square)",
+    "Wall, ceiling and beam materials, cell size, openings of the room",
+    "Sprinkler properties and positions, thermocouple positions",
+    "Beam height above the ceiling (I put them in the ceiling layer)"
+   ],
+   "causes": [
+    [
+     "Burner",
+     "NIST's burner is 0.7 by 1.0 m with a heat release per area of 2930 kW/m2 and a ramp named after the fire; ours is 0.7 m square, a ramp over a base of 1000 kW/m2. I misread the drawing: the 1.0 m was the burner depth."
+    ],
+    [
+     "Beams",
+     "NIST has beams 0.038 m wide and 0.24 m high at about 0.405 m spacing starting 0.37 m from the end wall, and a steel beam; ours are at the 0.41 m spacing from the guide, centred in each pitch."
+    ],
+    [
+     "Materials",
+     "NIST uses a WOOD of 640 kg/m3, 0.14 W/m/K and 2.85 kJ/kg/K and a gypsum wall of 12 mm; ours uses assumed values (500 kg/m3, 0.13, 2.5 and 12.7 mm)."
+    ],
+    [
+     "Sprinkler",
+     "NIST includes a residential quick-response sprinkler property and device; ours has none."
+    ],
+    [
+     "Domain",
+     "NIST mesh is 96 by 54 by 30 cells to 2.64 m; ours 92 by 56 by 26 to 2.6 m; NIST sets DT=0.1 and a 370 s run; ours runs 30 s past the last table row."
+    ],
+    [
+     "Room opening",
+     "Ours has an assumed door in the end wall; this is not in the guide."
+    ]
+   ],
+   "gaps": [
+    "None new."
+   ],
+   "zip": "validation/files/vettori_flat/vettori_flat_guide_only.zip",
+   "zip_kb": 29
   }
  },
  "sparse": {
