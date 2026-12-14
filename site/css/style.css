@@ -93,6 +93,26 @@ table{border-collapse:collapse;width:100%;min-width:480px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg2)}
 .steps{padding-left:1.2em}.steps li{margin:.5em 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0}
+.stats .stat{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:12px 14px;background:var(--bg2)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;list-style:none;padding:0;counter-reset:l}
+.ladder li{counter-increment:l;border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative;background:var(--bg)}
+.ladder li::before{content:counter(l);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-right:.5em}
+.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:8px 0 12px}
+.filters label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:3px}
+.filters input,.filters select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);min-width:12em}
+table.register{min-width:760px}
+table.register td:first-child{white-space:nowrap}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.chip.st0{color:var(--muted);background:var(--bg2)}
+.chip.st1{background:#e6eefb;color:#1d4a8a;border-color:#b9cdee}
+.chip.st2{background:#fdf0d8;color:#7a4b00;border-color:#ebc980}
+.chip.st3{background:#e1f2ee;color:#0b5d4b;border-color:#9fd3c7}
+.chip.st4{background:#dff3e3;color:#17612d;border-color:#9ccfa8}
+@media (prefers-color-scheme:dark){.chip.st1{background:#17284a;color:#a9c6f5}.chip.st2{background:#3a2a0b;color:#f2cf8a}.chip.st3{background:#0f3a32;color:#8fd6c4}.chip.st4{background:#10381c;color:#98d8a8}}
+.res.ok{color:#17612d}.res.warn{color:#7a4b00}
+@media (prefers-color-scheme:dark){.res.ok{color:#98d8a8}.res.warn{color:#f2cf8a}}
+.muted{color:var(--muted)}
 .prose{max-width:46em}
 .site-footer{background:var(--navy);color:#cfdbe9;padding:28px 0;margin-top:40px}
 .site-footer a{color:#fff}

@@ -17,6 +17,13 @@
       else{v.pause();}});},{threshold:0.25});
     io.observe(v);
   });
+  var vr=document.getElementById('vreg');
+  if(vr){var q=document.getElementById('vq'),tp=document.getElementById('vt'),sg=document.getElementById('vs'),ct=document.getElementById('vc');
+    var rows=[].slice.call(vr.tBodies[0].rows);
+    function f(){var a=(q.value||'').toLowerCase().trim(),b=tp.value,c=sg.value,n=0;
+      rows.forEach(function(r){var ok=(!a||r.dataset.text.indexOf(a)>-1)&&(!b||r.dataset.topic===b)&&(c===''||r.dataset.stage===c);r.hidden=!ok;if(ok)n++;});
+      ct.textContent='Showing '+n+' of '+rows.length;}
+    q.addEventListener('input',f);tp.addEventListener('change',f);sg.addEventListener('change',f);f();}
   var hv=document.querySelector('video.hero-video');
   if(hv&&!reduce&&!save){hv.querySelectorAll('source[data-src]').forEach(function(x){x.src=x.dataset.src;x.removeAttribute('data-src');});hv.load();var hp=hv.play();if(hp&&hp.catch){hp.catch(function(){});}}
 })();

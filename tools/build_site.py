@@ -8,6 +8,7 @@ Domain, contact email and repository address are set once in the SETTINGS block 
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 import sys
@@ -27,6 +28,7 @@ INSTALLER = RELEASES + "/download/" + RELEASE_TAG + "/FireTwins-Setup-" + INSTAL
 INSTALLER_SHA256 = "7f4dde390cc6e932b7cf43350b6e19848204ee4ed8e41bb016e62ece52dc29ed"
 INSTALLER_SIZE = "250 MB"
 FDS_VERSION = "6.10.1"
+STATUS_DATE = "14 December 2026"
 # --------------------------------------------------------------------------------------------------------------------
 
 NAV = [("index.html", "Home"), ("simulation/index.html", "Simulation"), ("validation/index.html", "Validation"),
@@ -43,21 +45,6 @@ CASES = {
     "disp": dict(name="Atmospheric Dispersion", folder="atmospheric_dispersion", page="atmospheric-dispersion.html",
                  blurb="Three plume-rise cases from the FDS validation suite.", hasl2="3 of 3"),
 }
-
-
-# Guide-only generation programme (Validation Guide chapter 3): inputs built from the guide text alone, then compared with the NIST inputs.
-GUIDE_ONLY = [
-    dict(sec="3.5", name="Backward Facing Step", files="1 of 3", diff="about 300",
-         why="The guide leaves open the sub-inlet heights, the inlet velocity profile, the eddy length (0.03 m in the guide, 0.003 m in the NIST input) and several numerical settings."),
-    dict(sec="3.6", name="Beyler Hood", files=47, diff="about 1,630 per file",
-         why="The guide gives the case table, the 100 cm by 48 cm hood, 3 cm cells, two-step chemistry and a 500 C critical flame temperature. It does not give the staircase shape of the hood, the exhaust flow, the soot and CO yields or the ignition temperatures. Most differences are the hood geometry."),
-    dict(sec="3.7", name="BGC/GRI LNG Fires", files=13, diff="about 70 per file",
-         why="Fuel, radiative fraction, radiation path length, wind roughness and Obukhov length, and the burning rates agree with the NIST input. The domain, ambient conditions, wind direction and measuring devices are not in the guide. The NIST input uses 3.6 m/s for test 1, where the guide's table says 3.8 m/s."),
-    dict(sec="3.8", name="Bittern Sprinkler", files=21, diff="56 to 58 per file",
-         why="Room, materials, sprinklers, fire size, heat of combustion and chemistry come from the guide and its plan. The heat release curve, the cell size, the thermocouple layout and the way sprinkler activation is wired are not in the guide."),
-    dict(sec="3.9", name="Bouchair Solar Chimney", files=40, diff="265 to 457 per file",
-         why="The guide's figure does not settle where the hot cavity sits or how tall it is. We read it as a short chimney on the roof; the NIST input uses a vertical channel beside the room. The geometry therefore differs throughout."),
-]
 
 
 def case_counts(folder: str):
@@ -187,7 +174,7 @@ add("index.html", "FireTwins: fire simulation you can verify",
 <section class="band">
   <div class="wrap section">
     <h2>Validation in the open</h2>
-    <p class="lead2">We publish our validation work so you can check it. Today that is {len(CASES)} case sets from the FDS validation suite: FireTwins builds each FDS input file, and an automatic comparison against the official input shows <strong>no real differences in {ident_files} of {total_files} input files</strong>. The Aalto Woods case also compares simulated results with the experiment.</p>
+    <p class="lead2">We publish our validation work so you can check it. We are testing FireTwins against all 111 case sets of the NIST FDS Validation Guide and show where each one stands, including those not started. For the first {len(CASES)} case sets, an automatic comparison against the official input shows <strong>no real differences in {ident_files} of {total_files} input files</strong>, and two of them also compare simulated results with the experiment.</p>
     <p><a class="btn" href="{{ROOT}}validation/index.html">Open the validation</a></p>
   </div>
 </section>
@@ -233,80 +220,168 @@ add("simulation/index.html", "Consulting services",
 </div></section>
 """)
 
-# ---- Validation index -----------------------------------------------------------------------------------------------
-rows = ""
-for c in CASES.values():
-    n, k = case_counts(c["folder"])
-    rows += (f'<tr><td><a href="{{ROOT}}validation/{c["page"]}">{c["name"]}</a></td><td>{n}</td><td>{k} of {n}</td>'
-             f'<td>{c["hasl2"] if c["hasl2"] else f"0 of {n} (not yet published)"}</td></tr>')
+# ---- Validation hub: register of all 111 case sets, read from tools/cases.json (written by validation/tools/export_site_cases.py) ----
+CASES_DATA = json.loads((Path(__file__).resolve().parent / "cases.json").read_text(encoding="utf-8"))
+ALL_CASES = CASES_DATA["cases"]
+STAGE_NAMES = ["Not started", "Generated", "Compared", "Run", "Results compared"]
+n_total = len(ALL_CASES)
+n_gen = sum(c["stage"] >= 1 for c in ALL_CASES)
+n_cmp = sum(c["stage"] >= 2 for c in ALL_CASES)
+n_match = sum(c["result"].startswith("No real difference") for c in ALL_CASES)
+n_res = sum(c["stage"] >= 4 for c in ALL_CASES)
+topics = sorted({c["topic"] for c in ALL_CASES})
+
+
+def _chip(stage):
+    return f'<span class="chip st{stage}">{STAGE_NAMES[stage]}</span>'
+
+
+def _result(c):
+    if not c["result"]:
+        return '<span class="muted">-</span>'
+    cls = "ok" if c["result"].startswith("No real difference") else "warn"
+    return f'<span class="res {cls}">{html.escape(c["result"])}</span>'
+
+
+reg_rows = ""
+for c in ALL_CASES:
+    name = html.escape(c["name"])
+    link = f'<a href="{{ROOT}}validation/{c["page"]}">{name}</a>' if c["page"] else name
+    reg_rows += (f'<tr data-topic="{html.escape(c["topic"])}" data-stage="{c["stage"]}" data-text="{html.escape((c["sec"] + " " + c["name"] + " " + c["topic"]).lower())}">'
+                 f'<td>{c["sec"]}</td><td>{link}</td><td>{html.escape(c["topic"])}</td><td>{_chip(c["stage"])}</td><td>{_result(c)}</td><td>{c["ref_files"] or "-"}</td></tr>')
+topic_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in topics)
+stage_opts = "".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(STAGE_NAMES))
+
 add("validation/index.html", "Validation",
-    "Open validation cases from the FDS validation suite: input reproduction and results comparison, with downloadable files.",
+    "FireTwins validation against the 111 case sets of the NIST FDS Validation Guide: what is built, what has been compared and what has been simulated, stated plainly.",
     f"""
 <section class="wrap section page-head">
   <h1>Validation</h1>
-  <p class="lead2">We validate our own work in the open. The cases come from the FDS validation suite, published by NIST with the FDS source. Each case page says exactly what has been shown, and what has not.</p>
+  <p class="lead2">We are testing FireTwins against all 111 case sets of the FDS Validation Guide, published by NIST. This page shows where every case stands today, including those we have not started. Each step is defined below, and a case is never called validated because a file was generated.</p>
 </section>
 <section class="wrap section">
-  <h2>Two levels of evidence</h2>
-  <div class="cards two-cards">
-    <article class="card"><h3>Level 1: input reproduction</h3><p>FireTwins builds the FDS input file of a case. An automatic comparison with the official input, after normalising order and default values, lists every real difference. This shows that FireTwins writes correct FDS input. It says nothing about the results of FDS.</p></article>
-    <article class="card"><h3>Level 2: results comparison</h3><p>The case is run with FDS and the results are compared with the experiment. We publish this level per case, only after the run has been completed and reviewed.</p></article>
+  <div class="stats">
+    <div class="stat"><b>{n_total}</b>case sets in the guide</div>
+    <div class="stat"><b>{n_gen}</b>generated in FireTwins</div>
+    <div class="stat"><b>{n_cmp}</b>compared with the NIST input</div>
+    <div class="stat"><b>{n_match}</b>with no real input difference</div>
+    <div class="stat"><b>{n_res}</b>simulated and compared with the experiment</div>
   </div>
-  <h2>The cases</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Case</th><th>Input files compared</th><th>No real difference</th><th>Cases with a results comparison</th></tr></thead>
-    <tbody>{rows}</tbody>
+  <p class="small">Of the {n_res} cases compared with an experiment, one (Aalto Woods) is partial: 14 of its 16 inputs. Status as of {STATUS_DATE}.</p>
+
+  <h2>How a case moves forward</h2>
+  <ol class="ladder">
+    <li><strong>Generated.</strong> We build the FDS input in FireTwins.</li>
+    <li><strong>Compared.</strong> The input is compared line by line with the official NIST input. Every real difference is counted.</li>
+    <li><strong>Run.</strong> FDS simulates the input.</li>
+    <li><strong>Results compared.</strong> The simulated results are compared with the experiment and the outcome is published, favourable or not.</li>
+  </ol>
+  <p><a href="{{ROOT}}validation/method.html">Read the method, including how we build a case from the guide alone</a></p>
+
+  <h2>All {n_total} case sets</h2>
+  <div class="filters" role="search">
+    <label>Search <input type="search" id="vq" placeholder="Case name or guide section"></label>
+    <label>Topic <select id="vt"><option value="">All topics</option>{topic_opts}</select></label>
+    <label>Status <select id="vs"><option value="">All</option>{stage_opts}</select></label>
+    <span class="small" id="vc" aria-live="polite"></span>
+  </div>
+  <div class="table-wrap"><table class="register" id="vreg">
+    <thead><tr><th>Guide §</th><th>Case</th><th>Topic</th><th>Status</th><th>Result</th><th>NIST input files</th></tr></thead>
+    <tbody>{reg_rows}</tbody>
   </table></div>
-  <p class="small">Reference inputs: the Validation folder of the FDS repository (firemodels/fds). Results use FDS {FDS_VERSION}.</p>
-  <h2>Programme: all 111 cases from the guide</h2>
-  <p>The NIST validation guide describes 111 case sets. We are building every one of them with FireTwins from the guide text alone, then comparing our input with the official one. So far five case sets have been generated this way (the four cases above were built with the official input at hand, so they test a different thing) and <strong>none matches the official input</strong>: the guide does not contain everything the official input does. We list the differences and the reasons, case by case, on <a href="{{ROOT}}validation/guide-only.html">one page</a>. No case in this programme has been simulated yet, and none is called verified.</p>
+  <p class="small">Reference inputs: the Validation folder of the FDS repository (firemodels/fds). Results use FDS {FDS_VERSION}. The first four cases were built with the official input at hand. From 3.5 on, we build from the guide text alone.</p>
   <h2>What this does not claim</h2>
   <ul>
     <li>NIST develops and validates FDS. These cases test how FireTwins prepares and runs FDS. NIST does not endorse FireTwins or our services.</li>
-    <li>Level 1 does not show that FDS predicts a given fire. Level 2 does, for the cases where it is published, and only within the stated differences.</li>
+    <li>An input that matches the official one shows that FireTwins writes correct FDS input. It does not show that FDS predicts a given fire. Only a published results comparison does that, within its stated differences.</li>
+    <li>A difference from the official input is not an error in either input. The official input uses choices the guide does not state.</li>
   </ul>
 </section>
 """)
 
-
-_go_rows = "".join(f'<tr><td>{g["sec"]}</td><td>{g["name"]}</td><td>{g["files"]}</td><td>{g["diff"]}</td></tr>' for g in GUIDE_ONLY)
-_go_notes = "".join(f'<h3>{g["sec"]} {g["name"]}</h3><p>{g["why"]}</p>' for g in GUIDE_ONLY)
-add("validation/guide-only.html", "Built from the guide alone",
-    "Inputs for the NIST validation cases built from the validation guide text alone, compared with the official inputs: what matches, what does not, and why.",
+add("validation/method.html", "Validation method",
+    "How FireTwins validation cases are built and compared: the four steps, the tag system for assumptions, and the change log.",
     f"""
 <section class="wrap section page-head">
   <p class="eyebrow"><a href="{{ROOT}}validation/index.html">Validation</a></p>
-  <h1>Built from the guide alone</h1>
-  <p class="lead2">A test of how much the validation guide really specifies. We build each case in FireTwins using only the guide's text, tables and figures, and then compare the result with the official NIST input.</p>
+  <h1>Method</h1>
+  <p class="lead2">What we do for each case, what we count, and what we never claim.</p>
 </section>
-<section class="wrap section">
-  <h2>Method</h2>
+<section class="wrap section prose">
+  <h2>Building a case from the guide alone</h2>
   <ol>
-    <li>Read the guide's description of the case. Write down what it gives and what it leaves open.</li>
-    <li>Build the case with the FireTwins programming interface. Each value in the build script is tagged: given in the guide, derived from it, or assumed.</li>
-    <li>Compare the generated input with the official input, after normalising order and defaults. Every difference is counted.</li>
-    <li>Only after that would a case be run. None has been so far, and no case is called verified from this step.</li>
+    <li>Read the guide's description of the case. List what it gives and what it leaves open.</li>
+    <li>Build the case with the FireTwins programming interface. In the build script every value carries a tag: <strong>[G]</strong> given in the guide, <strong>[D]</strong> derived from what the guide gives, <strong>[A]</strong> assumed because the guide is silent.</li>
+    <li>Compare the generated input with the official input after normalising order and default values. We count real differences and separate them by cause.</li>
+    <li>Record anything about the official input that we saw while building, so the reader can judge how independent the build was.</li>
+    <li>Only then, for chosen cases, run FDS and compare with the experiment.</li>
   </ol>
-  <h2>Status</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Guide section</th><th>Case</th><th>Input files</th><th>Real differences from the official input</th></tr></thead>
-    <tbody>{_go_rows}</tbody>
-  </table></div>
-  <p class="small">106 of the 111 case sets are still to do. The first four case sets of the guide (Aalto Woods, ARUP Tunnel, ATF Corridors, Atmospheric Dispersion) are on the validation page; they were built with the official input at hand and reproduce it. Reference inputs: the Validation folder of the FDS repository (firemodels/fds).</p>
-  <h2>What we found, case by case</h2>
-  {_go_notes}
-  <h2>What this tells us</h2>
+  <h2>What the comparison can and cannot show</h2>
   <ul>
-    <li>The guide describes the experiments, not complete simulation inputs. A model built from it alone differs from the official input, mostly in geometry, mesh, run time and measuring devices. That is expected, and it is the reason the official inputs are published.</li>
-    <li>Building the cases also showed gaps in FireTwins itself. Each one found so far has been fixed and tested: two-step simple chemistry, ignition-temperature exclusion zone, radiation path length, surface ramp time and default-surface settings, and 155 output quantities that FDS supports but the editor did not offer.</li>
+    <li>The guide describes experiments, not complete inputs. A model built from it alone will differ from the official input in geometry, mesh, run time and measuring devices. That is expected.</li>
+    <li>A match with the official input means FireTwins writes the same FDS input. It does not mean FDS predicts the fire.</li>
+    <li>The official inputs are downloaded unchanged from the FDS repository and never edited.</li>
   </ul>
-  <h2>What this does not claim</h2>
+  <h2>Gaps in FireTwins that building the cases exposed</h2>
+  <p>Building cases from the guide has already found gaps in the editor itself. Each was fixed and tested:</p>
   <ul>
-    <li>A difference from the official input is not an error in either input. The official input uses choices the guide does not state.</li>
-    <li>No result of FDS is shown on this page. NIST does not endorse FireTwins or our services.</li>
+    <li>Two-step simple chemistry and the ignition-temperature exclusion zone of a reaction.</li>
+    <li>The flow ramp-up time and the default-surface flag of a surface.</li>
+    <li>The radiation path length.</li>
+    <li>Synthetic Eddy Method inputs on inlet vents.</li>
+    <li>155 output quantities that FDS supports and its User Guide documents, among them mass flux through a plane.</li>
   </ul>
+  <h2>Change log</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Change</th></tr></thead>
+    <tbody>
+      <tr><td>2026-12-14</td><td>Guide sections 3.5 to 3.9 generated from the guide alone and compared: Backward Facing Step, Beyler Hood, BGC/GRI LNG Fires, Bittern Sprinkler, Bouchair Solar Chimney. None matches the official input. Register for all 111 case sets published.</td></tr>
+      <tr><td>2026-12-11</td><td>Aalto Woods: 14 cone-calorimeter cases simulated and compared with the experiment.</td></tr>
+      <tr><td>2026-12-01</td><td>First four case sets (Aalto Woods, ARUP Tunnel, ATF Corridors, Atmospheric Dispersion) compared with the official inputs.</td></tr>
+    </tbody>
+  </table>
 </section>
 """)
+
+GO = CASES_DATA["guide_only"]
+
+
+def go_page(sec, g):
+    c = next(x for x in ALL_CASES if x["sec"] == sec)
+    li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
+    causes = "".join(f"<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td></tr>" for a, b in g["causes"])
+    add(f"validation/{c['page']}", f"{c['name']} validation",
+        f"{c['name']}: input built from the FDS Validation Guide alone and compared with the official NIST input.",
+        f"""
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="{{ROOT}}validation/index.html">Validation</a></p>
+  <h1>{html.escape(c['name'])} <span class="small">(guide section {sec})</span></h1>
+  <p class="lead2">{html.escape(g['what'])}</p>
+  <p>{_chip(c['stage'])} <span class="res warn">{html.escape(c['result'])}</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built {html.escape(g['built'])} from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody>{causes}</tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul>{li(g['given'])}</ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul>{li(g['open'])}</ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul>{li(g['gaps'])}</ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="{{ROOT}}{g['zip']}">Generated inputs, build script and comparison report (zip, {g['zip_kb']} KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS {FDS_VERSION} and compare the output.</p>
+  <p><a href="{{ROOT}}validation/index.html">Back to all {n_total} case sets</a> · <a href="{{ROOT}}validation/method.html">Method</a></p>
+</section>
+""")
+
+
+for _sec, _g in GO.items():
+    go_page(_sec, _g)
+
 
 
 def case_page(key, c):
@@ -646,6 +721,26 @@ table{border-collapse:collapse;width:100%;min-width:480px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:var(--bg2)}
 .steps{padding-left:1.2em}.steps li{margin:.5em 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0}
+.stats .stat{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:12px 14px;background:var(--bg2)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;list-style:none;padding:0;counter-reset:l}
+.ladder li{counter-increment:l;border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative;background:var(--bg)}
+.ladder li::before{content:counter(l);display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;text-align:center;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-right:.5em}
+.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:8px 0 12px}
+.filters label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:3px}
+.filters input,.filters select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);min-width:12em}
+table.register{min-width:760px}
+table.register td:first-child{white-space:nowrap}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.chip.st0{color:var(--muted);background:var(--bg2)}
+.chip.st1{background:#e6eefb;color:#1d4a8a;border-color:#b9cdee}
+.chip.st2{background:#fdf0d8;color:#7a4b00;border-color:#ebc980}
+.chip.st3{background:#e1f2ee;color:#0b5d4b;border-color:#9fd3c7}
+.chip.st4{background:#dff3e3;color:#17612d;border-color:#9ccfa8}
+@media (prefers-color-scheme:dark){.chip.st1{background:#17284a;color:#a9c6f5}.chip.st2{background:#3a2a0b;color:#f2cf8a}.chip.st3{background:#0f3a32;color:#8fd6c4}.chip.st4{background:#10381c;color:#98d8a8}}
+.res.ok{color:#17612d}.res.warn{color:#7a4b00}
+@media (prefers-color-scheme:dark){.res.ok{color:#98d8a8}.res.warn{color:#f2cf8a}}
+.muted{color:var(--muted)}
 .prose{max-width:46em}
 .site-footer{background:var(--navy);color:#cfdbe9;padding:28px 0;margin-top:40px}
 .site-footer a{color:#fff}
@@ -675,6 +770,13 @@ JS = r"""(function(){
       else{v.pause();}});},{threshold:0.25});
     io.observe(v);
   });
+  var vr=document.getElementById('vreg');
+  if(vr){var q=document.getElementById('vq'),tp=document.getElementById('vt'),sg=document.getElementById('vs'),ct=document.getElementById('vc');
+    var rows=[].slice.call(vr.tBodies[0].rows);
+    function f(){var a=(q.value||'').toLowerCase().trim(),b=tp.value,c=sg.value,n=0;
+      rows.forEach(function(r){var ok=(!a||r.dataset.text.indexOf(a)>-1)&&(!b||r.dataset.topic===b)&&(c===''||r.dataset.stage===c);r.hidden=!ok;if(ok)n++;});
+      ct.textContent='Showing '+n+' of '+rows.length;}
+    q.addEventListener('input',f);tp.addEventListener('change',f);sg.addEventListener('change',f);f();}
   var hv=document.querySelector('video.hero-video');
   if(hv&&!reduce&&!save){hv.querySelectorAll('source[data-src]').forEach(function(x){x.src=x.dataset.src;x.removeAttribute('data-src');});hv.load();var hp=hv.play();if(hp&&hp.catch){hp.catch(function(){});}}
 })();

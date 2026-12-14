@@ -1,0 +1,1319 @@
+{
+ "cases": [
+  {
+   "sec": "3.1",
+   "name": "Aalto Woods Experiments",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 16,
+   "stage": 4,
+   "result": "No real difference in 16 of 16 input files; 14 of 16 simulated and compared with the experiment",
+   "page": "aalto.html",
+   "guide_only": false
+  },
+  {
+   "sec": "3.2",
+   "name": "ArupFire Tunnel Fire Experiments",
+   "topic": "Tunnels",
+   "ref_files": 1,
+   "stage": 2,
+   "result": "No real difference in 1 of 1 input file; not simulated",
+   "page": "arup.html",
+   "guide_only": false
+  },
+  {
+   "sec": "3.3",
+   "name": "ATF Corridors Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 6,
+   "stage": 2,
+   "result": "No real difference in 6 of 6 input files; cannot be run with FDS 6.10.1",
+   "page": "atf-corridors.html",
+   "guide_only": false
+  },
+  {
+   "sec": "3.4",
+   "name": "Atmospheric Dispersion Correlations",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 3,
+   "stage": 4,
+   "result": "No real difference in 3 of 3 input files; all 3 simulated and compared with the correlation",
+   "page": "atmospheric-dispersion.html",
+   "guide_only": false
+  },
+  {
+   "sec": "3.5",
+   "name": "Backward Facing Step",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 3,
+   "stage": 2,
+   "result": "Differences found: about 300 (1 of 3 files built)",
+   "page": "backward-facing-step.html",
+   "guide_only": true
+  },
+  {
+   "sec": "3.6",
+   "name": "Beyler Hood Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 47,
+   "stage": 2,
+   "result": "Differences found: about 1,630 per file (47 files)",
+   "page": "beyler-hood.html",
+   "guide_only": true
+  },
+  {
+   "sec": "3.7",
+   "name": "BGC/GRI LNG Fire Experiments",
+   "topic": "Pool and LNG fires",
+   "ref_files": 13,
+   "stage": 2,
+   "result": "Differences found: about 70 per file (13 files)",
+   "page": "bgc-gri-lng.html",
+   "guide_only": true
+  },
+  {
+   "sec": "3.8",
+   "name": "Bittern Sprinkler Experiments",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 21,
+   "stage": 2,
+   "result": "Differences found: 56 to 58 per file (21 files)",
+   "page": "bittern-sprinkler.html",
+   "guide_only": true
+  },
+  {
+   "sec": "3.9",
+   "name": "Bouchair Solar Chimney",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 40,
+   "stage": 2,
+   "result": "Differences found: 265 to 457 per file (40 files)",
+   "page": "bouchair-solar-chimney.html",
+   "guide_only": true
+  },
+  {
+   "sec": "3.10",
+   "name": "BRE Spray Test for Radiation Attenuation",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 24,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.11",
+   "name": "Bryant Doorway Velocity Measurements",
+   "topic": "Compartments and enclosures",
+   "ref_files": 7,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.12",
+   "name": "BST/FRS Wood Crib Fire Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.13",
+   "name": "Cable Response to Live Fire – CAROLFIRE",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 35,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.14",
+   "name": "Crown Fires",
+   "topic": "Wildland and vegetation",
+   "ref_files": 32,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.15",
+   "name": "CSIRO Grassland Fires",
+   "topic": "Wildland and vegetation",
+   "ref_files": 18,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.16",
+   "name": "CSTB Tunnel Experiments",
+   "topic": "Tunnels",
+   "ref_files": 2,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.17",
+   "name": "Cup Burner Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 46,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.18",
+   "name": "DelCo Trainer Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 9,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.19",
+   "name": "DoJ/HAI Pool Fire Experiments",
+   "topic": "Pool and LNG fires",
+   "ref_files": 50,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.20",
+   "name": "Droplet Evaporation",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 14,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.21",
+   "name": "Edinburgh Vegetation Drag",
+   "topic": "Wildland and vegetation",
+   "ref_files": 12,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.22",
+   "name": "FAA Cargo Compartments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.23",
+   "name": "FAA Polymers",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 40,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.24",
+   "name": "FHWA Tunnel",
+   "topic": "Tunnels",
+   "ref_files": 11,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.25",
+   "name": "Fleury Heat Flux Measurements",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 15,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.26",
+   "name": "FM Burner Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 21,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.27",
+   "name": "FM/FPRF Data Center Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 8,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.28",
+   "name": "FM Parallel Panel Experiments",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.29",
+   "name": "FM/SNL Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 19,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.30",
+   "name": "FM Vertical Wall Flame Experiments",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 4,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.31",
+   "name": "FPL Materials",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 0,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.32",
+   "name": "Frankman Vegetation Experiments",
+   "topic": "Wildland and vegetation",
+   "ref_files": 1,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.33",
+   "name": "FSRI/NIJ Materials",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 0,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.34",
+   "name": "Hamins Gas Burner Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 80,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.35",
+   "name": "Harrison Spill Plumes",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 18,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.36",
+   "name": "Heskestad Flame Height Correlation",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 57,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.37",
+   "name": "Insulation Material Fire Resistance Tests",
+   "topic": "Structures, facades and large spaces",
+   "ref_files": 30,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.38",
+   "name": "JH/FRA Rail Car Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 13,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.39",
+   "name": "JH/NIJ Materials",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 7,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.40",
+   "name": "Kashiwagi Gasification",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 7,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.41",
+   "name": "Lattimer Corridor Ceiling",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 24,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.42",
+   "name": "Lattimer Tilted Wall",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 19,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.43",
+   "name": "LEMTA Spray Test for Radiation Attenuation",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 11,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.44",
+   "name": "LEMTA Spray Cooling",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 11,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.45",
+   "name": "LEMTA/UGent Pool Fires",
+   "topic": "Pool and LNG fires",
+   "ref_files": 8,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.46",
+   "name": "LLNL Enclosure Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 64,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.47",
+   "name": "LNG Dispersion Experiments",
+   "topic": "Pool and LNG fires",
+   "ref_files": 13,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.48",
+   "name": "Loughborough Jet Fire Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.49",
+   "name": "McCaffrey Plume Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 20,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.50",
+   "name": "Memorial Tunnel Experiments",
+   "topic": "Tunnels",
+   "ref_files": 100,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.51",
+   "name": "Montoir LNG Fires",
+   "topic": "Pool and LNG fires",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.52",
+   "name": "NBS Multi-Room Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.53",
+   "name": "NIST Composite Beam Experiments",
+   "topic": "Structures, facades and large spaces",
+   "ref_files": 4,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.54",
+   "name": "NIST E119 Compartment Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.55",
+   "name": "NIST Douglas Firs",
+   "topic": "Wildland and vegetation",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.56",
+   "name": "NIST Enclosure Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 25,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.57",
+   "name": "NIST Helium Experiments",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 18,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.58",
+   "name": "NIST/NRC Compartment Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 15,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.59",
+   "name": "NIST/NRC Corner, Wall, and Cabinet Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 18,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.60",
+   "name": "NIST/NRC OLIVE-Fire Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 18,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.61",
+   "name": "NIST/NRC Parallel Panel Experiments",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 15,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.62",
+   "name": "NIST/NRC Transient Combustibles Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 14,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.63",
+   "name": "NIST Polymers",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.64",
+   "name": "NIST Pool Fire Experiments",
+   "topic": "Pool and LNG fires",
+   "ref_files": 30,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.65",
+   "name": "NIST Smoke Alarm Experiments",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 8,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.66",
+   "name": "NIST Soot Deposition Gauge",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 22,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.67",
+   "name": "NIST Structure Separation Experiments",
+   "topic": "Structures, facades and large spaces",
+   "ref_files": 4,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.68",
+   "name": "NIST Vent Study",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 12,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.69",
+   "name": "NRCC Facade Heat Flux Measurements",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 19,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.70",
+   "name": "NRCC Smoke Tower Experiments",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 4,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.71",
+   "name": "NRL/HAI Wall Heat Flux Measurements",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 9,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.72",
+   "name": "Phoenix LNG Fires",
+   "topic": "Pool and LNG fires",
+   "ref_files": 2,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.73",
+   "name": "Pool Fires",
+   "topic": "Pool and LNG fires",
+   "ref_files": 9,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.74",
+   "name": "PRISME Project",
+   "topic": "Compartments and enclosures",
+   "ref_files": 21,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.75",
+   "name": "Purdue Flames",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.76",
+   "name": "Ranz Marshall Droplet Experiments",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 51,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.77",
+   "name": "Restivo Compartment Air Flow Experiment",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 1,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.78",
+   "name": "Sandia Methane Burner",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 28,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.79",
+   "name": "Sandia Plume Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 17,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.80",
+   "name": "Scaling Pyrolysis",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 164,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.81",
+   "name": "SETCOM Wall Condensation Experiments",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 5,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.82",
+   "name": "Shell LNG Fireball Experiments",
+   "topic": "Pool and LNG fires",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.83",
+   "name": "Sippola Aerosol Deposition Experiments",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 31,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.84",
+   "name": "Smyth Slot Burner Experiment",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 4,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.85",
+   "name": "RISE Materials",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 0,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.86",
+   "name": "SP Adiabatic Surface Temperature Experiments",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 20,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.87",
+   "name": "SP Wood Crib Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 12,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.88",
+   "name": "Steckler Compartment Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 55,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.89",
+   "name": "SWJTU Tunnel Experiments",
+   "topic": "Tunnels",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.90",
+   "name": "Theobald Hose Stream Experiments",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 91,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.91",
+   "name": "TUS Facade Experiments",
+   "topic": "Structures, facades and large spaces",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.92",
+   "name": "UL/NIST Vent Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 4,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.93",
+   "name": "UL/NFPRF Sprinkler, Vent, and Draft Curtain Study",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 39,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.94",
+   "name": "UL/NIJ House Experiments",
+   "topic": "Compartments and enclosures",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.95",
+   "name": "Ulster SBI Corner Heat Flux Measurements",
+   "topic": "Heat flux and surface heating",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.96",
+   "name": "UMD Polymers",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 20,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.97",
+   "name": "UMD Line Burner",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.98",
+   "name": "UMD SBI Experiment",
+   "topic": "Materials and pyrolysis",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.99",
+   "name": "USCG/HAI Water Mist Suppression Tests",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 36,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.100",
+   "name": "USFS/Catchpole Experiments",
+   "topic": "Wildland and vegetation",
+   "ref_files": 354,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.101",
+   "name": "USFS/Corsica Experiments",
+   "topic": "Wildland and vegetation",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.102",
+   "name": "USN High Bay Hangar Experiments",
+   "topic": "Structures, facades and large spaces",
+   "ref_files": 26,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.103",
+   "name": "UWO Wind Tunnel Experiments",
+   "topic": "Airflow, ventilation and dispersion",
+   "ref_files": 14,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.104",
+   "name": "Vettori Flat Ceiling Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 18,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.105",
+   "name": "Vettori Sloped Ceiling Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 36,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.106",
+   "name": "VTT Large Hall Tests",
+   "topic": "Structures, facades and large spaces",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.107",
+   "name": "VTT Water Spray Experiments",
+   "topic": "Sprinklers, sprays and suppression",
+   "ref_files": 3,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.108",
+   "name": "Wasson Impinging Plumes",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 8,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.109",
+   "name": "Waterloo Methanol Pool Fire Experiment",
+   "topic": "Pool and LNG fires",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.110",
+   "name": "WTC Spray Burner Experiments",
+   "topic": "Flames, plumes and burners",
+   "ref_files": 6,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  },
+  {
+   "sec": "3.111",
+   "name": "Wu Bakar Tunnel Experiments",
+   "topic": "Tunnels",
+   "ref_files": 5,
+   "stage": 0,
+   "result": "",
+   "page": "",
+   "guide_only": false
+  }
+ ],
+ "guide_only": {
+  "3.5": {
+   "folder": "backward_facing_step",
+   "script": "backward_facing_step.py",
+   "built": "1 of 3 files (the h/10 case, backward_facing_step_10)",
+   "gen": "fds",
+   "what": "Air flows over a backward-facing step in a channel (Jovic and Driver experiment, Reynolds number 5100). The test measures how well FDS predicts the separated flow behind the step.",
+   "given": [
+    "Step height 0.0098 m, channel length and width in step heights",
+    "Inlet and channel heights (expansion ratio 1.2)",
+    "Synthetic Eddy Method inflow, 100 eddies, RMS velocity 0.5 and 1.0 m/s",
+    "Mirror top, periodic sides, open outlet; line devices at four stations"
+   ],
+   "open": [
+    "Heights of the three sub-inlets",
+    "The inlet velocity profile (7.2 or 7.72 m/s, ramp)",
+    "Maximum eddy length (guide 0.03 m, NIST input 0.003 m)",
+    "Wall surface, air viscosity, radiation switch, statistics devices"
+   ],
+   "causes": [
+    [
+     "Mesh and blocks",
+     "The NIST input splits the channel into blocks with a multiplier; ours is one block."
+    ],
+    [
+     "Inlet",
+     "Sub-inlet heights, profile and turbulence settings differ."
+    ],
+    [
+     "Devices",
+     "Statistics devices and their placement differ."
+    ]
+   ],
+   "gaps": [
+    "Synthetic Eddy Method inputs (N_EDDY, L_EDDY, VEL_RMS) were not authorable; now they are."
+   ],
+   "zip": "validation/files/backward_facing_step/backward_facing_step_guide_only.zip",
+   "zip_kb": 6
+  },
+  "3.6": {
+   "folder": "beyler_hood",
+   "script": "beyler_hood.py",
+   "built": "47 of 47 files",
+   "gen": "fds",
+   "what": "Small gas and liquid burners under a closed cylindrical hood. The exhaust gas composition is measured at different burner heights and fuel rates.",
+   "given": [
+    "The 47 cases: fuel, heat release rate, burner diameter, burner height",
+    "Hood 100 cm diameter, 48 cm high, two concentric cylinders",
+    "3 cm cells, adiabatic boundaries",
+    "Two-step simple chemistry, 500 C critical flame temperature, a minimum ignition temperature per fuel"
+   ],
+   "open": [
+    "The staircase shape of the cylinders and the exhaust location",
+    "Exhaust flow rate",
+    "Soot and CO yields (given only as 'from Tewarson')",
+    "Ignition temperatures, heats of combustion, device positions, run time"
+   ],
+   "causes": [
+    [
+     "Hood geometry",
+     "Cell-by-cell shape of the hood, thousands of lines."
+    ],
+    [
+     "Exhaust",
+     "Flow rate and location."
+    ],
+    [
+     "Fuel data",
+     "Yields, heat of combustion, ignition temperatures."
+    ],
+    [
+     "Devices and dump",
+     "Positions and output intervals."
+    ]
+   ],
+   "gaps": [
+    "Two-step simple chemistry and the ignition-temperature exclusion zone had no editor fields; they do now.",
+    "Surface ramp time (TAU_V) and the default-surface flag had no editor fields; they do now."
+   ],
+   "zip": "validation/files/beyler_hood/beyler_hood_guide_only.zip",
+   "zip_kb": 668
+  },
+  "3.7": {
+   "folder": "bgc_gri_lng",
+   "script": "bgc_gri_lng.py",
+   "built": "13 of 13 files",
+   "gen": "fds",
+   "what": "Thirteen liquefied natural gas fires in trenches, with wind. Flame length, tilt, drag and radiated heat were measured.",
+   "given": [
+    "Trench length and width, wind speed and burning rate for every test",
+    "Methane as the fuel, soot yield 0.005, radiative fraction 0.25",
+    "Radiation path length 50 m",
+    "Neutral atmosphere (Obukhov length 1e6 m), roughness 0.1 m, wind speed at 9 m"
+   ],
+   "open": [
+    "Computational domain and mesh",
+    "Ambient temperature, humidity and pressure ('in the report')",
+    "Wind direction for each test",
+    "Locations of the heat flux gauges and the flame-tilt logic"
+   ],
+   "causes": [
+    [
+     "Domain and mesh",
+     "The NIST input uses a multi-block grid with a ground layer."
+    ],
+    [
+     "Ambient and wind",
+     "Temperature, humidity and wind direction differ; test 1 uses 3.6 m/s where the guide's table says 3.8 m/s."
+    ],
+    [
+     "Devices and control logic",
+     "Heat flux devices and flame-tilt calculations differ."
+    ]
+   ],
+   "gaps": [
+    "The radiation path length had no editor field; it does now."
+   ],
+   "zip": "validation/files/bgc_gri_lng/bgc_gri_lng_guide_only.zip",
+   "zip_kb": 16
+  },
+  "3.8": {
+   "folder": "bittern",
+   "script": "bittern.py",
+   "built": "21 of 21 files",
+   "gen": "fds",
+   "what": "Chairs burned in an 8 m by 4 m room with two sprinklers. Sprinkler activation times and gas temperatures were measured.",
+   "given": [
+    "Room size, gypsum and concrete properties, door and fire positions",
+    "Sprinkler types: RTI, C-factor, activation temperature, 2 cm offset",
+    "Per-test starting temperature, door open or closed",
+    "Fire area 0.4 by 0.5 m at 0.65 m; heat of combustion, radiative fraction 0.46, soot yield 0.227, foam formula"
+   ],
+   "open": [
+    "Heat release curve (the NIST input uses a measured ramp)",
+    "Cell size and run time",
+    "Thermocouple layout and sprinkler activation wiring",
+    "How the 0.053 m2 door leakage is modelled"
+   ],
+   "causes": [
+    [
+     "Heat release curve",
+     "Measured ramp vs our growth curve."
+    ],
+    [
+     "Mesh and run time",
+     "Cell size and end time."
+    ],
+    [
+     "Devices and controls",
+     "Sprinkler activation logic and thermocouple layout."
+    ],
+    [
+     "Naming",
+     "Different object IDs make matching objects appear as 'only in one input'."
+    ]
+   ],
+   "gaps": [
+    "None found: every feature used was already available."
+   ],
+   "zip": "validation/files/bittern/bittern_guide_only.zip",
+   "zip_kb": 25
+  },
+  "3.9": {
+   "folder": "bouchair",
+   "script": "bouchair.py",
+   "built": "40 of 40 files",
+   "gen": "fds",
+   "what": "A room with a window and an inlet slot, drawing air through a cavity heated by two hot panels. The air flow rate through the cavity was measured.",
+   "given": [
+    "Room 1.6 by 1.8 by 2.0 m, window 0.5 by 0.6 m, inlet slot 1.4 m wide and 0.1 or 0.4 m high",
+    "Cavity 1.5 m long and 0.1 to 1.0 m wide",
+    "Panels 10 to 40 K above ambient",
+    "Mass flow through the cavity was measured"
+   ],
+   "open": [
+    "Where the cavity sits and how tall it is (we read it as a roof chimney; the NIST input uses a vertical channel beside the room)",
+    "Wall materials",
+    "Ambient temperature, mesh, run time",
+    "How the flow is measured"
+   ],
+   "causes": [
+    [
+     "Geometry",
+     "A different reading of the figure changes nearly every obstruction and vent."
+    ],
+    [
+     "Mesh",
+     "The NIST input uses 12 meshes."
+    ],
+    [
+     "Walls",
+     "Layered solid walls vs adiabatic walls."
+    ],
+    [
+     "Devices",
+     "Flow and heat-flux devices differ."
+    ]
+   ],
+   "gaps": [
+    "The editor rejected 144 output quantities that the FDS User Guide documents, including mass flux through a plane, which this test needs. They are now available (155 added in total)."
+   ],
+   "zip": "validation/files/bouchair/bouchair_guide_only.zip",
+   "zip_kb": 61
+  }
+ }
+}
