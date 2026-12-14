@@ -148,9 +148,10 @@
    "topic": "Wildland and vegetation",
    "ref_files": 18,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-15",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.16",
@@ -242,10 +243,10 @@
    "name": "FHWA Tunnel",
    "topic": "Tunnels",
    "ref_files": 11,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 77 to 100 per file (11 files)",
+   "page": "fhwa-tunnel.html",
+   "guide_only": true
   },
   {
    "sec": "3.25",
@@ -296,10 +297,10 @@
    "name": "FM/SNL Experiments",
    "topic": "Compartments and enclosures",
    "ref_files": 19,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 161 to 168 per file (19 files)",
+   "page": "fm-snl.html",
+   "guide_only": true
   },
   {
    "sec": "3.30",
@@ -1636,6 +1637,109 @@
    "zip": "validation/files/douglas_firs/douglas_firs_guide_only.zip",
    "zip_kb": 8
   },
+  "3.24": {
+   "folder": "fhwa_tunnel",
+   "script": "fhwa_tunnel.py",
+   "built": "11 of 11 files",
+   "gen": "fds",
+   "what": "A quarter-scale tunnel, 12 m long, has a longitudinal air flow, a liquid pool fire under a steel box, and a sprinkler or water mist nozzle switched on some minutes after ignition. The test checks temperatures and the smoke back-layering.",
+   "given": [
+    "Tunnel size, lining, 5 cm cell size",
+    "The 11-test table: fuel, fire size, air velocity, nozzle type and activation time",
+    "Steel box size and which sides are closed",
+    "Nozzle A and B drop size, flow rate and positions (from the sketches)"
+   ],
+   "open": [
+    "Pan size of each test (0.3 or 0.5 m2 is not assigned to tests)",
+    "Spray angle, drop speed and drop-size distribution",
+    "Measured inlet velocity profile, lining materials, soot and CO yields, diesel composition",
+    "Mesh layout and run time"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "NIST models half the tunnel (a symmetry plane in y) with a mesh multiplier, a stretched grid in one direction and a 40 by 25 by 25 cell block; ours is the full tunnel in one mesh, 240 by 50 by 25."
+    ],
+    [
+     "Fire",
+     "NIST burner is 0.8 by 0.7 m at 0.25 m above the floor with a fire ramp; ours is a pan of 0.3 or 0.5 m2 with a 60 s start. The pan sizes were assumed."
+    ],
+    [
+     "Reaction",
+     "NIST sets soot 0.037 and CO 0.01 yields for heptane; ours leaves the defaults."
+    ],
+    [
+     "Inflow",
+     "NIST uses an inflow ramp for the measured fluctuating profile; ours is a constant bulk velocity."
+    ],
+    [
+     "Water",
+     "NIST defines water vapour, a water drop particle and two nozzle properties; ours has the same pieces but with an assumed spray angle and speed."
+    ],
+    [
+     "Lining",
+     "NIST uses concrete and an aquapanel board; ours uses an assumed cement board."
+    ],
+    [
+     "Output",
+     "NIST writes five slices, profile properties and thermocouples; ours has six thermocouples."
+    ]
+   ],
+   "gaps": [
+    "None new. The first build left out the water vapour species; added, because FDS needs it for evaporating droplets."
+   ],
+   "zip": "validation/files/fhwa_tunnel/fhwa_tunnel_guide_only.zip",
+   "zip_kb": 17
+  },
+  "3.29": {
+   "folder": "fm_snl",
+   "script": "fm_snl.py",
+   "built": "19 of 19 files",
+   "gen": "fds",
+   "what": "A large 18.3 by 12.2 by 6.1 m enclosure with forced ventilation holds a propylene burner or a heptane or methanol pool at three possible places. The test checks the hot gas layer temperature and depth and the ceiling jet and plume temperatures.",
+   "given": [
+    "Enclosure size, 19 tests with fuel, peak fire size, burner position and air changes per hour",
+    "4-minute t-squared growth, 6 or 16 minute steady burn, radiative fraction 0.35",
+    "Drawing: burner diameter and height, vent sizes and positions"
+   ],
+   "open": [
+    "Furnishings for tests 21 and 22, cabinet position",
+    "Soot yield, wall materials, cell size, run time of each test",
+    "Exact fire history of tests not described, supply diffuser geometry",
+    "Temperature tree positions"
+   ],
+   "causes": [
+    [
+     "Vent positions",
+     "I read the drawing's 2.75, 8.84 and 14.93 m as the vent centres. NIST puts the 0.6 m supply boxes at 2.8 to 3.4, 8.9 to 9.5 and 15.0 to 15.6 m, so the drawing gives the near edge. The exhaust is at 0 to 0.6 m in x, not 0.2 to 1.0 m. Both are my misreading of the drawing."
+    ],
+    [
+     "Domain",
+     "NIST runs five meshes around the fire (a 2.4 m column), 24 by 24 by 60 cells; ours is the whole room in one mesh at 0.2 m."
+    ],
+    [
+     "Burner",
+     "NIST's burner is 0.8 m square, 0.2 m above the floor, with a fire ramp and 806 kW/m2; ours is a 0.91 m disc 0.3 m high with a t-squared start. The 0.91 m and 0.3 m were read from the drawing, so the drawing and NIST's file disagree."
+    ],
+    [
+     "Reaction",
+     "NIST gives soot yield 0.02 for propylene; ours uses the FDS default of 0."
+    ],
+    [
+     "Walls",
+     "NIST uses a marinite board; ours uses an assumed concrete."
+    ],
+    [
+     "Run",
+     "NIST runs 1210 s with 15 C ambient; ours runs 660 s at 20 C."
+    ]
+   ],
+   "gaps": [
+    "None new."
+   ],
+   "zip": "validation/files/fm_snl/fm_snl_guide_only.zip",
+   "zip_kb": 28
+  },
   "3.40": {
    "folder": "kashiwagi",
    "script": "kashiwagi.py",
@@ -2541,6 +2645,11 @@
     "Which test number has which spacing cannot be told from the guide",
     "Wind speed, mesh extent and run time are not given"
    ]
+  },
+  "3.15": {
+   "name": "CSIRO Grassland Fires",
+   "gives": "Two cases (C064 and F19), measured grass properties, assumed material and soil properties, wind speed, the domain for F19 (240 by 240 by 20 m, 0.5 m cells)",
+   "lacks": "The 18 reference files are three model variants (Lagrangian, Boundary Fuel Model, level set) at three resolutions; the guide does not say which settings belong to which. Plot layout, ignition strip speed and the model switches are not given."
   }
  }
 }
