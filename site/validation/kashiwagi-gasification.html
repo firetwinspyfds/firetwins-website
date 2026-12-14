@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashiwagi Gasification validation | FireTwins</title>
+<meta name="description" content="Kashiwagi Gasification: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/kashiwagi-gasification.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="Kashiwagi Gasification validation | FireTwins">
+<meta property="og:description" content="Kashiwagi Gasification: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/kashiwagi-gasification.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>Kashiwagi Gasification <span class="small">(guide section 3.40)</span></h1>
+  <p class="lead2">A 3.8 cm pine cube is heated by a radiant panel in nitrogen, 10.5 % oxygen or air. The test checks the predicted mass loss rate and in-depth temperatures against the measurement.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: about 127 per file (6 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 6 of 6 files from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Domain placement</td><td>Reference places the domain around the block face at negative x; ours centres the block in a 0 to 0.076 m box.</td></tr><tr><td>Names and layout</td><td>The reference uses an inflow surface, a sample surface with an exposed variant and a default wall; ours has a block, a lateral and a coflow surface.</td></tr><tr><td>Material arrays</td><td>Reference writes reaction arrays as NU_SPEC(1:2,2) and N_O2=0,0.7; ours writes the same reactions per reaction, so the comparison tool shows them as different. The values match.</td></tr><tr><td>Conductivity and specific heat</td><td>Reference uses temperature ramps for both; ours uses a ramp for conductivity and a constant specific heat, as the guide says.</td></tr><tr><td>Model switches</td><td>Reference sets a new char model, ADJUST_H, GAS_DIFFUSION_DEPTH and N_T; the guide does not mention them.</td></tr><tr><td>Species and output</td><td>Reference declares seven species and writes boundary files and profiles; ours does not.</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Domain, grid, boundary conditions, coflow, radiation angles, solid-phase settings and run time</li><li>Density, conductivity law, specific heat of moisture, pine, char and ash</li><li>The four reactions with rate constants, activation energies, reaction orders, yields and heats of reaction</li><li>Moisture content 5 % by mass; flux 25 or 40 kW/m2; oxygen 0, 10.5 and 21 %</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Where the block sits in the domain</li><li>Formula and heat of combustion of the fuel vapour</li><li>Positions of the in-depth thermocouples (they are in the cited paper)</li><li>Output; some model switches</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>Per-reaction products of a material (species and material yields for each reaction) and the oxygen order of each reaction have no typed fields; they were written as extra keywords. A material with a conductivity ramp also gets CONDUCTIVITY written unless it equals the model default, but FDS says none should be given. Both are open fixes.</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/kashiwagi/kashiwagi_guide_only.zip">Generated inputs, build script and comparison report (zip, 15 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
