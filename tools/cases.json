@@ -616,10 +616,10 @@
    "name": "NIST/NRC Corner, Wall, and Cabinet Experiments",
    "topic": "Compartments and enclosures",
    "ref_files": 18,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 220 to 288 per file (18 files)",
+   "page": "nist-nrc-corner-wall-cabinet.html",
+   "guide_only": true
   },
   {
    "sec": "3.60",
@@ -648,9 +648,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 14,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-62",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.63",
@@ -2020,6 +2021,61 @@
    "zip": "validation/files/nbs_multi_room/nbs_multi_room_guide_only.zip",
    "zip_kb": 8
   },
+  "3.59": {
+   "folder": "nist_nrc_corner",
+   "script": "nist_nrc_corner.py",
+   "built": "18 of 18 files (12 cabinet, 3 corner, 3 wall)",
+   "gen": "fds",
+   "what": "Natural gas burners burn in the corner of a large compartment, against a wall, or inside steel cabinets, with the fire size stepped up over time. The test checks plume and ceiling temperatures and the temperature inside and around the cabinets.",
+   "given": [
+    "Compartment 11 by 7 by 3.8 m with a 1.8 by 2.4 m door",
+    "Burner size, quad burner size and height, and where each one sits",
+    "The 12-test cabinet matrix: cabinet size, door, vents, fire-size steps and minutes",
+    "Cabinet drawings: sheet thickness, outer size, slots, door opening and nine top holes",
+    "Thermocouple tree positions"
+   ],
+   "open": [
+    "Wall materials, cell size, run time",
+    "Kind of grill (treated as an open slot)",
+    "Fire size of each corner and wall file (the file names say 200, 300 and 400 kW; I used that and the first 30 minutes)",
+    "Steel properties, soot yield, radiative fraction"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "NIST models a quarter of the room (3.7 by 3.5 m) with a mesh multiplier and a time-shrink factor of 5; ours is the whole room, 122 by 72 by 39 cells."
+    ],
+    [
+     "Walls",
+     "NIST uses 16 mm gypsum board with a hardened concrete wall surface on the symmetry sides; ours uses an assumed wall of 0.1 m."
+    ],
+    [
+     "Cabinet",
+     "NIST's large cabinet is 0.9 m square at x 4.2 to 5.1 m, a plate at 2.8 mm and holes in the front plate; ours is 0.92 m square at x 4.28 to 5.2 m with the slots at 1.93 to 2.03 m against NIST's 1.9 to 2.0 m."
+    ],
+    [
+     "Burner",
+     "NIST's burner is one 0.3 by 0.6 m obstruction at 0.4 to 0.5 m; ours are two 0.305 m boxes with a ramp."
+    ],
+    [
+     "Reaction",
+     "NIST sets radiative fraction 0.25 and soot yield 0.001; ours uses the FDS defaults of 0.35 and 0."
+    ],
+    [
+     "Steel",
+     "NIST: 54 W/m/K, 7833 kg/m3, 0.465 kJ/kg/K; ours 45.8, 7850 and 0.46."
+    ],
+    [
+     "Run",
+     "5400 s against 4500 s (test 1), ambient 23 against 20 C."
+    ]
+   ],
+   "gaps": [
+    "None new."
+   ],
+   "zip": "validation/files/nist_nrc_corner/nist_nrc_corner_guide_only.zip",
+   "zip_kb": 34
+  },
   "3.68": {
    "folder": "nist_vent",
    "script": "nist_vent.py",
@@ -2823,6 +2879,11 @@
    "name": "NIST/NRC Compartment Experiments",
    "gives": "Compartment 21.7 x 7.1 x 3.8 m, wall layers and thicknesses, door, ventilation of tests 4, 5, 10, 16 (about 5 air changes per hour), fire pan 1 x 2 m with a 1 m circular pool, fuels, radiative fractions and soot yields",
    "lacks": "15 reference files but no per-test table: fire size, fuel flow history, door state and leakage area of each test are not given, and the material properties are by reference only."
+  },
+  "3.62": {
+   "name": "NIST/NRC Transient Combustibles Experiments",
+   "gives": "Hood size, the three item types (box, pallet, crib) with sizes and masses, ignition, heat of combustion and product yields table",
+   "lacks": "The 14 reference files are arrangements (1x1x1 to 2x2x2 stacks) and cell sizes that the guide does not define, the burning model for the wood items (pyrolysis properties, burn-away) is not given, and the item layout under the hood is not described."
   }
  }
 }

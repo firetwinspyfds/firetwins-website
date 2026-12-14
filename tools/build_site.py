@@ -253,6 +253,12 @@ for c in ALL_CASES:
     reg_rows += (f'<tr data-topic="{html.escape(c["topic"])}" data-stage="{"sp" if c.get("flag") == "sparse" else c["stage"]}" data-text="{html.escape((c["sec"] + " " + c["name"] + " " + c["topic"]).lower())}">'
                  f'<td>{c["sec"]}</td><td>{link}</td><td>{html.escape(c["topic"])}</td><td>{_chip(c["stage"], c.get("flag", ""))}</td><td>{_result(c)}</td><td>{c["ref_files"] or "-"}</td></tr>')
 topic_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in topics)
+cmp_rows = ""
+for c in sorted((c for c in ALL_CASES if c["stage"] >= 2 and c.get("flag") != "sparse"), key=lambda c: [int(x) for x in c["sec"].split(".")]):
+    res = c["result"].split(";")[0].replace("Differences found: ", "")
+    cmp_rows += (f'<tr><td>{c["sec"]}</td><td><a href="../validation/{c["page"]}">{html.escape(c["name"])}</a></td><td>{html.escape(c["topic"])}</td>'
+                 f'<td>{c["ref_files"]}</td><td>{html.escape(res)}</td></tr>')
+n_cmp_rows = cmp_rows.count("<tr>")
 stage_opts = "".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(STAGE_NAMES)) + '<option value="sp">Guide too sparse</option>'
 
 add("validation/index.html", "Validation",
@@ -282,6 +288,13 @@ add("validation/index.html", "Validation",
   </ol>
   <p class="small"><strong>Guide too sparse</strong> marks a case whose guide section describes the experiment but gives no table, no figure and no dimensions to build an input from. We do not invent values for these. <a href="{{ROOT}}validation/sparse.html">See what each one lacks</a>.</p>
   <p><a href="{{ROOT}}validation/method.html">Read the method, including how we build a case from the guide alone</a></p>
+
+  <h2>Cases compared with the NIST input so far ({n_cmp_rows})</h2>
+  <p class="small">Each of these was built in FireTwins and compared line by line with NIST's input (cases 3.5 and later from the guide text and figures alone; the first four with the official input at hand). The numbers are real differences per file (benign ones, such as ordering or rounding, are not counted). A difference is not an error: the guide often leaves a value open. Every case page lists the causes one by one.</p>
+  <div class="table-wrap"><table class="register">
+    <thead><tr><th>Guide §</th><th>Case</th><th>Topic</th><th>Files</th><th>Result</th></tr></thead>
+    <tbody>{cmp_rows}</tbody>
+  </table></div>
 
   <h2>All {n_total} case sets</h2>
   <div class="filters" role="search">

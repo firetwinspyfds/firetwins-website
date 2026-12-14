@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIST/NRC Corner, Wall, and Cabinet Experiments validation | FireTwins</title>
+<meta name="description" content="NIST/NRC Corner, Wall, and Cabinet Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/nist-nrc-corner-wall-cabinet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="NIST/NRC Corner, Wall, and Cabinet Experiments validation | FireTwins">
+<meta property="og:description" content="NIST/NRC Corner, Wall, and Cabinet Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/nist-nrc-corner-wall-cabinet.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>NIST/NRC Corner, Wall, and Cabinet Experiments <span class="small">(guide section 3.59)</span></h1>
+  <p class="lead2">Natural gas burners burn in the corner of a large compartment, against a wall, or inside steel cabinets, with the fire size stepped up over time. The test checks plume and ceiling temperatures and the temperature inside and around the cabinets.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 220 to 288 per file (18 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 18 of 18 files (12 cabinet, 3 corner, 3 wall) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Domain</td><td>NIST models a quarter of the room (3.7 by 3.5 m) with a mesh multiplier and a time-shrink factor of 5; ours is the whole room, 122 by 72 by 39 cells.</td></tr><tr><td>Walls</td><td>NIST uses 16 mm gypsum board with a hardened concrete wall surface on the symmetry sides; ours uses an assumed wall of 0.1 m.</td></tr><tr><td>Cabinet</td><td>NIST&#x27;s large cabinet is 0.9 m square at x 4.2 to 5.1 m, a plate at 2.8 mm and holes in the front plate; ours is 0.92 m square at x 4.28 to 5.2 m with the slots at 1.93 to 2.03 m against NIST&#x27;s 1.9 to 2.0 m.</td></tr><tr><td>Burner</td><td>NIST&#x27;s burner is one 0.3 by 0.6 m obstruction at 0.4 to 0.5 m; ours are two 0.305 m boxes with a ramp.</td></tr><tr><td>Reaction</td><td>NIST sets radiative fraction 0.25 and soot yield 0.001; ours uses the FDS defaults of 0.35 and 0.</td></tr><tr><td>Steel</td><td>NIST: 54 W/m/K, 7833 kg/m3, 0.465 kJ/kg/K; ours 45.8, 7850 and 0.46.</td></tr><tr><td>Run</td><td>5400 s against 4500 s (test 1), ambient 23 against 20 C.</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Compartment 11 by 7 by 3.8 m with a 1.8 by 2.4 m door</li><li>Burner size, quad burner size and height, and where each one sits</li><li>The 12-test cabinet matrix: cabinet size, door, vents, fire-size steps and minutes</li><li>Cabinet drawings: sheet thickness, outer size, slots, door opening and nine top holes</li><li>Thermocouple tree positions</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Wall materials, cell size, run time</li><li>Kind of grill (treated as an open slot)</li><li>Fire size of each corner and wall file (the file names say 200, 300 and 400 kW; I used that and the first 30 minutes)</li><li>Steel properties, soot yield, radiative fraction</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>None new.</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/nist_nrc_corner/nist_nrc_corner_guide_only.zip">Generated inputs, build script and comparison report (zip, 34 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
