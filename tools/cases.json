@@ -201,9 +201,10 @@
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 14,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-20",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.21",
@@ -244,7 +245,7 @@
    "topic": "Tunnels",
    "ref_files": 11,
    "stage": 2,
-   "result": "Differences found: 77 to 100 per file (11 files)",
+   "result": "Differences found: 77 to 99 per file (11 files)",
    "page": "fhwa-tunnel.html",
    "guide_only": true
   },
@@ -329,10 +330,10 @@
    "name": "Frankman Vegetation Experiments",
    "topic": "Wildland and vegetation",
    "ref_files": 1,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: about 70 (1 files)",
+   "page": "frankman-vegetation.html",
+   "guide_only": true
   },
   {
    "sec": "3.33",
@@ -1740,6 +1741,52 @@
    "zip": "validation/files/fm_snl/fm_snl_guide_only.zip",
    "zip_kb": 28
   },
+  "3.32": {
+   "folder": "frankman",
+   "script": "frankman.py",
+   "built": "1 of 1 file",
+   "gen": "fds",
+   "what": "Small wood shavings and pine needles hang horizontally at 15 to 45 cm from a 23 by 15 cm ceramic burner of 37 kW/m2. The test checks the steady temperature of each fuel element.",
+   "given": [
+    "Burner size, flux and fuel element distances",
+    "Hydraulic diameters of the three fuels",
+    "Material properties of the vegetation, emissivity 1",
+    "Cylindrical Lagrangian particles, horizontal cylinder convection, crude grid, hot plate burner"
+   ],
+   "open": [
+    "Domain, cell size, run time",
+    "Height and sideways spacing of the elements",
+    "Particle length and how many particles per element",
+    "Plate temperature (derived here from 37 kW/m2 at emissivity 1: 626 C)"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "NIST uses a small 0.6 by 0.33 by 0.21 m box with a symmetry plane at the lower face; ours is a 1.0 by 0.6 by 0.8 m box."
+    ],
+    [
+     "Burner",
+     "NIST sets a surface of its own on an XMIN vent; ours is a thin obstruction with a plate temperature."
+    ],
+    [
+     "Particles",
+     "NIST names three particle classes with spaces in the names and gives a particle length of 0.05 m; ours has none of that. NIST names are my generated names with underscores, a naming difference only."
+    ],
+    [
+     "Output",
+     "NIST writes two slices; ours writes devices at each element."
+    ],
+    [
+     "Run",
+     "100 s against 300 s."
+    ]
+   ],
+   "gaps": [
+    "Surface HORIZONTAL (free convection of horizontal cylinders) is not a typed field. It is written through the additional keywords box, so the file is correct, but it has no checkbox."
+   ],
+   "zip": "validation/files/frankman/frankman_guide_only.zip",
+   "zip_kb": 4
+  },
   "3.40": {
    "folder": "kashiwagi",
    "script": "kashiwagi.py",
@@ -2650,6 +2697,11 @@
    "name": "CSIRO Grassland Fires",
    "gives": "Two cases (C064 and F19), measured grass properties, assumed material and soil properties, wind speed, the domain for F19 (240 by 240 by 20 m, 0.5 m cells)",
    "lacks": "The 18 reference files are three model variants (Lagrangian, Boundary Fuel Model, level set) at three resolutions; the guide does not say which settings belong to which. Plot layout, ignition strip speed and the model switches are not given."
+  },
+  "3.20": {
+   "name": "Droplet Evaporation",
+   "gives": "Five experiment sets; drop sizes and starting temperatures for Gavin, Kolaitis and Maqua; air temperature for Kolaitis (94 C) and Maqua (20 C); Fujita humidity and Reynolds numbers",
+   "lacks": "14 reference files with no table. Fujita gives no drop size or air temperature, Gavin gives no air conditions and the air speed history is not tabulated, Taflin gives no air temperature, and no set gives the domain, drop injection or run time."
   }
  }
 }
