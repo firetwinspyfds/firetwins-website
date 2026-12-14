@@ -95,30 +95,30 @@
    "name": "BRE Spray Test for Radiation Attenuation",
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 24,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 45 per file (24 files)",
+   "page": "bre-spray.html",
+   "guide_only": true
   },
   {
    "sec": "3.11",
    "name": "Bryant Doorway Velocity Measurements",
    "topic": "Compartments and enclosures",
    "ref_files": 7,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 72 real differences each (7 files)",
+   "page": "bryant-doorway.html",
+   "guide_only": true
   },
   {
    "sec": "3.12",
    "name": "BST/FRS Wood Crib Fire Experiments",
    "topic": "Compartments and enclosures",
    "ref_files": 6,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: about 305 per file (6 files)",
+   "page": "bst-frs-wood-cribs.html",
+   "guide_only": true
   },
   {
    "sec": "3.13",
@@ -126,9 +126,10 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 35,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-13",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.14",
@@ -136,9 +137,10 @@
    "topic": "Wildland and vegetation",
    "ref_files": 32,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-14",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.15",
@@ -156,9 +158,10 @@
    "topic": "Tunnels",
    "ref_files": 2,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-16",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.17",
@@ -216,9 +219,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 3,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-22",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.23",
@@ -226,9 +230,10 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 40,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-23",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.24",
@@ -246,9 +251,10 @@
    "topic": "Heat flux and surface heating",
    "ref_files": 15,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-25",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.26",
@@ -256,9 +262,10 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 21,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-26",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.27",
@@ -296,9 +303,10 @@
    "topic": "Heat flux and surface heating",
    "ref_files": 4,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-30",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.31",
@@ -306,9 +314,10 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 0,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-31",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.32",
@@ -326,9 +335,10 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 0,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-33",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.34",
@@ -336,9 +346,10 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 80,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-34",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.35",
@@ -356,9 +367,10 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 57,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-36",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.37",
@@ -366,9 +378,10 @@
    "topic": "Structures, facades and large spaces",
    "ref_files": 30,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-37",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.38",
@@ -386,9 +399,10 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 7,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-39",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.40",
@@ -426,9 +440,10 @@
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 11,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-43",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.44",
@@ -436,9 +451,10 @@
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 11,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-44",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.45",
@@ -566,9 +582,10 @@
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 18,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-57",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.58",
@@ -606,9 +623,10 @@
    "topic": "Heat flux and surface heating",
    "ref_files": 15,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-61",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.62",
@@ -626,9 +644,10 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 6,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-63",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.64",
@@ -636,9 +655,10 @@
    "topic": "Pool and LNG fires",
    "ref_files": 30,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-64",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.65",
@@ -706,9 +726,10 @@
    "topic": "Heat flux and surface heating",
    "ref_files": 9,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-71",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.72",
@@ -736,9 +757,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 21,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-74",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.75",
@@ -746,9 +768,10 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 3,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-75",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.76",
@@ -756,9 +779,10 @@
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 51,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-76",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.77",
@@ -786,9 +810,10 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 17,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-79",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.80",
@@ -836,9 +861,10 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 4,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-84",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.85",
@@ -846,9 +872,10 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 0,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-85",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.86",
@@ -886,9 +913,10 @@
    "topic": "Tunnels",
    "ref_files": 6,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-89",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.90",
@@ -896,9 +924,10 @@
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 91,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-90",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.91",
@@ -906,9 +935,10 @@
    "topic": "Structures, facades and large spaces",
    "ref_files": 3,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-91",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.92",
@@ -946,9 +976,10 @@
    "topic": "Heat flux and surface heating",
    "ref_files": 3,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-95",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.96",
@@ -956,9 +987,10 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 20,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-96",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.97",
@@ -986,9 +1018,10 @@
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 36,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-99",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.100",
@@ -1016,9 +1049,10 @@
    "topic": "Structures, facades and large spaces",
    "ref_files": 26,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-102",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.103",
@@ -1026,9 +1060,10 @@
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 14,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-103",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.104",
@@ -1046,9 +1081,10 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 36,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-105",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.106",
@@ -1066,9 +1102,10 @@
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 3,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-107",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.108",
@@ -1106,9 +1143,10 @@
    "topic": "Tunnels",
    "ref_files": 5,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-111",
+   "guide_only": false,
+   "flag": "sparse"
   }
  ],
  "guide_only": {
@@ -1314,6 +1352,515 @@
    ],
    "zip": "validation/files/bouchair/bouchair_guide_only.zip",
    "zip_kb": 61
+  },
+  "3.10": {
+   "folder": "bre_spray",
+   "script": "bre_spray.py",
+   "built": "24 of 24 files",
+   "gen": "fds",
+   "what": "Water spray between a hot radiant panel and a heat flux gauge. The test measures how much radiation the droplets absorb and scatter, for three nozzles at eight pressures.",
+   "given": [
+    "Panel 1 m square at 900 C; nozzle 2 m from the panel; gauge 4 m from it, on the panel's centre line",
+    "Nozzle 0.24 m above the panel's upper edge",
+    "Three full-cone nozzles (90 to 108 degree opening), eight pressures",
+    "Droplet speed v = 0.9 sqrt(2P/rho); median diameter proportional to p^(-1/3)"
+   ],
+   "open": [
+    "The eight pressures and the nozzle flow rates",
+    "The constant in the diameter law and the size distribution",
+    "Domain, mesh, run time, number of radiation angles",
+    "How the droplet speed and size are measured in the model"
+   ],
+   "causes": [
+    [
+     "Domain and mesh",
+     "The NIST input models a 4 m long box with a cold wall on the gauge side."
+    ],
+    [
+     "Spray set-up",
+     "Droplet and nozzle values per pressure differ, as they are not in the guide."
+    ],
+    [
+     "Radiation",
+     "1000 radiation angles in the NIST input, FDS default in ours."
+    ],
+    [
+     "Measuring devices",
+     "The NIST input adds spray-measurement devices and slices."
+    ]
+   ],
+   "gaps": [
+    "Properties without RTI, C-factor or offset were written with FireTwins values (50, 0.7, 0.1) instead of the FDS defaults (100, 0, 0.05 m). Fixed.",
+    "Spray pattern shape, droplets per second and mass flow rate were not available in the editor. They are now."
+   ],
+   "zip": "validation/files/bre_spray/bre_spray_guide_only.zip",
+   "zip_kb": 24
+  },
+  "3.11": {
+   "folder": "bryant_doorway",
+   "script": "bryant_doorway.py",
+   "built": "7 of 7 files",
+   "gen": "fds",
+   "what": "Hot gas flows out of, and cool air into, the doorway of a standard ISO 9705 compartment with a gas burner. The test measures the velocity profile across the doorway for fires from 34 to 511 kW.",
+   "given": [
+    "Compartment inner size 3.6 by 2.4 by 2.4 m; doorway 0.79 by 1.96 m with a 0.37 m jamb",
+    "Compartment raised 0.30 m above the laboratory floor",
+    "Natural gas burner 31 cm square, centred",
+    "Heat release rates from 34 to 511 kW"
+   ],
+   "open": [
+    "The seven exact heat release rates (we took them from the file names)",
+    "Wall and ceiling lining materials",
+    "Domain around the door, mesh, run time",
+    "Position of the door in the wall, measurement points, soot yield"
+   ],
+   "causes": [
+    [
+     "Domain and mesh",
+     "The NIST input uses a smaller domain with a different cell size and a long run (1800 s with time shrinking)."
+    ],
+    [
+     "Walls",
+     "NIST uses gypsum board and steel plate surfaces; ours are adiabatic."
+    ],
+    [
+     "Burner",
+     "NIST burner is 0.30 m square (HRRPUA 1778 kW/m2 at 160 kW); the guide says 31 cm."
+    ],
+    [
+     "Devices and output",
+     "Velocity and temperature devices and slices differ."
+    ]
+   ],
+   "gaps": [
+    "None found: every feature used was already available."
+   ],
+   "zip": "validation/files/bryant_doorway/bryant_doorway_guide_only.zip",
+   "zip_kb": 10
+  },
+  "3.12": {
+   "folder": "bst_frs_cribs",
+   "script": "bst_frs_cribs.py",
+   "built": "6 of 6 files",
+   "gen": "fds",
+   "what": "Wood cribs burn in a large compartment with a variable-size opening. The test checks gas temperatures under the ceiling for different fire loads and opening sizes.",
+   "given": [
+    "Compartment 22.9 by 5.6 by 2.8 m, full-width opening of variable height",
+    "Roof, wall and floor materials with thickness and density; ceramic fibre lining",
+    "33 cribs of 1 m by 1 m in 11 rows; sticks 5 cm square, 5 cm apart; wood 400 kg/m3 at 10 % moisture",
+    "Fire load and opening for each of the six tests; the three rear cribs ignited together; thermocouple lines 300 mm below the ceiling"
+   ],
+   "open": [
+    "Conductivity and specific heat of every material",
+    "Wood pyrolysis constants, fuel gas yields, heat of combustion",
+    "Spacing of the rows and the crib shape in the model",
+    "Domain, mesh, run time, ignition source"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "The NIST input models half the width of the compartment (a symmetry plane) in repeated blocks; ours is one block."
+    ],
+    [
+     "Materials",
+     "NIST wall and roof layers are half the stated thickness (symmetry of a slab); several materials have different names and values."
+    ],
+    [
+     "Reaction",
+     "Fuel formula, heat of combustion, critical flame temperature and soot yield differ."
+    ],
+    [
+     "Cribs and devices",
+     "Crib objects, ignition and thermocouples differ."
+    ]
+   ],
+   "gaps": [
+    "The area multiplier of a surface (how the unresolved stick area of a crib is accounted for) had no editor field. It does now."
+   ],
+   "zip": "validation/files/bst_frs_cribs/bst_frs_cribs_guide_only.zip",
+   "zip_kb": 17
+  }
+ },
+ "sparse": {
+  "3.13": {
+   "name": "Cable Response to Live Fire – CAROLFIRE",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.14": {
+   "name": "Crown Fires",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (3 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.16": {
+   "name": "CSTB Tunnel Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.22": {
+   "name": "FAA Cargo Compartments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.23": {
+   "name": "FAA Polymers",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.25": {
+   "name": "Fleury Heat Flux Measurements",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.26": {
+   "name": "FM Burner Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.30": {
+   "name": "FM Vertical Wall Flame Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.31": {
+   "name": "FPL Materials",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.33": {
+   "name": "FSRI/NIJ Materials",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.34": {
+   "name": "Hamins Gas Burner Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.36": {
+   "name": "Heskestad Flame Height Correlation",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.37": {
+   "name": "Insulation Material Fire Resistance Tests",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (1 dimensional value in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.39": {
+   "name": "JH/NIJ Materials",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.43": {
+   "name": "LEMTA Spray Test for Radiation Attenuation",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (1 dimensional value in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.44": {
+   "name": "LEMTA Spray Cooling",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.57": {
+   "name": "NIST Helium Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.61": {
+   "name": "NIST/NRC Parallel Panel Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.63": {
+   "name": "NIST Polymers",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.64": {
+   "name": "NIST Pool Fire Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (2 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.71": {
+   "name": "NRL/HAI Wall Heat Flux Measurements",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.74": {
+   "name": "PRISME Project",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.75": {
+   "name": "Purdue Flames",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (1 dimensional value in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.76": {
+   "name": "Ranz Marshall Droplet Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (3 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.79": {
+   "name": "Sandia Plume Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.84": {
+   "name": "Smyth Slot Burner Experiment",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.85": {
+   "name": "RISE Materials",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.89": {
+   "name": "SWJTU Tunnel Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.90": {
+   "name": "Theobald Hose Stream Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.91": {
+   "name": "TUS Facade Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.95": {
+   "name": "Ulster SBI Corner Heat Flux Measurements",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.96": {
+   "name": "UMD Polymers",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.99": {
+   "name": "USCG/HAI Water Mist Suppression Tests",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.102": {
+   "name": "USN High Bay Hangar Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.103": {
+   "name": "UWO Wind Tunnel Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (2 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.105": {
+   "name": "Vettori Sloped Ceiling Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (2 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.107": {
+   "name": "VTT Water Spray Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (0 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.111": {
+   "name": "Wu Bakar Tunnel Experiments",
+   "gives": [
+    "A description of the experiment and of what was measured"
+   ],
+   "lacks": [
+    "No parameter table and no figure in the guide section (2 dimensional values in the text)",
+    "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
   }
  }
 }

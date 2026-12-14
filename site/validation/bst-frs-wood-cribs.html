@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BST/FRS Wood Crib Fire Experiments validation | FireTwins</title>
+<meta name="description" content="BST/FRS Wood Crib Fire Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/bst-frs-wood-cribs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="BST/FRS Wood Crib Fire Experiments validation | FireTwins">
+<meta property="og:description" content="BST/FRS Wood Crib Fire Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/bst-frs-wood-cribs.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>BST/FRS Wood Crib Fire Experiments <span class="small">(guide section 3.12)</span></h1>
+  <p class="lead2">Wood cribs burn in a large compartment with a variable-size opening. The test checks gas temperatures under the ceiling for different fire loads and opening sizes.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: about 305 per file (6 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 6 of 6 files from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Domain</td><td>The NIST input models half the width of the compartment (a symmetry plane) in repeated blocks; ours is one block.</td></tr><tr><td>Materials</td><td>NIST wall and roof layers are half the stated thickness (symmetry of a slab); several materials have different names and values.</td></tr><tr><td>Reaction</td><td>Fuel formula, heat of combustion, critical flame temperature and soot yield differ.</td></tr><tr><td>Cribs and devices</td><td>Crib objects, ignition and thermocouples differ.</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Compartment 22.9 by 5.6 by 2.8 m, full-width opening of variable height</li><li>Roof, wall and floor materials with thickness and density; ceramic fibre lining</li><li>33 cribs of 1 m by 1 m in 11 rows; sticks 5 cm square, 5 cm apart; wood 400 kg/m3 at 10 % moisture</li><li>Fire load and opening for each of the six tests; the three rear cribs ignited together; thermocouple lines 300 mm below the ceiling</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Conductivity and specific heat of every material</li><li>Wood pyrolysis constants, fuel gas yields, heat of combustion</li><li>Spacing of the rows and the crib shape in the model</li><li>Domain, mesh, run time, ignition source</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>The area multiplier of a surface (how the unresolved stick area of a crib is accounted for) had no editor field. It does now.</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/bst_frs_cribs/bst_frs_cribs_guide_only.zip">Generated inputs, build script and comparison report (zip, 17 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

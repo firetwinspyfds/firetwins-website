@@ -104,6 +104,7 @@ th{background:var(--bg2)}
 table.register{min-width:760px}
 table.register td:first-child{white-space:nowrap}
 .chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.chip.sp{background:#eceff3;color:#4b5967;border:1px dashed #9aa7b4}
 .chip.st0{color:var(--muted);background:var(--bg2)}
 .chip.st1{background:#e6eefb;color:#1d4a8a;border-color:#b9cdee}
 .chip.st2{background:#fdf0d8;color:#7a4b00;border-color:#ebc980}

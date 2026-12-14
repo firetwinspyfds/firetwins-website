@@ -229,17 +229,20 @@ n_gen = sum(c["stage"] >= 1 for c in ALL_CASES)
 n_cmp = sum(c["stage"] >= 2 for c in ALL_CASES)
 n_match = sum(c["result"].startswith("No real difference") for c in ALL_CASES)
 n_res = sum(c["stage"] >= 4 for c in ALL_CASES)
+n_sparse = sum(c.get("flag") == "sparse" for c in ALL_CASES)
 topics = sorted({c["topic"] for c in ALL_CASES})
 
 
-def _chip(stage):
+def _chip(stage, flag=""):
+    if flag == "sparse":
+        return '<span class="chip sp">Guide too sparse</span>'
     return f'<span class="chip st{stage}">{STAGE_NAMES[stage]}</span>'
 
 
 def _result(c):
     if not c["result"]:
         return '<span class="muted">-</span>'
-    cls = "ok" if c["result"].startswith("No real difference") else "warn"
+    cls = "ok" if c["result"].startswith("No real difference") else ("muted" if c.get("flag") == "sparse" else "warn")
     return f'<span class="res {cls}">{html.escape(c["result"])}</span>'
 
 
@@ -247,10 +250,10 @@ reg_rows = ""
 for c in ALL_CASES:
     name = html.escape(c["name"])
     link = f'<a href="{{ROOT}}validation/{c["page"]}">{name}</a>' if c["page"] else name
-    reg_rows += (f'<tr data-topic="{html.escape(c["topic"])}" data-stage="{c["stage"]}" data-text="{html.escape((c["sec"] + " " + c["name"] + " " + c["topic"]).lower())}">'
-                 f'<td>{c["sec"]}</td><td>{link}</td><td>{html.escape(c["topic"])}</td><td>{_chip(c["stage"])}</td><td>{_result(c)}</td><td>{c["ref_files"] or "-"}</td></tr>')
+    reg_rows += (f'<tr data-topic="{html.escape(c["topic"])}" data-stage="{"sp" if c.get("flag") == "sparse" else c["stage"]}" data-text="{html.escape((c["sec"] + " " + c["name"] + " " + c["topic"]).lower())}">'
+                 f'<td>{c["sec"]}</td><td>{link}</td><td>{html.escape(c["topic"])}</td><td>{_chip(c["stage"], c.get("flag", ""))}</td><td>{_result(c)}</td><td>{c["ref_files"] or "-"}</td></tr>')
 topic_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in topics)
-stage_opts = "".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(STAGE_NAMES))
+stage_opts = "".join(f'<option value="{i}">{n}</option>' for i, n in enumerate(STAGE_NAMES)) + '<option value="sp">Guide too sparse</option>'
 
 add("validation/index.html", "Validation",
     "FireTwins validation against the 111 case sets of the NIST FDS Validation Guide: what is built, what has been compared and what has been simulated, stated plainly.",
@@ -266,6 +269,7 @@ add("validation/index.html", "Validation",
     <div class="stat"><b>{n_cmp}</b>compared with the NIST input</div>
     <div class="stat"><b>{n_match}</b>with no real input difference</div>
     <div class="stat"><b>{n_res}</b>simulated and compared with the experiment</div>
+    <div class="stat"><b>{n_sparse}</b>cannot be built from the guide alone</div>
   </div>
   <p class="small">Of the {n_res} cases compared with an experiment, one (Aalto Woods) is partial: 14 of its 16 inputs. Status as of {STATUS_DATE}.</p>
 
@@ -276,6 +280,7 @@ add("validation/index.html", "Validation",
     <li><strong>Run.</strong> FDS simulates the input.</li>
     <li><strong>Results compared.</strong> The simulated results are compared with the experiment and the outcome is published, favourable or not.</li>
   </ol>
+  <p class="small"><strong>Guide too sparse</strong> marks a case whose guide section describes the experiment but gives no table, no figure and no dimensions to build an input from. We do not invent values for these. <a href="{{ROOT}}validation/sparse.html">See what each one lacks</a>.</p>
   <p><a href="{{ROOT}}validation/method.html">Read the method, including how we build a case from the guide alone</a></p>
 
   <h2>All {n_total} case sets</h2>
@@ -340,6 +345,23 @@ add("validation/method.html", "Validation method",
       <tr><td>2026-12-01</td><td>First four case sets (Aalto Woods, ARUP Tunnel, ATF Corridors, Atmospheric Dispersion) compared with the official inputs.</td></tr>
     </tbody>
   </table>
+</section>
+""")
+
+SPARSE = CASES_DATA.get("sparse", {})
+_sp_rows = "".join(f'<tr id="{k.replace(".", "-")}"><td>{k}</td><td>{html.escape(v["name"])}</td><td>{"; ".join(html.escape(x) for x in v["lacks"])}</td></tr>' for k, v in sorted(SPARSE.items(), key=lambda kv: int(kv[0].split(".")[1])))
+add("validation/sparse.html", "Cases the guide cannot build",
+    "Validation guide sections that describe an experiment but give too little to build an input, and what each one lacks.",
+    f"""
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="{{ROOT}}validation/index.html">Validation</a></p>
+  <h1>Cases the guide cannot build</h1>
+  <p class="lead2">Some sections of the validation guide describe an experiment and its results, but the parameters of the model are in the cited experiment report or in the NIST input, not in the guide. We cannot build an input for these from the guide alone, and we do not invent the missing values.</p>
+</section>
+<section class="wrap section">
+  <div class="table-wrap"><table><thead><tr><th>Guide §</th><th>Case</th><th>What the guide section lacks</th></tr></thead><tbody>{_sp_rows}</tbody></table></div>
+  <p class="small">The statement is read from the guide section itself: no parameter table, no figure, and few dimensional values. These cases can still be done by rebuilding the NIST input in FireTwins, which is a different test and is not part of this survey step.</p>
+  <p><a href="{{ROOT}}validation/index.html">Back to all {n_total} case sets</a> · <a href="{{ROOT}}validation/method.html">Method</a></p>
 </section>
 """)
 
@@ -732,6 +754,7 @@ th{background:var(--bg2)}
 table.register{min-width:760px}
 table.register td:first-child{white-space:nowrap}
 .chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.chip.sp{background:#eceff3;color:#4b5967;border:1px dashed #9aa7b4}
 .chip.st0{color:var(--muted);background:var(--bg2)}
 .chip.st1{background:#e6eefb;color:#1d4a8a;border-color:#b9cdee}
 .chip.st2{background:#fdf0d8;color:#7a4b00;border-color:#ebc980}
