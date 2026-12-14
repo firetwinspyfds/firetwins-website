@@ -179,9 +179,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 9,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-18",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.19",
@@ -274,9 +275,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 8,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-27",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.28",
@@ -284,9 +286,10 @@
    "topic": "Heat flux and surface heating",
    "ref_files": 6,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-28",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.29",
@@ -358,9 +361,10 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 18,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-35",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.36",
@@ -462,10 +466,10 @@
    "name": "LEMTA/UGent Pool Fires",
    "topic": "Pool and LNG fires",
    "ref_files": 8,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: about 78 per file (8 files)",
+   "page": "lemta-ugent-pool-fires.html",
+   "guide_only": true
   },
   {
    "sec": "3.46",
@@ -543,9 +547,10 @@
    "topic": "Structures, facades and large spaces",
    "ref_files": 4,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-53",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.54",
@@ -553,9 +558,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 3,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-54",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.55",
@@ -687,9 +693,10 @@
    "topic": "Structures, facades and large spaces",
    "ref_files": 4,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-67",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.68",
@@ -707,9 +714,10 @@
    "topic": "Heat flux and surface heating",
    "ref_files": 19,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-69",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.70",
@@ -717,9 +725,10 @@
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 4,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-70",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.71",
@@ -738,9 +747,10 @@
    "topic": "Pool and LNG fires",
    "ref_files": 2,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-72",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.73",
@@ -842,9 +852,10 @@
    "topic": "Pool and LNG fires",
    "ref_files": 3,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-82",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.83",
@@ -1576,6 +1587,53 @@
    ],
    "zip": "validation/files/doj_hai/doj_hai_guide_only.zip",
    "zip_kb": 61
+  },
+  "3.45": {
+   "folder": "lemta_ugent",
+   "script": "lemta_ugent.py",
+   "built": "8 of 8 files",
+   "gen": "fds",
+   "what": "Methanol and heptane burn in small square pans. Thermocouples in the liquid record how the liquid heats up. The test checks the predicted liquid temperature profile and burning rate.",
+   "given": [
+    "Four pan sizes (5.5, 8.0, 10.5, 15.0 cm) and liquid depth 4.6 cm",
+    "Nine thermocouple heights, 5 to 45 mm above the pan floor",
+    "Full liquid property table for both fuels: density, effective conductivity, specific heat, heat of vaporization, heat of combustion, boiling point, soot, CO and radiative fraction",
+    "Mass transfer coefficients 1.5 mm/s (heptane) and 10 mm/s (methanol)"
+   ],
+   "open": [
+    "Domain, cell size, run time, ambient temperature",
+    "Pan wall and base materials",
+    "How the pool is ignited",
+    "Radiation absorption of the liquid, fuel formulas",
+    "Output"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "Reference models a quarter of the pan with a mesh multiplier and a small domain; ours is the full pan in a larger domain."
+    ],
+    [
+     "Pan and base",
+     "Reference has a steel sheet and a Fermacell board under the pool; ours has a plain steel pan."
+    ],
+    [
+     "Fuel",
+     "Reference uses the library fuel; ours writes the formula and the heat of combustion from the table."
+    ],
+    [
+     "Ignition and run",
+     "Different ignition flux, run time (1600 s against 300 s) and ambient temperature (18 against 20 C)."
+    ],
+    [
+     "Output",
+     "Reference writes slices and boundary files; ours writes only the thermocouples and a burning rate."
+    ]
+   ],
+   "gaps": [
+    "The mass transfer coefficient of a liquid material has no typed field; it was written as an extra keyword. The solid-phase thermocouple depth now uses the typed DEVC depth field added in the batch."
+   ],
+   "zip": "validation/files/lemta_ugent/lemta_ugent_guide_only.zip",
+   "zip_kb": 12
   }
  },
  "sparse": {
@@ -1969,6 +2027,116 @@
     "The drag model coefficients (Forchheimer form) are in the cited paper, not in the guide",
     "Length of the vegetation bed and the measured inlet velocity profile at x=-75 mm are not given",
     "Mesh and run time are not given"
+   ]
+  },
+  "3.18": {
+   "name": "DelCo Trainer Experiments",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 9 experiments: the guide does not say which parameters belong to which of the 9 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.27": {
+   "name": "FM/FPRF Data Center Experiments",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 7 experiments: the guide does not say which parameters belong to which of the 7 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.28": {
+   "name": "FM Parallel Panel Experiments",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 6 experiments: the guide does not say which parameters belong to which of the 6 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.35": {
+   "name": "Harrison Spill Plumes",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 18 experiments: the guide does not say which parameters belong to which of the 18 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.53": {
+   "name": "NIST Composite Beam Experiments",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 4 experiments: the guide does not say which parameters belong to which of the 4 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.54": {
+   "name": "NIST E119 Compartment Experiments",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 3 experiments: the guide does not say which parameters belong to which of the 3 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.67": {
+   "name": "NIST Structure Separation Experiments",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 4 experiments: the guide does not say which parameters belong to which of the 4 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.69": {
+   "name": "NRCC Facade Heat Flux Measurements",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 19 experiments: the guide does not say which parameters belong to which of the 19 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.70": {
+   "name": "NRCC Smoke Tower Experiments",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 4 experiments: the guide does not say which parameters belong to which of the 4 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.72": {
+   "name": "Phoenix LNG Fires",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 2 experiments: the guide does not say which parameters belong to which of the 2 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
+   ]
+  },
+  "3.82": {
+   "name": "Shell LNG Fireball Experiments",
+   "gives": [
+    "A description of the apparatus and a figure of its geometry/instrument layout"
+   ],
+   "lacks": [
+    "No table of the 3 experiments: the guide does not say which parameters belong to which of the 3 reference files",
+    "Fire size, materials and run conditions are in the cited report, not in the guide"
    ]
   }
  }
