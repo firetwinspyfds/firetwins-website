@@ -168,10 +168,10 @@
    "name": "Cup Burner Experiments",
    "topic": "Flames, plumes and burners",
    "ref_files": 46,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: about 45 per file (46 files)",
+   "page": "cup-burner.html",
+   "guide_only": true
   },
   {
    "sec": "3.18",
@@ -188,10 +188,10 @@
    "name": "DoJ/HAI Pool Fire Experiments",
    "topic": "Pool and LNG fires",
    "ref_files": 50,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: about 100 per file (44 files)",
+   "page": "doj-hai-pool-fires.html",
+   "guide_only": true
   },
   {
    "sec": "3.20",
@@ -209,9 +209,10 @@
    "topic": "Wildland and vegetation",
    "ref_files": 12,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-21",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.22",
@@ -1479,6 +1480,102 @@
    ],
    "zip": "validation/files/bst_frs_cribs/bst_frs_cribs_guide_only.zip",
    "zip_kb": 17
+  },
+  "3.17": {
+   "folder": "cup_burner",
+   "script": "cup_burner.py",
+   "built": "46 of 46 files",
+   "gen": "fds",
+   "what": "A small fuel flame burns over a cup in a slow co-flow of air. An inert agent is added to the air until the flame goes out. The test checks the predicted extinguishing concentration against the measured one for 46 fuel and agent pairs.",
+   "given": [
+    "Axisymmetric geometry: burner radius 1 cm, tube radius 4 cm, 1 mm grid",
+    "Gas fuel inlet 1 cm/s; co-flow 12 cm/s",
+    "Fuel temperature: ambient for gases, half the boiling point for liquids",
+    "Agent mass fraction ramped from 10 % below to 10 % above the table value",
+    "Critical flame temperature and extinguishing concentration of each of the 46 pairs"
+   ],
+   "open": [
+    "Domain height, run time, ramp shape",
+    "Fuel formulas, boiling points and burning rates of the liquids (from a handbook the guide only cites)",
+    "How the cup wall is built",
+    "Humidity, simulation mode, output"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "Reference starts the mesh above the floor and builds the burner and the cup wall (Pyrex) as obstructions; ours has the inlet at the bottom of the domain."
+    ],
+    [
+     "Fuel inlet",
+     "Reference feeds liquids at the gas inlet velocity with the vapour mass fraction; ours uses a mass flux from the assumed burning rate. Boiling points differ, so TMP_FRONT differs."
+    ],
+    [
+     "Fuel names",
+     "Reference uses the library names (N-HEPTANE); ours HEPTANE."
+    ],
+    [
+     "Run settings",
+     "Reference sets DNS mode and zero humidity, and outputs volume fractions with a timer and a controller that holds the fraction; ours has none of these."
+    ],
+    [
+     "Agent ramp",
+     "Both ramp the agent; the reference ramp is written in a different form, so the comparison tool reports a curve difference."
+    ]
+   ],
+   "gaps": [
+    "None found by this case. The surface mass fraction of an inflow had to be added as an extra keyword (no typed field yet)."
+   ],
+   "zip": "validation/files/cup_burner/cup_burner_guide_only.zip",
+   "zip_kb": 41
+  },
+  "3.19": {
+   "folder": "doj_hai",
+   "script": "doj_hai.py",
+   "built": "44 of 44 files",
+   "gen": "fds",
+   "what": "Gasoline or kerosene burns in square pans of three sizes, with liquid depths from 1 to 20 mm on coated concrete or vinyl. The test checks the predicted burning rate against the measurement.",
+   "given": [
+    "The 44-test matrix: pan size, fuel, depth and substrate",
+    "Components and mass fractions of gasoline and kerosene, with molecular weight, density, specific heat, heat of vaporization and boiling point of each",
+    "Absorption coefficient 150 per m and liquid conductivity 0.02 W/(m.K)",
+    "All components evaporate as n-hexane; an external flux ignites the pool for 10 s (gasoline) or 25 s (kerosene)",
+    "Vinyl 1.2 mm on plywood 14.7 mm"
+   ],
+   "open": [
+    "Domain size, cell size, run time",
+    "Size and shape of the ignition flux",
+    "Heat of combustion, soot and CO yields of the gas",
+    "Concrete, vinyl and plywood properties; steel pan walls",
+    "Output: which devices and profiles"
+   ],
+   "causes": [
+    [
+     "Names",
+     "The reference names components HEXANE, HEPTANE and so on; we use N-HEXANE and so on. Same physics, different labels."
+    ],
+    [
+     "Domain and mesh",
+     "Reference uses a small domain with a 3 cm mesh in a repeated block; ours is one larger domain."
+    ],
+    [
+     "Pan and ignition",
+     "Reference builds the pan from steel-sheet obstructions and uses a named ramp for the flux; ours differs in construction."
+    ],
+    [
+     "Gas",
+     "Heat of combustion and soot yield are not in the guide."
+    ],
+    [
+     "Output",
+     "Reference records burning rate of each component, surface temperature and profiles; ours records one burning-rate device."
+    ]
+   ],
+   "gaps": [
+    "The molecular weight of a liquid component (MW on a material) had no field. It does now.",
+    "The comparison tool did not recognise the form MATL_ID(1,1:6)=... as six entries. Fixed in the tool."
+   ],
+   "zip": "validation/files/doj_hai/doj_hai_guide_only.zip",
+   "zip_kb": 61
   }
  },
  "sparse": {
@@ -1860,6 +1957,18 @@
    "lacks": [
     "No parameter table and no figure in the guide section (2 dimensional values in the text)",
     "Geometry, materials, fire or flow conditions and measurement positions are in the cited experiment report, not in the guide"
+   ]
+  },
+  "3.21": {
+   "name": "Edinburgh Vegetation Drag",
+   "gives": [
+    "Test section 150 mm by 100 mm, vegetation in the lower half from x=0, 400 mm of clear tunnel behind it",
+    "Bulk densities 20, 40 and 60 kg/m3 (bed ends at 55 mm for 60), inlet speeds 0.5 to 2.0 m/s"
+   ],
+   "lacks": [
+    "The drag model coefficients (Forchheimer form) are in the cited paper, not in the guide",
+    "Length of the vegetation bed and the measured inlet velocity profile at x=-75 mm are not given",
+    "Mesh and run time are not given"
    ]
   }
  }
