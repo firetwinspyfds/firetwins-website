@@ -299,7 +299,7 @@
    "topic": "Compartments and enclosures",
    "ref_files": 19,
    "stage": 2,
-   "result": "Differences found: 161 to 168 per file (19 files)",
+   "result": "Differences found: 166 to 173 per file (19 files)",
    "page": "fm-snl.html",
    "guide_only": true
   },
@@ -396,9 +396,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 13,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-38",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.39",
@@ -437,9 +438,10 @@
    "topic": "Heat flux and surface heating",
    "ref_files": 19,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-42",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.43",
@@ -508,10 +510,10 @@
    "name": "McCaffrey Plume Experiments",
    "topic": "Flames, plumes and burners",
    "ref_files": 20,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 43 to 69 per file (20 files)",
+   "page": "mccaffrey-plume.html",
+   "guide_only": true
   },
   {
    "sec": "3.50",
@@ -1739,7 +1741,7 @@
     "None new."
    ],
    "zip": "validation/files/fm_snl/fm_snl_guide_only.zip",
-   "zip_kb": 28
+   "zip_kb": 29
   },
   "3.32": {
    "folder": "frankman",
@@ -1928,6 +1930,46 @@
    ],
    "zip": "validation/files/lemta_ugent/lemta_ugent_guide_only.zip",
    "zip_kb": 12
+  },
+  "3.49": {
+   "folder": "mccaffrey",
+   "script": "mccaffrey.py",
+   "built": "20 of 20 files (5 fire sizes x 4 grids)",
+   "gen": "fds",
+   "what": "A 0.3 m square porous burner burns natural gas at five fire sizes from 14 to 57 kW. The test checks the centreline temperature and velocity above the burner.",
+   "given": [
+    "Burner size, natural gas heat of combustion and molecular weight",
+    "Table of five fires: fire size, characteristic diameter, heat release per area, radiative fraction, burner surface temperature",
+    "Centreline measurements"
+   ],
+   "open": [
+    "Domain, grid for each of the four resolutions, run time",
+    "Device heights, soot yield, whether the burner stands above the floor",
+    "What the last number in each file name means (I read it as cells across D*)"
+   ],
+   "causes": [
+    [
+     "Grid",
+     "NIST uses a 45 by 45 by 49 block with a mesh multiplier and a domain from -0.3 to 0.37 m in z with the burner sunk below the floor; ours is a 1.2 m wide box 2.4 m tall with a cell size of D*/N, so my reading of the file number is probably wrong. NIST's 0.0136 m cell for the 22 kW case is the burner side divided by 22, not D* divided by 21."
+    ],
+    [
+     "Reaction",
+     "NIST defines a species and reaction named LNG; ours uses methane with the 45 MJ/kg heat of combustion."
+    ],
+    [
+     "Burner",
+     "NIST has a burner obstruction below the floor line and a surface in red; ours is a plain vent in orange."
+    ],
+    [
+     "Output",
+     "NIST has thermocouple, bi-directional probe and velocity properties and a slice; ours has plain thermocouples and w-velocity devices at assumed heights."
+    ]
+   ],
+   "gaps": [
+    "Found while building: Vent(xb=...) does not exist; the field names are x_min to z_max. The wrong keyword is silently accepted and the vent is written as a 1 m cube. Four earlier scripts (3.24, 3.29, 3.49, 3.104) were affected and have been corrected and re-diffed. The API should reject unknown keywords on this model."
+   ],
+   "zip": "validation/files/mccaffrey/mccaffrey_guide_only.zip",
+   "zip_kb": 20
   },
   "3.68": {
    "folder": "nist_vent",
@@ -2702,6 +2744,16 @@
    "name": "Droplet Evaporation",
    "gives": "Five experiment sets; drop sizes and starting temperatures for Gavin, Kolaitis and Maqua; air temperature for Kolaitis (94 C) and Maqua (20 C); Fujita humidity and Reynolds numbers",
    "lacks": "14 reference files with no table. Fujita gives no drop size or air temperature, Gavin gives no air conditions and the air speed history is not tabulated, Taflin gives no air temperature, and no set gives the domain, drop injection or run time."
+  },
+  "3.38": {
+   "name": "JH/NIJ Materials",
+   "gives": "Seven materials named (black PMMA, FRP, MDF, white pine, white spruce, cardboard, OSB); the experiment types (TGA, cone, MCC) and cone exposures in general words",
+   "lacks": "The material and reaction properties of the scaling-based pyrolysis model, the sample size, the exposure levels and which settings belong to each of the 7 files are not given."
+  },
+  "3.42": {
+   "name": "Lattimer Tilted Wall",
+   "gives": "Wall size, burner size, fire sizes 20 to 75 kW, a table of 5 tests with angles and timings, measurement spacing, the gauge heat flux correction",
+   "lacks": "18 reference files include geometry-versus-obstruction, coarse and fine variants and single angles; the guide does not say which settings belong to which file, and gives no cell sizes, wall materials or domain."
   }
  }
 }

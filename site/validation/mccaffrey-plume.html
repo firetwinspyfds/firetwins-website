@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McCaffrey Plume Experiments validation | FireTwins</title>
+<meta name="description" content="McCaffrey Plume Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/mccaffrey-plume.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="McCaffrey Plume Experiments validation | FireTwins">
+<meta property="og:description" content="McCaffrey Plume Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/mccaffrey-plume.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>McCaffrey Plume Experiments <span class="small">(guide section 3.49)</span></h1>
+  <p class="lead2">A 0.3 m square porous burner burns natural gas at five fire sizes from 14 to 57 kW. The test checks the centreline temperature and velocity above the burner.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 43 to 69 per file (20 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 20 of 20 files (5 fire sizes x 4 grids) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Grid</td><td>NIST uses a 45 by 45 by 49 block with a mesh multiplier and a domain from -0.3 to 0.37 m in z with the burner sunk below the floor; ours is a 1.2 m wide box 2.4 m tall with a cell size of D*/N, so my reading of the file number is probably wrong. NIST&#x27;s 0.0136 m cell for the 22 kW case is the burner side divided by 22, not D* divided by 21.</td></tr><tr><td>Reaction</td><td>NIST defines a species and reaction named LNG; ours uses methane with the 45 MJ/kg heat of combustion.</td></tr><tr><td>Burner</td><td>NIST has a burner obstruction below the floor line and a surface in red; ours is a plain vent in orange.</td></tr><tr><td>Output</td><td>NIST has thermocouple, bi-directional probe and velocity properties and a slice; ours has plain thermocouples and w-velocity devices at assumed heights.</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Burner size, natural gas heat of combustion and molecular weight</li><li>Table of five fires: fire size, characteristic diameter, heat release per area, radiative fraction, burner surface temperature</li><li>Centreline measurements</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Domain, grid for each of the four resolutions, run time</li><li>Device heights, soot yield, whether the burner stands above the floor</li><li>What the last number in each file name means (I read it as cells across D*)</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>Found while building: Vent(xb=...) does not exist; the field names are x_min to z_max. The wrong keyword is silently accepted and the vent is written as a 1 m cube. Four earlier scripts (3.24, 3.29, 3.49, 3.104) were affected and have been corrected and re-diffed. The API should reject unknown keywords on this model.</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/mccaffrey/mccaffrey_guide_only.zip">Generated inputs, build script and comparison report (zip, 20 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
