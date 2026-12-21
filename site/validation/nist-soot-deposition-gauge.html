@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIST Soot Deposition Gauge validation | FireTwins</title>
+<meta name="description" content="NIST Soot Deposition Gauge: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/nist-soot-deposition-gauge.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="NIST Soot Deposition Gauge validation | FireTwins">
+<meta property="og:description" content="NIST Soot Deposition Gauge: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/nist-soot-deposition-gauge.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>NIST Soot Deposition Gauge <span class="small">(guide section 3.66)</span></h1>
+  <p class="lead2">Thermophoretic deposition of soot from a propene diffusion flame in a vertical channel between a hot plate and a water-cooled plate, with gravimetric foils on the cold plate, at flows of 2.5, 5 and 10 SLPM and temperature differences of about 100 and 200 K.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 336 real per file (22 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 22 of 22 files (the 22 tests of the table) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Domain</td><td>NIST models an inlet piece upstream of the plates in six meshes with gravity along x and DNS; ours is the plate section alone in one mesh with gravity along z</td></tr><tr><td>Soot</td><td>NIST declares the soot as an aerosol of 0.39 micron mean diameter, with a lumped air species; the guide gives no particle size, ours is an assumed 0.1 micron with only thermophoretic deposition switched on</td></tr><tr><td>Temperatures</td><td>NIST uses 112.4 C and 18.2 C for the plates and 44.7 C ambient for test 1; ours assumes a 20 C cold plate and a 20 C inlet and adds the difference</td></tr><tr><td>Inlet</td><td>NIST gives an inlet velocity of 0.44 m/s with a soot mass fraction as a species initial value; ours gives the flow as a volume flow of 2.5 SLPM and the concentration of the table as a mass fraction</td></tr><tr><td>Sensors</td><td>NIST has an adiabatic sensor surface and obstructions in the channel; ours has only 4 surface deposition devices</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Plate size 8 cm by 41 cm and spacing 1 cm</li><li>Flow, temperature difference and inlet soot concentration for each of the 22 tests (table)</li><li>Laminar, vertical channel, thermophoretic deposition only</li><li>Four 47 mm foil locations on the cold plate</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>The plate temperatures (only the difference is given)</li><li>Inlet gas temperature and the soot particle size and properties</li><li>Foil positions along the plate</li><li>Channel length before and after the plates, cell size, run time</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>Species aerosol and deposition options (AEROSOL, THERMOPHORETIC_DEPOSITION, MEAN_DIAMETER and more) are written only as extra keywords: not typed in the Species model</li><li>Table row to file name mapping is mine</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/nist_sdg/nist_sdg_guide_only.zip">Generated inputs, build script and comparison report (zip, 28 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
