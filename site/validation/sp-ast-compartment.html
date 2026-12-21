@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SP Adiabatic Surface Temperature Experiments validation | FireTwins</title>
+<meta name="description" content="SP Adiabatic Surface Temperature Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/sp-ast-compartment.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="SP Adiabatic Surface Temperature Experiments validation | FireTwins">
+<meta property="og:description" content="SP Adiabatic Surface Temperature Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/sp-ast-compartment.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>SP Adiabatic Surface Temperature Experiments <span class="small">(guide section 3.86)</span></h1>
+  <p class="lead2">Plate thermometers on the walls of a small compartment with a propane burner, run with four wall linings (light concrete; insulation on steel; steel only; steel on insulation). The compartment series of 2015 has 12 tests.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 135 to 139 real per file (12 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 12 of 20 files (the 2015 compartment series only; the 2008 beam tests, the 2011 column pool fires and the plate thermometer files are not built) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Geometry</td><td>NIST puts the door in the far end wall at x = 2.7 m; ours is in the wall at x = 0, and NIST adds a 20 cm light concrete ceiling and 12 steel plate thermometer plates as obstructions on the walls; ours uses solid walls and plate thermometer devices</td></tr><tr><td>Burner</td><td>NIST has a 0.2 m high burner with a 300 C front temperature and a ramp named FIRE; ours is 0.3 m high with no surface temperature</td></tr><tr><td>Soot</td><td>NIST uses a soot yield of 0.015; the guide gives none, ours is 0</td></tr><tr><td>Domain</td><td>NIST models a half room with symmetry; ours the whole room with an outside volume</td></tr><tr><td>Run control</td><td>NIST runs 4200 s with a time shrink factor of 10; ours 1200 s</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Compartment 2.7 m by 1.8 m by 1.8 m, door 0.6 m by 1.5 m centred on one short wall</li><li>The four wall linings and their thicknesses</li><li>Propane burner 0.3 m by 0.3 m at the centre, against the back wall in A3</li><li>Heat release rates: 1000 kW, 500 kW (A2, C1), ramps to 1250 kW (A4, C3)</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Material properties, burner height, ramp duration</li><li>Plate thermometer positions and size</li><li>Domain, cell size, run time</li><li>Soot yield and radiative fraction</li><li>The beam tests of 2008 (the drawing is not dimensioned for the beam) and the 2011 column in pool fires (pool heat release curves not given)</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>None new.</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/sp_room/sp_room_guide_only.zip">Generated inputs, build script and comparison report (zip, 16 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

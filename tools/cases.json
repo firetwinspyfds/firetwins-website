@@ -903,10 +903,10 @@
    "name": "SP Adiabatic Surface Temperature Experiments",
    "topic": "Heat flux and surface heating",
    "ref_files": 20,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 135 to 139 real per file (12 files)",
+   "page": "sp-ast-compartment.html",
+   "guide_only": true
   },
   {
    "sec": "3.87",
@@ -2272,6 +2272,53 @@
    ],
    "zip": "validation/files/restivo/restivo_guide_only.zip",
    "zip_kb": 3
+  },
+  "3.86": {
+   "folder": "sp_room",
+   "script": "sp_room.py",
+   "built": "12 of 20 files (the 2015 compartment series only; the 2008 beam tests, the 2011 column pool fires and the plate thermometer files are not built)",
+   "gen": "fds",
+   "what": "Plate thermometers on the walls of a small compartment with a propane burner, run with four wall linings (light concrete; insulation on steel; steel only; steel on insulation). The compartment series of 2015 has 12 tests.",
+   "given": [
+    "Compartment 2.7 m by 1.8 m by 1.8 m, door 0.6 m by 1.5 m centred on one short wall",
+    "The four wall linings and their thicknesses",
+    "Propane burner 0.3 m by 0.3 m at the centre, against the back wall in A3",
+    "Heat release rates: 1000 kW, 500 kW (A2, C1), ramps to 1250 kW (A4, C3)"
+   ],
+   "open": [
+    "Material properties, burner height, ramp duration",
+    "Plate thermometer positions and size",
+    "Domain, cell size, run time",
+    "Soot yield and radiative fraction",
+    "The beam tests of 2008 (the drawing is not dimensioned for the beam) and the 2011 column in pool fires (pool heat release curves not given)"
+   ],
+   "causes": [
+    [
+     "Geometry",
+     "NIST puts the door in the far end wall at x = 2.7 m; ours is in the wall at x = 0, and NIST adds a 20 cm light concrete ceiling and 12 steel plate thermometer plates as obstructions on the walls; ours uses solid walls and plate thermometer devices"
+    ],
+    [
+     "Burner",
+     "NIST has a 0.2 m high burner with a 300 C front temperature and a ramp named FIRE; ours is 0.3 m high with no surface temperature"
+    ],
+    [
+     "Soot",
+     "NIST uses a soot yield of 0.015; the guide gives none, ours is 0"
+    ],
+    [
+     "Domain",
+     "NIST models a half room with symmetry; ours the whole room with an outside volume"
+    ],
+    [
+     "Run control",
+     "NIST runs 4200 s with a time shrink factor of 10; ours 1200 s"
+    ]
+   ],
+   "gaps": [
+    "None new."
+   ],
+   "zip": "validation/files/sp_room/sp_room_guide_only.zip",
+   "zip_kb": 16
   },
   "3.88": {
    "folder": "steckler",
