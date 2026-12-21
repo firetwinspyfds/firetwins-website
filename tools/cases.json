@@ -627,9 +627,10 @@
    "topic": "Compartments and enclosures",
    "ref_files": 18,
    "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "result": "Not built: the guide gives too little",
+   "page": "sparse.html#3-60",
+   "guide_only": false,
+   "flag": "sparse"
   },
   {
    "sec": "3.61",
@@ -3693,6 +3694,21 @@
     "No duct cross section",
     "The plate surface temperature along its length is derived from data and not given",
     "RMS velocity from scoping runs not given"
+   ]
+  },
+  "3.60": {
+   "name": "NIST/NRC OLIVE-Fire Experiments",
+   "gives": [
+    "Natural gas burner fires in 8 steel electrical enclosures; 18 tests chosen",
+    "4 cm cells; enclosures as plain steel boxes; localized-leakage formula with C = 0.61 and exponent 0.6, 4 leakage patches",
+    "Two-step simple chemistry for methane, extinction model with auto-ignition temperature 540 C"
+   ],
+   "lacks": [
+    "No enclosure dimensions (photographs only)",
+    "No leakage or vent areas, or their split between the patches",
+    "No burner heat release rates or test table",
+    "No steel thickness or the 18 test numbers",
+    "No typed localized-leakage input in the app"
    ]
   }
  }
