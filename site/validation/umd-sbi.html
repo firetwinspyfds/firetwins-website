@@ -33,20 +33,20 @@
   <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
   <h1>UMD SBI Experiment <span class="small">(guide section 3.98)</span></h1>
   <p class="lead2">Flame spread over two perpendicular black PMMA panels, based on the Single Burning Item test, ignited by a 30 kW triangular propane burner that is switched off when the HRR passes 300 kW.</p>
-  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 279 to 405 real per file (3 files)</span></p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 287 to 431 real per file (3 files)</span></p>
 </section>
 <section class="wrap section">
   <h2>Result</h2>
   <p>We built 3 of 3 files (4, 2 and 1 cm cells) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
-  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Fuel</td><td>NIST has a MMA species and reaction for the PMMA and a separate propane reaction; ours uses one propane reaction for everything, because the guide gives no PMMA gas</td></tr><tr><td>PMMA</td><td>NIST has three PMMA materials with ramped Marinite properties; ours has one PMMA with assumed constants</td></tr><tr><td>Domain</td><td>NIST models the hood, a curtain, the floor, the U-channels and the burner with holes through a multiplied mesh; ours is a 1.2 m by 1.2 m by 2 m box with open sides</td></tr><tr><td>Run time</td><td>NIST runs 200 s; the guide gives no time, ours 900 s</td></tr><tr><td>Burner</td><td>NIST has a steel burner; ours is a stepped triangle of obstructions that is removed when the 300 kW device trips</td></tr><tr><td>Radiation</td><td>NIST uses 400 angles; ours the default 104</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Fuel</td><td>NIST has a MMA species and reaction for the PMMA and a separate propane reaction; ours uses one propane reaction for everything, because the guide gives no PMMA gas</td></tr><tr><td>PMMA</td><td>NIST has three PMMA materials with ramped Marinite properties; ours has one PMMA with assumed constants</td></tr><tr><td>Domain</td><td>NIST models the hood, a curtain, the floor, the U-channels and the burner with holes through a multiplied mesh; ours is a 1.2 m by 1.2 m by 2 m box with open sides</td></tr><tr><td>Run time</td><td>NIST runs 200 s; the guide gives no time, ours 900 s</td></tr><tr><td>Burner</td><td>NIST has a steel burner; ours is a stepped triangle of fire vents on inert blocks, switched off by a control when the 300 kW device trips</td></tr><tr><td>Radiation</td><td>NIST uses 400 angles; ours the default 104</td></tr></tbody></table></div>
   <div class="cards two-cards">
     <article class="card"><h3>What the guide gives</h3><ul><li>Panel width 50 cm, PMMA thickness 5.8 mm, panel height 146 cm, Marinite I backing 1.27 cm</li><li>Triangular burner, side 25 cm, height 3.5 cm, 4 cm from both panels, 30 kW</li><li>Burner off above 300 kW</li><li>Stand height 15 cm, hood 200 cm square at 160 cm, gauge positions (figure)</li></ul></article>
     <article class="card"><h3>What the guide leaves open</h3><ul><li>PMMA and Marinite properties (cited paper only)</li><li>Pyrolysis model and the fuel species</li><li>Domain, run time, hood and curtain model</li><li>Heat flux gauge positions on the panels</li></ul></article>
   </div>
   <h2>What this found in FireTwins</h2>
-  <ul><li>The burner switch-off at 300 kW is written as the removal of the burner obstructions: no typed way to switch a surface fire off by an HRR device</li></ul>
+  <ul><li>None new in the app: the 300 kW switch-off is a CTRL (ANY, starting on) fed by an HRR device and set on the burner vents; the first version removed obstructions, which was a wrong workaround</li></ul>
   <h2>Download</h2>
-  <p><a class="btn" href="../validation/files/umd_sbi/umd_sbi_guide_only.zip">Generated inputs, build script and comparison report (zip, 10 KB)</a></p>
+  <p><a class="btn" href="../validation/files/umd_sbi/umd_sbi_guide_only.zip">Generated inputs, build script and comparison report (zip, 12 KB)</a></p>
   <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
   <h2>Repeat it</h2>
   <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>

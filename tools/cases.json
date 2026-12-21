@@ -1020,7 +1020,7 @@
    "topic": "Flames, plumes and burners",
    "ref_files": 6,
    "stage": 2,
-   "result": "Differences found: 89 to 103 real per file (6 files)",
+   "result": "Differences found: 91 to 105 real per file (6 files)",
    "page": "umd-line-burner.html",
    "guide_only": true
   },
@@ -1030,7 +1030,7 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 3,
    "stage": 2,
-   "result": "Differences found: 279 to 405 real per file (3 files)",
+   "result": "Differences found: 287 to 431 real per file (3 files)",
    "page": "umd-sbi.html",
    "guide_only": true
   },
@@ -2342,7 +2342,7 @@
     ],
     [
      "Nitrogen ramp",
-     "NIST has a NITROGEN species with N2 and O2 ramps and a control; ours has none: the dilution to 10 % O2, the central part of the test, is not built"
+     "NIST has a NITROGEN species with N2 and O2 ramps and a control; ours dilutes the oxidizer with two mass-fraction ramps (O2 0.233 to 0.113, N2 0.767 to 0.887, 10 s to 80 s) and has no control that pauses the ramp at 18 % O2"
     ],
     [
      "Reaction",
@@ -2358,10 +2358,10 @@
     ]
    ],
    "gaps": [
-    "Co-flow dilution by a species ramp (N2 in the oxidizer stream) is not typed in the Surface model: the mass fractions and ramp cannot be written"
+    "Surface MASS_FRACTION (composition of an injected gas) was not typed: added, with writer, reader and tests; the co-flow dilution is now built"
    ],
    "zip": "validation/files/umd_line_burner/umd_line_burner_guide_only.zip",
-   "zip_kb": 11
+   "zip_kb": 12
   },
   "3.98": {
    "folder": "umd_sbi",
@@ -2400,7 +2400,7 @@
     ],
     [
      "Burner",
-     "NIST has a steel burner; ours is a stepped triangle of obstructions that is removed when the 300 kW device trips"
+     "NIST has a steel burner; ours is a stepped triangle of fire vents on inert blocks, switched off by a control when the 300 kW device trips"
     ],
     [
      "Radiation",
@@ -2408,10 +2408,10 @@
     ]
    ],
    "gaps": [
-    "The burner switch-off at 300 kW is written as the removal of the burner obstructions: no typed way to switch a surface fire off by an HRR device"
+    "None new in the app: the 300 kW switch-off is a CTRL (ANY, starting on) fed by an HRR device and set on the burner vents; the first version removed obstructions, which was a wrong workaround"
    ],
    "zip": "validation/files/umd_sbi/umd_sbi_guide_only.zip",
-   "zip_kb": 10
+   "zip_kb": 12
   },
   "3.104": {
    "folder": "vettori_flat",
