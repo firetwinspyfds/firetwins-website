@@ -501,10 +501,10 @@
    "name": "Loughborough Jet Fire Experiments",
    "topic": "Flames, plumes and burners",
    "ref_files": 3,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 117 real per file (3 files)",
+   "page": "loughborough-jet-fires.html",
+   "guide_only": true
   },
   {
    "sec": "3.49",
@@ -980,20 +980,20 @@
    "name": "UL/NFPRF Sprinkler, Vent, and Draft Curtain Study",
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 39,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 235 to 362 real per file (34 files)",
+   "page": "ul-nfprf.html",
+   "guide_only": true
   },
   {
    "sec": "3.94",
    "name": "UL/NIJ House Experiments",
    "topic": "Compartments and enclosures",
    "ref_files": 6,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 206 to 211 real per file (3 files)",
+   "page": "ul-nij-houses.html",
+   "guide_only": true
   },
   {
    "sec": "3.95",
@@ -1941,6 +1941,50 @@
    "zip": "validation/files/lemta_ugent/lemta_ugent_guide_only.zip",
    "zip_kb": 12
   },
+  "3.48": {
+   "folder": "loughborough",
+   "script": "loughborough.py",
+   "built": "3 of 3 files (the 3 natural gas tests of the table)",
+   "gen": "fds",
+   "what": "High pressure natural gas jet fires (about 60 bar through 20, 35 and 50 mm holes) engulfing a 0.9 m diameter pipe, with heat flux measured on the pipe and in the far field; the jet is modelled as cold methane droplets injected at 1000 m/s.",
+   "given": [
+    "Mass flow, radiative fraction, wind speed and direction, and pipe distance for each test (table)",
+    "Cold droplets: -160 C, 1000 micron, 1000 m/s, 10 degree spray angle",
+    "Pipe of 20 cm square rods with the corners removed, free slip, 0.8 m by 0.8 m, 16 m long",
+    "20 cm cells, 600 radiation angles, 100 m absorption path length",
+    "Wind profile with roughness 0.03 m, Obukhov length 100000 m, 1 m eddies and 0.1 m/s fluctuation"
+   ],
+   "open": [
+    "Domain size and the jet height",
+    "Droplet count and the heat transfer coefficient",
+    "Positions of the gauges and far-field radiometers",
+    "Run time and the wind ramp-up"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "NIST models a 8 m by 8 m by 5 m mesh multiplied into a tiled domain with a ground vent; ours is a single assumed box"
+    ],
+    [
+     "Wind",
+     "NIST drives the wind with a pressure gradient force and a pre-run (start time -60 s); ours gives only the log-law profile"
+    ],
+    [
+     "Pipe",
+     "NIST gives the pipe a calorimeter surface with the gauge heat transfer; ours has a free slip inert surface"
+    ],
+    [
+     "Gauges",
+     "NIST has 11 or more numbered pipe gauges and radiometers; ours has an assumed 5 pipe gauges and 3 radiometers"
+    ]
+   ],
+   "gaps": [
+    "The Nusselt number heat transfer correlation of the pipe is not typed",
+    "A nozzle device always writes a QUANTITY (TEMPERATURE)"
+   ],
+   "zip": "validation/files/loughborough/loughborough_guide_only.zip",
+   "zip_kb": 7
+  },
   "3.49": {
    "folder": "mccaffrey",
    "script": "mccaffrey.py",
@@ -2417,6 +2461,98 @@
    ],
    "zip": "validation/files/steckler/steckler_guide_only.zip",
    "zip_kb": 72
+  },
+  "3.93": {
+   "folder": "ul_nfprf",
+   "script": "ul_nfprf.py",
+   "built": "34 of 39 files (22 series I and 12 series II spray burner tests; the 5 plastic commodity tests not built)",
+   "gen": "fds",
+   "what": "Heptane spray burner fires of 4.4 to 10 MW under a 7.6 m adjustable ceiling in a 37 m test cell with 10 ft sprinkler grid, draft curtains and 4 ft by 8 ft ceiling vents, measuring ceiling jet temperatures and sprinkler and vent actuation.",
+   "given": [
+    "Ceiling tile, curtain, sprinkler (RTI 148, C 0.7, 74 C) and vent data",
+    "Burner 1 m by 1 m at 0.6 m, t-squared growth to the table heat release rate and time, convective fraction 0.65",
+    "Burner positions, vent positions, curtain rectangles and sprinkler grid read from the plan drawing",
+    "Vent operation, burner position and curtains for each of the 22 + 12 tests (tables)",
+    "Thermocouple trees at 7 to 120 in below the ceiling"
+   ],
+   "open": [
+    "Cell size, run time and the walls",
+    "Sprinkler spray (no flow or nozzle data), so no water droplets",
+    "Vent links, vent opening delays and the vent cover model",
+    "Series II sprinkler positions (assumed as series I)",
+    "Material properties of the curtain; heptane soot yield"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "NIST models a 21 m by 22 m by 9 m volume with 102 by 108 by 45 cells inside the test cell; ours models the whole 37 m cell in 1 ft cells (a much larger problem)"
+    ],
+    [
+     "Fuel",
+     "NIST has the heptane spray as droplets from a nozzle; ours is a gas burner vent with the table heat release rate"
+    ],
+    [
+     "Sprinklers",
+     "NIST has water spray particles and a K-11 nozzle; ours has only the link devices"
+    ],
+    [
+     "Vents",
+     "NIST has the vents as openings; ours covers them with a tile obstruction removed by a device"
+    ],
+    [
+     "Materials",
+     "NIST declares concrete, steel and a tile material surface for the floor and walls; ours has an inert wall"
+    ]
+   ],
+   "gaps": [
+    "Sprinkler spray needs a flow rate; none in the guide",
+    "No typed fusible-link vent: vent covers are obstructions removed by a device"
+   ],
+   "zip": "validation/files/ul_nfprf/ul_nfprf_guide_only.zip",
+   "zip_kb": 71
+  },
+  "3.94": {
+   "folder": "ul_nij",
+   "script": "ul_nij.py",
+   "built": "3 of 6 files (the one-story ranch house tests 1, 2 and 5; the two-story colonial tests not built)",
+   "gen": "fds",
+   "what": "A natural gas burner in an unfurnished one-story ranch house with doors and windows opened in sequence, measuring temperatures, pressures and velocities in the rooms.",
+   "given": [
+    "250 kW burner, 0.6 m by 0.6 m, surface 0.6 m above the floor",
+    "Ceiling height 2.4 m and the exterior openings with their widths from the floor plan",
+    "Opening times of the front and back doors and windows A to G, and burner-off time, for tests 1, 2 and 5 (table)",
+    "Eight thermocouple tree positions (approximate)"
+   ],
+   "open": [
+    "Burner position (the drawing shows only instrumentation)",
+    "Wall thickness and material, window sill and head heights, door height",
+    "Leakage area of 0.08 m2 at 10 Pa (no typed input)",
+    "Cell size, run time, burner fuel and radiative fraction"
+   ],
+   "causes": [
+    [
+     "Footprint",
+     "NIST has a 14 m by 7.9 m house and walls of 2.5 cm gypsum board; ours follows the 11.92 m by 7.55 m of the drawing dimensions with 10 cm walls"
+    ],
+    [
+     "Burner",
+     "NIST places the burner at x 8.7 to 9.3, y 1.6 to 2.2; ours is an assumed living room position"
+    ],
+    [
+     "Mode",
+     "NIST runs SIMULATION_MODE SVLES with a multiplied mesh; ours is one fine mesh"
+    ],
+    [
+     "Openings",
+     "NIST has door and window surfaces with a timer device for each; ours removes a cover obstruction by a timer device"
+    ]
+   ],
+   "gaps": [
+    "No typed leakage-area input (LEAK area at a pressure difference)",
+    "The two-story colonial plan was not built (complex plan)"
+   ],
+   "zip": "validation/files/ul_nij/ul_nij_guide_only.zip",
+   "zip_kb": 11
   },
   "3.92": {
    "folder": "ul_nist_vents",

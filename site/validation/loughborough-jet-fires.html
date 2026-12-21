@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loughborough Jet Fire Experiments validation | FireTwins</title>
+<meta name="description" content="Loughborough Jet Fire Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/loughborough-jet-fires.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="Loughborough Jet Fire Experiments validation | FireTwins">
+<meta property="og:description" content="Loughborough Jet Fire Experiments: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/loughborough-jet-fires.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>Loughborough Jet Fire Experiments <span class="small">(guide section 3.48)</span></h1>
+  <p class="lead2">High pressure natural gas jet fires (about 60 bar through 20, 35 and 50 mm holes) engulfing a 0.9 m diameter pipe, with heat flux measured on the pipe and in the far field; the jet is modelled as cold methane droplets injected at 1000 m/s.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 117 real per file (3 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 3 of 3 files (the 3 natural gas tests of the table) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Domain</td><td>NIST models a 8 m by 8 m by 5 m mesh multiplied into a tiled domain with a ground vent; ours is a single assumed box</td></tr><tr><td>Wind</td><td>NIST drives the wind with a pressure gradient force and a pre-run (start time -60 s); ours gives only the log-law profile</td></tr><tr><td>Pipe</td><td>NIST gives the pipe a calorimeter surface with the gauge heat transfer; ours has a free slip inert surface</td></tr><tr><td>Gauges</td><td>NIST has 11 or more numbered pipe gauges and radiometers; ours has an assumed 5 pipe gauges and 3 radiometers</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Mass flow, radiative fraction, wind speed and direction, and pipe distance for each test (table)</li><li>Cold droplets: -160 C, 1000 micron, 1000 m/s, 10 degree spray angle</li><li>Pipe of 20 cm square rods with the corners removed, free slip, 0.8 m by 0.8 m, 16 m long</li><li>20 cm cells, 600 radiation angles, 100 m absorption path length</li><li>Wind profile with roughness 0.03 m, Obukhov length 100000 m, 1 m eddies and 0.1 m/s fluctuation</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Domain size and the jet height</li><li>Droplet count and the heat transfer coefficient</li><li>Positions of the gauges and far-field radiometers</li><li>Run time and the wind ramp-up</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>The Nusselt number heat transfer correlation of the pipe is not typed</li><li>A nozzle device always writes a QUANTITY (TEMPERATURE)</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/loughborough/loughborough_guide_only.zip">Generated inputs, build script and comparison report (zip, 7 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>

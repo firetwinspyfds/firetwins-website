@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UL/NFPRF Sprinkler, Vent, and Draft Curtain Study validation | FireTwins</title>
+<meta name="description" content="UL/NFPRF Sprinkler, Vent, and Draft Curtain Study: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/ul-nfprf.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="UL/NFPRF Sprinkler, Vent, and Draft Curtain Study validation | FireTwins">
+<meta property="og:description" content="UL/NFPRF Sprinkler, Vent, and Draft Curtain Study: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/ul-nfprf.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>UL/NFPRF Sprinkler, Vent, and Draft Curtain Study <span class="small">(guide section 3.93)</span></h1>
+  <p class="lead2">Heptane spray burner fires of 4.4 to 10 MW under a 7.6 m adjustable ceiling in a 37 m test cell with 10 ft sprinkler grid, draft curtains and 4 ft by 8 ft ceiling vents, measuring ceiling jet temperatures and sprinkler and vent actuation.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 235 to 362 real per file (34 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 34 of 39 files (22 series I and 12 series II spray burner tests; the 5 plastic commodity tests not built) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Domain</td><td>NIST models a 21 m by 22 m by 9 m volume with 102 by 108 by 45 cells inside the test cell; ours models the whole 37 m cell in 1 ft cells (a much larger problem)</td></tr><tr><td>Fuel</td><td>NIST has the heptane spray as droplets from a nozzle; ours is a gas burner vent with the table heat release rate</td></tr><tr><td>Sprinklers</td><td>NIST has water spray particles and a K-11 nozzle; ours has only the link devices</td></tr><tr><td>Vents</td><td>NIST has the vents as openings; ours covers them with a tile obstruction removed by a device</td></tr><tr><td>Materials</td><td>NIST declares concrete, steel and a tile material surface for the floor and walls; ours has an inert wall</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Ceiling tile, curtain, sprinkler (RTI 148, C 0.7, 74 C) and vent data</li><li>Burner 1 m by 1 m at 0.6 m, t-squared growth to the table heat release rate and time, convective fraction 0.65</li><li>Burner positions, vent positions, curtain rectangles and sprinkler grid read from the plan drawing</li><li>Vent operation, burner position and curtains for each of the 22 + 12 tests (tables)</li><li>Thermocouple trees at 7 to 120 in below the ceiling</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Cell size, run time and the walls</li><li>Sprinkler spray (no flow or nozzle data), so no water droplets</li><li>Vent links, vent opening delays and the vent cover model</li><li>Series II sprinkler positions (assumed as series I)</li><li>Material properties of the curtain; heptane soot yield</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>Sprinkler spray needs a flow rate; none in the guide</li><li>No typed fusible-link vent: vent covers are obstructions removed by a device</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/ul_nfprf/ul_nfprf_guide_only.zip">Generated inputs, build script and comparison report (zip, 71 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
