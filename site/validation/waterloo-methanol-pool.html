@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterloo Methanol Pool Fire Experiment validation | FireTwins</title>
+<meta name="description" content="Waterloo Methanol Pool Fire Experiment: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/waterloo-methanol-pool.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="Waterloo Methanol Pool Fire Experiment validation | FireTwins">
+<meta property="og:description" content="Waterloo Methanol Pool Fire Experiment: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/waterloo-methanol-pool.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>Waterloo Methanol Pool Fire Experiment <span class="small">(guide section 3.109)</span></h1>
+  <p class="lead2">A 30.5 cm diameter methanol pool fire of about 24.6 kW. Temperature and velocity are profiled radially (0 to 16 cm) and at heights of 2 to 30 cm above the fuel.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 241 to 330 real per file (6 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 6 of 6 files (prescribed and predicted burning rate at 2, 1 and 0.5 cm) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Reaction</td><td>NIST gives a CO yield of 0.002, a soot yield of 0.001, a radiative fraction of 0.22 and a carbon-to-CO fraction; the guide says no soot and a predicted radiative fraction, ours uses the FDS defaults</td></tr><tr><td>Burning rate</td><td>NIST gives a mass flux of 0.0151 kg/m2/s with a surface temperature of 64.6 C; ours is the 1.35 cm3/s flow over the pool area (0.0146 kg/m2/s)</td></tr><tr><td>Domain</td><td>NIST models a quarter of the plume in four meshes with a steel pan geometry and a thermocouple property; ours is one 0.8 m mesh with a simple stand</td></tr><tr><td>Run time</td><td>NIST runs 60 s; ours 20 s</td></tr><tr><td>Outputs</td><td>NIST has slices of species and mixing quantities and its own device lines; ours has radial thermocouple and velocity lines at 11 heights</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Pool diameter 30.5 cm, methanol flow 1.35 cm3/s (about 24.6 kW)</li><li>Two-step reaction (fuel to CO, then CO to CO2) and no soot</li><li>Methanol properties: boiling 64.6 C, heat of vaporization 1098.3 kJ/kg, conductivity 0.2, specific heat 2.53, density 792, absorption 1140 1/m</li><li>Cell sizes 2, 1 and 0.5 cm; prescribed and predicted burning rate</li><li>Thermocouple bead 100 um; radiative fraction predicted</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Domain size and the pan and stand geometry</li><li>Run time</li><li>Mesh splitting</li><li>Vent conditions around the fire</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>Thermocouple bead diameter is the typed Device field `diameter`; no new gap.</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/waterloo/waterloo_guide_only.zip">Generated inputs, build script and comparison report (zip, 14 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
