@@ -532,10 +532,10 @@
    "name": "Montoir LNG Fires",
    "topic": "Pool and LNG fires",
    "ref_files": 3,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 285 to 307 real per file (3 files)",
+   "page": "montoir-lng-fires.html",
+   "guide_only": true
   },
   {
    "sec": "3.52",
@@ -874,10 +874,10 @@
    "name": "Sippola Aerosol Deposition Experiments",
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 31,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 120 to 121 real per file (31 files)",
+   "page": "sippola-aerosol-deposition.html",
+   "guide_only": true
   },
   {
    "sec": "3.84",
@@ -2025,6 +2025,48 @@
    "zip": "validation/files/mccaffrey/mccaffrey_guide_only.zip",
    "zip_kb": 20
   },
+  "3.51": {
+   "folder": "montoir",
+   "script": "montoir.py",
+   "built": "3 of 3 files (the 3 pool fire tests)",
+   "gen": "fds",
+   "what": "35 m diameter LNG pool fires surrounded by a 1 m bund under three wind conditions, measuring wide-angle radiation out to about 300 m.",
+   "given": [
+    "35 m diameter pool, 1 m bund, methane fuel",
+    "Burning rate, wind direction and 9 m wind speed for each time interval (table)",
+    "Ambient temperature, humidity and pressure per test (table)",
+    "Obukhov length -350 m, roughness 0.1 m, radiative fraction 0.14, path length 300 m, 600 angles, soot yield 0.01"
+   ],
+   "open": [
+    "Domain, cell size (2.5 m) and bund thickness",
+    "How burning rate and wind change between the intervals (linear ramps)",
+    "Radiometer positions"
+   ],
+   "causes": [
+    [
+     "Domain",
+     "NIST uses a 50 m by 50 m by 50 m tiled mesh; ours one 250 m by 200 m by 100 m mesh"
+    ],
+    [
+     "Wind",
+     "NIST uses unit speed and the direction ramps as absolute values with the wind set per interval; ours uses the first interval speed as the reference speed with ramps"
+    ],
+    [
+     "Pool",
+     "NIST has a square 40 m burner; ours a 35 m circular vent with an assumed bund ring"
+    ],
+    [
+     "Gauges",
+     "NIST has numbered heat flux positions around the pool; ours has 4 assumed"
+    ]
+   ],
+   "gaps": [
+    "The guide does not say how wind speed ramps map to the interval times",
+    "Bund ring built from 24 blocks"
+   ],
+   "zip": "validation/files/montoir/montoir_guide_only.zip",
+   "zip_kb": 10
+  },
   "3.52": {
    "folder": "nbs_multi_room",
    "script": "nbs_multi_room.py",
@@ -2368,6 +2410,50 @@
    ],
    "zip": "validation/files/restivo/restivo_guide_only.zip",
    "zip_kb": 3
+  },
+  "3.83": {
+   "folder": "sippola",
+   "script": "sippola.py",
+   "built": "31 of 31 files (the 31 tests of the table)",
+   "gen": "fds",
+   "what": "Deposition of mono-disperse fluorescent aerosol particles (1 to 16 micron) to the ceiling, wall and floor of a 15 cm square duct, smooth steel and insulated (1.5 mm roughness), at 2.2, 5.3 and 9 m/s.",
+   "given": [
+    "15 cm by 15 cm duct",
+    "Air speed, particle diameter and density for each of the 31 tests (table)",
+    "Smooth duct for tests 1 to 16 and 1.5 mm roughness for tests 17 to 31",
+    "Aerosol as a tracer species with deposition to surfaces",
+    "Deposition read on the ceiling, wall and floor"
+   ],
+   "open": [
+    "Duct length and cell size",
+    "Aerosol inlet concentration and run time",
+    "Which deposition mechanisms are on (all but thermophoretic assumed)",
+    "The panel positions and how table rows map to file names"
+   ],
+   "causes": [
+    [
+     "Flow",
+     "NIST models a periodic duct (a periodic flow-only vent, 4 meshes, pressure gradient driven) with test panels; ours is a 2 m duct with an inlet and an open outlet"
+    ],
+    [
+     "Aerosol",
+     "NIST sets the species as an aerosol with an initial mass fraction; ours sets the diameter and density as extra keywords and no AEROSOL flag"
+    ],
+    [
+     "Panels",
+     "NIST has 20 cm by 10 cm test panels as obstructions with boundary file output; ours has 3 surface deposition devices"
+    ],
+    [
+     "Domain",
+     "NIST has 452 by 20 by 20 cells; ours 133 by 10 by 10"
+    ]
+   ],
+   "gaps": [
+    "Species aerosol and deposition options are extra keywords, not typed",
+    "No typed periodic-flow vent"
+   ],
+   "zip": "validation/files/sippola/sippola_guide_only.zip",
+   "zip_kb": 29
   },
   "3.86": {
    "folder": "sp_room",
