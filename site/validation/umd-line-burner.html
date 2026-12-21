@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UMD Line Burner validation | FireTwins</title>
+<meta name="description" content="UMD Line Burner: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<link rel="canonical" href="https://www.fire-twins.com/validation/umd-line-burner.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireTwins">
+<meta property="og:title" content="UMD Line Burner validation | FireTwins">
+<meta property="og:description" content="UMD Line Burner: input built from the FDS Validation Guide alone and compared with the official NIST input.">
+<meta property="og:url" content="https://www.fire-twins.com/validation/umd-line-burner.html">
+<meta property="og:image" content="https://www.fire-twins.com/simulation/media/hero-couch-fire-poster.jpg">
+<meta name="theme-color" content="#0f2742">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html" aria-label="FireTwins home"><img src="../assets/img/logo.svg" alt="" width="34" height="34"><span>FireTwins</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../simulation/index.html">Simulation</a></li><li><a href="../validation/index.html" aria-current="page">Validation</a></li><li><a href="../software/index.html">Software</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></nav>
+    <a class="btn hdr-cta" href="mailto:support@fire-twins.com?subject=Project%20enquiry">Consult<span class="hide-s">ation request</span></a>
+  </div>
+</header>
+<main id="main">
+
+<section class="wrap section page-head">
+  <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
+  <h1>UMD Line Burner <span class="small">(guide section 3.97)</span></h1>
+  <p class="lead2">A 50 kW methane or propane slot flame in a co-flow of air that is diluted with nitrogen until the flame extinguishes. The test follows flame height, radiative loss, centreline temperature and oxygen.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 89 to 103 real per file (6 files)</span></p>
+</section>
+<section class="wrap section">
+  <h2>Result</h2>
+  <p>We built 6 of 6 files (methane and propane at 12.5, 6.25 and 3.125 mm) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Domain</td><td>NIST models a half burner with a mesh multiplier and a 0.34 m by 0.3 m domain; ours is a 2.2 m by 1.0 m domain in one mesh</td></tr><tr><td>Nitrogen ramp</td><td>NIST has a NITROGEN species with N2 and O2 ramps and a control; ours has none: the dilution to 10 % O2, the central part of the test, is not built</td></tr><tr><td>Reaction</td><td>NIST gives auto-ignition 600 C with an exclusion zone above the burner and a radiative fraction of 0; the guide gives 540 C for methane and says nothing of the exclusion zone&#x27;s size, ours has none</td></tr><tr><td>Burner and co-flow</td><td>NIST uses a heated KAOWOOL ceramic board and a coflow surface with an oxidizer port with the 75 cm side along x; ours has the 75 cm side along y</td></tr><tr><td>Radiation</td><td>NIST uses 400 angles; ours the default 104</td></tr></tbody></table></div>
+  <div class="cards two-cards">
+    <article class="card"><h3>What the guide gives</h3><ul><li>Fuel port 5 cm by 50 cm, fuel flow rates, oxidizer port 50 cm by 75 cm, co-flow 75 g/s</li><li>Ceramic board 5 mm tall around the fuel port, 10 mm below the lip</li><li>Two-step reaction, critical flame temperatures and auto-ignition temperatures</li><li>80 s run, nitrogen from 10 s lowering O2 to 10 % at 80 s</li><li>Three cell sizes; radiometer 1 m away, thermocouples on the centreline</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Domain size and the mesh division</li><li>How the nitrogen is injected and the pilot volume</li><li>Radiative fraction</li><li>Orientation of the 50 by 75 cm oxidizer port (ours is turned 90 degrees from NIST&#x27;s)</li><li>Heat flux wall conditions</li></ul></article>
+  </div>
+  <h2>What this found in FireTwins</h2>
+  <ul><li>Co-flow dilution by a species ramp (N2 in the oxidizer stream) is not typed in the Surface model: the mass fractions and ramp cannot be written</li></ul>
+  <h2>Download</h2>
+  <p><a class="btn" href="../validation/files/umd_line_burner/umd_line_burner_guide_only.zip">Generated inputs, build script and comparison report (zip, 11 KB)</a></p>
+  <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
+  <h2>Repeat it</h2>
+  <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
+  <p><a href="../validation/index.html">Back to all 111 case sets</a> · <a href="../validation/method.html">Method</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <strong>FireTwins</strong><br>
+      Fire simulation with FDS, backed by open and reproducible validation.<br>
+      <a href="mailto:support@fire-twins.com">support@fire-twins.com</a>
+    </div>
+    <ul class="foot-links">
+      <li><a href="../simulation/index.html">Simulation and consulting</a></li>
+      <li><a href="../validation/index.html">Validation</a></li>
+      <li><a href="../software/index.html">Software</a></li>
+      <li><a href="../legal.html">Legal and licence</a></li>
+      <li><a href="../privacy.html">Privacy policy</a></li>
+    </ul>
+    <p class="small">Simulation results are engineering aids and must be checked by a qualified engineer. FDS and Smokeview are developed by NIST and are not part of FireTwins.</p>
+  </div>
+</footer>
+<script src="../js/main.js" defer></script>
+</body>
+</html>
