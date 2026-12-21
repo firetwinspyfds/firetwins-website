@@ -33,18 +33,18 @@
   <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
   <h1>LNG Dispersion Experiments <span class="small">(guide section 3.47)</span></h1>
   <p class="lead2">Cold LNG vapour released from a circular pool onto water and dispersing downwind in a stratified atmosphere, from four field test series.</p>
-  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 49 to 126 real per file (13 files)</span></p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 46 to 124 real per file (13 files)</span></p>
 </section>
 <section class="wrap section">
   <h2>Result</h2>
   <p>We built 13 of 13 files (Burro 3/7/8/9, Coyote 3/5/6, Falcon 1/3/4, Maplin Sands 27/34/35) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
-  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Wind</td><td>NIST gives the friction velocity (U_STAR) and a reference temperature directly at a 1 m reference height; ours derives a wind speed at 10 m from u*, z0 and L by the Dyer log law, because the writer has no U_STAR</td></tr><tr><td>Domain</td><td>NIST has a 100 m by 100 m by 32 m tiled mesh with grid stretching and a periodic flow-only vent; ours is one 400 m by 240 m by 40 m mesh</td></tr><tr><td>Source</td><td>NIST has a square 32 m source; ours a circular vent of the tabulated diameter</td></tr><tr><td>Species</td><td>NIST declares METHANE as a species with radiation off; ours uses a reaction fuel and default radiation</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Wind</td><td>Both give the friction velocity (U_STAR), the reference temperature and L, z0, theta*; NIST sets the reference height to 1 m (0.5 m for Coyote), ours leaves it at 10 m and takes the reference temperature as the rounded ambient temperature</td></tr><tr><td>Domain</td><td>NIST has a 100 m by 100 m by 32 m tiled mesh with grid stretching and a periodic flow-only vent; ours is one 400 m by 240 m by 40 m mesh</td></tr><tr><td>Source</td><td>NIST has a square 32 m source; ours a circular vent of the tabulated diameter</td></tr><tr><td>Species</td><td>NIST declares METHANE as a species with radiation off; ours uses a reaction fuel and default radiation</td></tr></tbody></table></div>
   <div class="cards two-cards">
     <article class="card"><h3>What the guide gives</h3><ul><li>Ambient temperature, pressure and humidity per test (table)</li><li>Monin-Obukhov parameters: Obukhov length, friction velocity, roughness, theta* (table)</li><li>Fixed mass flux 0.167 kg/m2/s of natural gas at -162 C from a circular pool of the tabulated diameter</li><li>Falcon: four separated spills</li></ul></article>
     <article class="card"><h3>What the guide leaves open</h3><ul><li>Domain and cell size, the wind reference height, run time</li><li>Positions of the four Falcon spills</li><li>Gas concentration gauge positions</li></ul></article>
   </div>
   <h2>What this found in FireTwins</h2>
-  <ul><li>WIND U_STAR and TMP_REF are not typed or written (the writer comment says U_STAR is rejected, but the NIST inputs use it): speed is derived instead</li><li>No typed periodic flow-only vent or grid stretching (TRNZ) in this build</li></ul>
+  <ul><li>WIND U_STAR and TMP_REF were not typed when this case was first built; typed afterwards (commit 34c599c) and the case now uses them; not tested against the shipped FDS 6.10.1</li><li>No typed periodic flow-only vent or grid stretching (TRNZ) in this build</li></ul>
   <h2>Download</h2>
   <p><a class="btn" href="../validation/files/lng_dispersion/lng_dispersion_guide_only.zip">Generated inputs, build script and comparison report (zip, 15 KB)</a></p>
   <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>

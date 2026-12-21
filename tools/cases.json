@@ -492,7 +492,7 @@
    "topic": "Pool and LNG fires",
    "ref_files": 13,
    "stage": 2,
-   "result": "Differences found: 49 to 126 real per file (13 files)",
+   "result": "Differences found: 46 to 124 real per file (13 files)",
    "page": "lng-dispersion.html",
    "guide_only": true
   },
@@ -1962,7 +1962,7 @@
    "causes": [
     [
      "Wind",
-     "NIST gives the friction velocity (U_STAR) and a reference temperature directly at a 1 m reference height; ours derives a wind speed at 10 m from u*, z0 and L by the Dyer log law, because the writer has no U_STAR"
+     "Both give the friction velocity (U_STAR), the reference temperature and L, z0, theta*; NIST sets the reference height to 1 m (0.5 m for Coyote), ours leaves it at 10 m and takes the reference temperature as the rounded ambient temperature"
     ],
     [
      "Domain",
@@ -1978,7 +1978,7 @@
     ]
    ],
    "gaps": [
-    "WIND U_STAR and TMP_REF are not typed or written (the writer comment says U_STAR is rejected, but the NIST inputs use it): speed is derived instead",
+    "WIND U_STAR and TMP_REF were not typed when this case was first built; typed afterwards (commit 34c599c) and the case now uses them; not tested against the shipped FDS 6.10.1",
     "No typed periodic flow-only vent or grid stretching (TRNZ) in this build"
    ],
    "zip": "validation/files/lng_dispersion/lng_dispersion_guide_only.zip",
