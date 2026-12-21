@@ -491,10 +491,10 @@
    "name": "LNG Dispersion Experiments",
    "topic": "Pool and LNG fires",
    "ref_files": 13,
-   "stage": 0,
-   "result": "",
-   "page": "",
-   "guide_only": false
+   "stage": 2,
+   "result": "Differences found: 49 to 126 real per file (13 files)",
+   "page": "lng-dispersion.html",
+   "guide_only": true
   },
   {
    "sec": "3.48",
@@ -1940,6 +1940,48 @@
    ],
    "zip": "validation/files/lemta_ugent/lemta_ugent_guide_only.zip",
    "zip_kb": 12
+  },
+  "3.47": {
+   "folder": "lng_dispersion",
+   "script": "lng_dispersion.py",
+   "built": "13 of 13 files (Burro 3/7/8/9, Coyote 3/5/6, Falcon 1/3/4, Maplin Sands 27/34/35)",
+   "gen": "fds",
+   "what": "Cold LNG vapour released from a circular pool onto water and dispersing downwind in a stratified atmosphere, from four field test series.",
+   "given": [
+    "Ambient temperature, pressure and humidity per test (table)",
+    "Monin-Obukhov parameters: Obukhov length, friction velocity, roughness, theta* (table)",
+    "Fixed mass flux 0.167 kg/m2/s of natural gas at -162 C from a circular pool of the tabulated diameter",
+    "Falcon: four separated spills"
+   ],
+   "open": [
+    "Domain and cell size, the wind reference height, run time",
+    "Positions of the four Falcon spills",
+    "Gas concentration gauge positions"
+   ],
+   "causes": [
+    [
+     "Wind",
+     "NIST gives the friction velocity (U_STAR) and a reference temperature directly at a 1 m reference height; ours derives a wind speed at 10 m from u*, z0 and L by the Dyer log law, because the writer has no U_STAR"
+    ],
+    [
+     "Domain",
+     "NIST has a 100 m by 100 m by 32 m tiled mesh with grid stretching and a periodic flow-only vent; ours is one 400 m by 240 m by 40 m mesh"
+    ],
+    [
+     "Source",
+     "NIST has a square 32 m source; ours a circular vent of the tabulated diameter"
+    ],
+    [
+     "Species",
+     "NIST declares METHANE as a species with radiation off; ours uses a reaction fuel and default radiation"
+    ]
+   ],
+   "gaps": [
+    "WIND U_STAR and TMP_REF are not typed or written (the writer comment says U_STAR is rejected, but the NIST inputs use it): speed is derived instead",
+    "No typed periodic flow-only vent or grid stretching (TRNZ) in this build"
+   ],
+   "zip": "validation/files/lng_dispersion/lng_dispersion_guide_only.zip",
+   "zip_kb": 15
   },
   "3.48": {
    "folder": "loughborough",
