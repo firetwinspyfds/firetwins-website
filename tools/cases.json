@@ -98,7 +98,14 @@
    "stage": 2,
    "result": "Differences found: 45 per file (24 files)",
    "page": "bre-spray.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "COMPLETED",
+    "file": "BRE_Spray_A_1",
+    "wall_min": 7,
+    "sim_time": "60.00000",
+    "note": ""
+   }
   },
   {
    "sec": "3.11",
@@ -172,7 +179,14 @@
    "stage": 2,
    "result": "Differences found: about 45 per file (46 files)",
    "page": "cup-burner.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "Cup_acetone_ar",
+    "wall_min": 30,
+    "sim_time": "5.55097",
+    "note": "steps 19500"
+   }
   },
   {
    "sec": "3.18",
@@ -333,7 +347,14 @@
    "stage": 2,
    "result": "Differences found: about 70 (1 files)",
    "page": "frankman-vegetation.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "COMPLETED",
+    "file": "frankman",
+    "wall_min": 1,
+    "sim_time": "300.00000",
+    "note": ""
+   }
   },
   {
    "sec": "3.33",
@@ -420,7 +441,14 @@
    "stage": 2,
    "result": "Differences found: about 127 per file (6 files)",
    "page": "kashiwagi-gasification.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "FAILED",
+    "file": "pine_10p5O2_25",
+    "wall_min": 0,
+    "sim_time": "",
+    "note": "ERROR(328): SURF COFLOW SPEC OXYGEN not found. (CHID: pine_10p5O2_25) | ERROR: FDS was improperly set-up - FDS stopped (CHID: pine_10p5O2_25)"
+   }
   },
   {
    "sec": "3.41",
@@ -494,7 +522,14 @@
    "stage": 2,
    "result": "Differences found: 46 to 124 real per file (13 files)",
    "page": "lng-dispersion.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "Burro3",
+    "wall_min": 30,
+    "sim_time": "145.84805",
+    "note": "steps 3400"
+   }
   },
   {
    "sec": "3.48",
@@ -514,7 +549,14 @@
    "stage": 2,
    "result": "Differences found: 43 to 69 per file (20 files)",
    "page": "mccaffrey-plume.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "McCaffrey_14_kW_11",
+    "wall_min": 30,
+    "sim_time": "2.06537",
+    "note": "steps 600"
+   }
   },
   {
    "sec": "3.50",
@@ -577,7 +619,14 @@
    "stage": 2,
    "result": "Differences found: about 100 per file (3 files)",
    "page": "nist-douglas-firs.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "COMPLETED",
+    "file": "tree_2_m_14_pc",
+    "wall_min": 26,
+    "sim_time": "120.00000",
+    "note": ""
+   }
   },
   {
    "sec": "3.56",
@@ -695,7 +744,14 @@
    "stage": 2,
    "result": "Differences found: 336 real per file (22 files)",
    "page": "nist-soot-deposition-gauge.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "NIST_SDG-10p0-100-p39a",
+    "wall_min": 30,
+    "sim_time": "10.99255",
+    "note": "steps 3600"
+   }
   },
   {
    "sec": "3.67",
@@ -770,7 +826,14 @@
    "stage": 2,
    "result": "Differences found: about 51 per file for the six pans, 316 and 471 for the two VTT pools (8 files)",
    "page": "pool-fires.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "VTT_heptane_1_m2",
+    "wall_min": 30,
+    "sim_time": "35.22055",
+    "note": "steps 4800"
+   }
   },
   {
    "sec": "3.74",
@@ -813,7 +876,14 @@
    "stage": 2,
    "result": "Differences found: 19 real, 10 benign (1 files)",
    "page": "restivo-air-flow.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "COMPLETED",
+    "file": "Restivo",
+    "wall_min": 22,
+    "sim_time": "300.00000",
+    "note": ""
+   }
   },
   {
    "sec": "3.78",
@@ -878,7 +948,14 @@
    "stage": 2,
    "result": "Differences found: 120 to 121 real per file (31 files)",
    "page": "sippola-aerosol-deposition.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "COMPLETED",
+    "file": "Sippola_Test_01",
+    "wall_min": 7,
+    "sim_time": "20.00000",
+    "note": ""
+   }
   },
   {
    "sec": "3.84",
@@ -931,7 +1008,14 @@
    "stage": 2,
    "result": "Differences found: 84 to 88 per file (55 files)",
    "page": "steckler-compartment.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "Steckler_010",
+    "wall_min": 30,
+    "sim_time": "118.17645",
+    "note": "steps 6400"
+   }
   },
   {
    "sec": "3.89",
@@ -1101,7 +1185,14 @@
    "stage": 2,
    "result": "Differences found: 118 to 162 per file (18 files)",
    "page": "vettori-flat-ceiling.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "Vettori_OBSTRUCTED_CORNER_FAST",
+    "wall_min": 30,
+    "sim_time": "32.11668",
+    "note": "steps 2700"
+   }
   },
   {
    "sec": "3.105",
@@ -1122,7 +1213,14 @@
    "stage": 2,
    "result": "Differences found: 174 real per file (3 files)",
    "page": "vtt-large-hall.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "VTT_01",
+    "wall_min": 30,
+    "sim_time": "320.58531",
+    "note": "steps 6600"
+   }
   },
   {
    "sec": "3.107",
@@ -1982,7 +2080,7 @@
     "No typed periodic flow-only vent or grid stretching (TRNZ) in this build"
    ],
    "zip": "validation/files/lng_dispersion/lng_dispersion_guide_only.zip",
-   "zip_kb": 15
+   "zip_kb": 16
   },
   "3.48": {
    "folder": "loughborough",
@@ -2589,7 +2687,7 @@
     "None new."
    ],
    "zip": "validation/files/steckler/steckler_guide_only.zip",
-   "zip_kb": 72
+   "zip_kb": 73
   },
   "3.93": {
    "folder": "ul_nfprf",

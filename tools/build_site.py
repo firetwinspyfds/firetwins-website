@@ -239,6 +239,17 @@ def _chip(stage, flag=""):
     return f'<span class="chip st{stage}">{STAGE_NAMES[stage]}</span>'
 
 
+def _simtxt(c):
+    s = c.get("sim")
+    if not s:
+        return "Nothing has been simulated, so no result of FDS is shown and the case is not verified."
+    t = float(s["sim_time"]) if s["sim_time"] else 0
+    if s["status"] == "COMPLETED":
+        return f"We ran the first generated input ({html.escape(s['file'])}) with FDS 6.10.1 to its end ({t:g} s simulated, about {s['wall_min']} min on 2 cores). No comparison with the experiment is shown yet, so the case is not verified."
+    if s["status"] == "TIMEOUT":
+        return f"We ran the first generated input ({html.escape(s['file'])}) with FDS 6.10.1. It started and ran without errors but was stopped at the 30 minute cap after {t:g} s of simulated time. This is a partial run. No comparison with the experiment is shown, so the case is not verified."
+    return f"The first generated input ({html.escape(s['file'])}) was run with FDS 6.10.1 and failed: {html.escape(s['note'])}. The case is not verified."
+
 def _result(c):
     if not c["result"]:
         return '<span class="muted">-</span>'
@@ -396,7 +407,7 @@ def go_page(sec, g):
 </section>
 <section class="wrap section">
   <h2>Result</h2>
-  <p>We built {html.escape(g['built'])} from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <p>We built {html.escape(g['built'])} from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. {_simtxt(c)}</p>
   <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody>{causes}</tbody></table></div>
   <div class="cards two-cards">
     <article class="card"><h3>What the guide gives</h3><ul>{li(g['given'])}</ul></article>

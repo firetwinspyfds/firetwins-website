@@ -37,7 +37,7 @@
 </section>
 <section class="wrap section">
   <h2>Result</h2>
-  <p>We built 55 of 55 files from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <p>We built 55 of 55 files from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. We ran the first generated input (Steckler_010) with FDS 6.10.1. It started and ran without errors but was stopped at the 30 minute cap after 118.176 s of simulated time. This is a partial run. No comparison with the experiment is shown, so the case is not verified.</p>
   <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Domain and symmetry</td><td>Reference models half the room (a symmetry plane through the burner) with the door in a different wall, a smaller mesh multiplier and the area outside the door; ours is the full room.</td></tr><tr><td>Burner</td><td>Reference gives a heat release per area of 1048 kW/m2 for 62.9 kW (burner area 0.06 m2) and builds the burner from several vents; ours is one disc of 30 cm diameter at 890 kW/m2.</td></tr><tr><td>Walls</td><td>Reference makes the walls from 10 cm fibre board obstructions with an insulation material; ours uses thin sheets with the layers from the guide.</td></tr><tr><td>Run</td><td>Run time 1800 against 600 s; ambient 22 against 20 C; a time-shrink factor in the reference.</td></tr><tr><td>Output</td><td>Reference writes a slice and thermocouples with a property; ours has plain thermocouples and velocity devices.</td></tr></tbody></table></div>
   <div class="cards two-cards">
     <article class="card"><h3>What the guide gives</h3><ul><li>Compartment size 2.8 by 2.8 by 2.13 m and the layers of floor, walls and ceiling with thicknesses</li><li>Methane burner 30 cm diameter, fire sizes 31.6 to 158 kW</li><li>The 55-test table: door width and height, fire size and burner location</li><li>Drawing of the room and the burner positions A to H</li></ul></article>
@@ -46,7 +46,7 @@
   <h2>What this found in FireTwins</h2>
   <ul><li>None new.</li></ul>
   <h2>Download</h2>
-  <p><a class="btn" href="../validation/files/steckler/steckler_guide_only.zip">Generated inputs, build script and comparison report (zip, 72 KB)</a></p>
+  <p><a class="btn" href="../validation/files/steckler/steckler_guide_only.zip">Generated inputs, build script and comparison report (zip, 73 KB)</a></p>
   <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
   <h2>Repeat it</h2>
   <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>

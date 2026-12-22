@@ -37,7 +37,7 @@
 </section>
 <section class="wrap section">
   <h2>Result</h2>
-  <p>We built 13 of 13 files (Burro 3/7/8/9, Coyote 3/5/6, Falcon 1/3/4, Maplin Sands 27/34/35) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <p>We built 13 of 13 files (Burro 3/7/8/9, Coyote 3/5/6, Falcon 1/3/4, Maplin Sands 27/34/35) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. We ran the first generated input (Burro3) with FDS 6.10.1. It started and ran without errors but was stopped at the 30 minute cap after 145.848 s of simulated time. This is a partial run. No comparison with the experiment is shown, so the case is not verified.</p>
   <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Wind</td><td>Both give the friction velocity (U_STAR), the reference temperature and L, z0, theta*; NIST sets the reference height to 1 m (0.5 m for Coyote), ours leaves it at 10 m and takes the reference temperature as the rounded ambient temperature</td></tr><tr><td>Domain</td><td>NIST has a 100 m by 100 m by 32 m tiled mesh with grid stretching and a periodic flow-only vent; ours is one 400 m by 240 m by 40 m mesh</td></tr><tr><td>Source</td><td>NIST has a square 32 m source; ours a circular vent of the tabulated diameter</td></tr><tr><td>Species</td><td>NIST declares METHANE as a species with radiation off; ours uses a reaction fuel and default radiation</td></tr></tbody></table></div>
   <div class="cards two-cards">
     <article class="card"><h3>What the guide gives</h3><ul><li>Ambient temperature, pressure and humidity per test (table)</li><li>Monin-Obukhov parameters: Obukhov length, friction velocity, roughness, theta* (table)</li><li>Fixed mass flux 0.167 kg/m2/s of natural gas at -162 C from a circular pool of the tabulated diameter</li><li>Falcon: four separated spills</li></ul></article>
@@ -46,7 +46,7 @@
   <h2>What this found in FireTwins</h2>
   <ul><li>WIND U_STAR and TMP_REF were not typed when this case was first built; typed afterwards (commit 34c599c) and the case now uses them; not tested against the shipped FDS 6.10.1</li><li>No typed periodic flow-only vent or grid stretching (TRNZ) in this build</li></ul>
   <h2>Download</h2>
-  <p><a class="btn" href="../validation/files/lng_dispersion/lng_dispersion_guide_only.zip">Generated inputs, build script and comparison report (zip, 15 KB)</a></p>
+  <p><a class="btn" href="../validation/files/lng_dispersion/lng_dispersion_guide_only.zip">Generated inputs, build script and comparison report (zip, 16 KB)</a></p>
   <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
   <h2>Repeat it</h2>
   <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
