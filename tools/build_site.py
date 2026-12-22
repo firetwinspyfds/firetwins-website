@@ -20,7 +20,7 @@ SITE = HERE.parent / "site"
 # ---- SETTINGS ------------------------------------------------------------------------------------------------------
 DOMAIN = "https://www.fire-twins.com"
 EMAIL = "support@fire-twins.com"
-REPO = "https://github.com/KumaranBabu/firetwins"          # public source repository (confirm before launch)
+REPO = "https://github.com/firetwins-app/FireTwins"          # public source repository (confirm before launch)
 RELEASES = REPO + "/releases"
 INSTALLER_VERSION = "0.3.2"
 RELEASE_TAG = "v0.3.2"   # GitHub tag of the Release that holds the installer
