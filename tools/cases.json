@@ -96,7 +96,7 @@
    "topic": "Sprinklers, sprays and suppression",
    "ref_files": 24,
    "stage": 2,
-   "result": "Differences found: 45 per file (24 files)",
+   "result": "Differences found: 44 per file (24 files)",
    "page": "bre-spray.html",
    "guide_only": true,
    "sim": {
@@ -115,7 +115,14 @@
    "stage": 2,
    "result": "Differences found: 72 real differences each (7 files)",
    "page": "bryant-doorway.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "Bryant_034_kW",
+    "wall_min": 30,
+    "sim_time": "2.90891",
+    "note": "steps 300"
+   }
   },
   {
    "sec": "3.12",
@@ -125,7 +132,14 @@
    "stage": 2,
    "result": "Differences found: about 305 per file (6 files)",
    "page": "bst-frs-wood-cribs.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "BST_FRS_1",
+    "wall_min": 30,
+    "sim_time": "290.19700",
+    "note": "steps 3400"
+   }
   },
   {
    "sec": "3.13",
@@ -207,7 +221,14 @@
    "stage": 2,
    "result": "Differences found: about 100 per file (44 files)",
    "page": "doj-hai-pool-fires.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "DSF1",
+    "wall_min": 30,
+    "sim_time": "29.27185",
+    "note": "steps 2700"
+   }
   },
   {
    "sec": "3.20",
@@ -315,7 +336,14 @@
    "stage": 2,
    "result": "Differences found: 166 to 173 per file (19 files)",
    "page": "fm-snl.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "FM_SNL_01",
+    "wall_min": 30,
+    "sim_time": "108.61417",
+    "note": "steps 2100"
+   }
   },
   {
    "sec": "3.30",
@@ -439,7 +467,7 @@
    "topic": "Materials and pyrolysis",
    "ref_files": 7,
    "stage": 2,
-   "result": "Differences found: about 127 per file (6 files)",
+   "result": "Differences found: about 125 per file (6 files)",
    "page": "kashiwagi-gasification.html",
    "guide_only": true,
    "sim": {
@@ -577,7 +605,14 @@
    "stage": 2,
    "result": "Differences found: 285 to 307 real per file (3 files)",
    "page": "montoir-lng-fires.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "Montoir01",
+    "wall_min": 30,
+    "sim_time": "75.03187",
+    "note": "steps 600"
+   }
   },
   {
    "sec": "3.52",
@@ -636,7 +671,14 @@
    "stage": 2,
    "result": "Differences found: 132 to 139 real per file (25 files)",
    "page": "nist-enclosure-fse.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "ISOHept19",
+    "wall_min": 30,
+    "sim_time": "27.69757",
+    "note": "steps 2200"
+   }
   },
   {
    "sec": "3.57",
@@ -946,7 +988,7 @@
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 31,
    "stage": 2,
-   "result": "Differences found: 120 to 121 real per file (31 files)",
+   "result": "Differences found: 119 to 120 real per file (31 files)",
    "page": "sippola-aerosol-deposition.html",
    "guide_only": true,
    "sim": {
@@ -987,7 +1029,14 @@
    "stage": 2,
    "result": "Differences found: 135 to 139 real per file (12 files)",
    "page": "sp-ast-compartment.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "SP_Room_A1",
+    "wall_min": 30,
+    "sim_time": "45.63849",
+    "note": "steps 4700"
+   }
   },
   {
    "sec": "3.87",
@@ -1056,7 +1105,7 @@
    "topic": "Compartments and enclosures",
    "ref_files": 4,
    "stage": 2,
-   "result": "Differences found: 141 to 153 per file (4 files)",
+   "result": "Differences found: 143 to 155 per file (4 files)",
    "page": "ul-nist-vents.html",
    "guide_only": true
   },
@@ -1110,7 +1159,14 @@
    "stage": 2,
    "result": "Differences found: 91 to 105 real per file (6 files)",
    "page": "umd-line-burner.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "methane_dx_1p25cm",
+    "wall_min": 30,
+    "sim_time": "12.88071",
+    "note": "steps 500"
+   }
   },
   {
    "sec": "3.98",
@@ -1261,7 +1317,14 @@
    "stage": 2,
    "result": "Differences found: about 455 real per file, compared with WTC_01 (2 files)",
    "page": "wtc-spray-burner.html",
-   "guide_only": true
+   "guide_only": true,
+   "sim": {
+    "status": "TIMEOUT",
+    "file": "WTC_HEPTANE",
+    "wall_min": 30,
+    "sim_time": "14.97875",
+    "note": "steps 800"
+   }
   },
   {
    "sec": "3.111",
@@ -2508,7 +2571,7 @@
     "None found."
    ],
    "zip": "validation/files/pool_fires/pool_fires_guide_only.zip",
-   "zip_kb": 20
+   "zip_kb": 13
   },
   "3.77": {
    "folder": "restivo",
@@ -2828,7 +2891,7 @@
     "None new."
    ],
    "zip": "validation/files/ul_nist_vents/ul_nist_vents_guide_only.zip",
-   "zip_kb": 10
+   "zip_kb": 11
   },
   "3.97": {
    "folder": "umd_line_burner",
@@ -3171,7 +3234,7 @@
     "None new."
    ],
    "zip": "validation/files/wtc/wtc_guide_only.zip",
-   "zip_kb": 11
+   "zip_kb": 6
   }
  },
  "sparse": {
