@@ -37,7 +37,7 @@
 </section>
 <section class="wrap section">
   <h2>Result</h2>
-  <p>We built 2 of 6 files (one per fuel; the guide does not say how the six tests differ) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <p>We built 2 of 6 files (one per fuel; the guide does not say how the six tests differ) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. We ran the first generated input (WTC_HEPTANE) with FDS 6.10.1. It started and ran without errors but was stopped at the 30 minute cap after 14.9787 s of simulated time. This is a partial run. No comparison with the experiment is shown, so the case is not verified.</p>
   <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Fire</td><td>NIST models the spray with a nozzle property and droplets and a measured HRR; ours is a gas-like burner on the pan with an assumed 1000 kW/m2 curve, because the guide gives neither nozzle nor curve</td></tr><tr><td>Domain</td><td>NIST models the compartment inside an open domain from -1 m to 8 m with boards, a bidirectional probe property and insulation and nickel materials; ours uses the compartment as the domain, with solid walls as obstructions</td></tr><tr><td>Materials</td><td>NIST uses temperature-ramped conductivity and specific heat for steel and marinite, with emissivity 0.8 and steel density 7850; ours uses the guide&#x27;s marinite specific heat ramp, constant steel conductivity (assumed) and 7860 kg/m3 as the guide says</td></tr><tr><td>Reaction</td><td>NIST gives its own heptane reaction record; ours uses the guide&#x27;s formula, soot yield and radiative fraction</td></tr><tr><td>Run control</td><td>NIST runs 3600 s with 30 s outputs; ours 1800 s</td></tr></tbody></table></div>
   <div class="cards two-cards">
     <article class="card"><h3>What the guide gives</h3><ul><li>Compartment materials: 2.54 cm marinite with density, conductivity and the temperature-dependent specific heat</li><li>Steel flange thickness, density and specific heat</li><li>Two fuels with their formula, soot yield and radiative fraction</li><li>Compartment size, openings pattern, burner pan, barrier wall, column and truss positions (drawing)</li></ul></article>
@@ -46,7 +46,7 @@
   <h2>What this found in FireTwins</h2>
   <ul><li>None new.</li></ul>
   <h2>Download</h2>
-  <p><a class="btn" href="../validation/files/wtc/wtc_guide_only.zip">Generated inputs, build script and comparison report (zip, 11 KB)</a></p>
+  <p><a class="btn" href="../validation/files/wtc/wtc_guide_only.zip">Generated inputs, build script and comparison report (zip, 6 KB)</a></p>
   <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
   <h2>Repeat it</h2>
   <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
