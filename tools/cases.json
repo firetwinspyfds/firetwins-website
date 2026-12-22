@@ -784,7 +784,7 @@
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 22,
    "stage": 2,
-   "result": "Differences found: 336 real per file (22 files)",
+   "result": "Differences found: 335 real per file (22 files)",
    "page": "nist-soot-deposition-gauge.html",
    "guide_only": true,
    "sim": {
@@ -2571,7 +2571,7 @@
     "None found."
    ],
    "zip": "validation/files/pool_fires/pool_fires_guide_only.zip",
-   "zip_kb": 13
+   "zip_kb": 20
   },
   "3.77": {
    "folder": "restivo",
