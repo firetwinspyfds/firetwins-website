@@ -392,6 +392,16 @@ add("validation/sparse.html", "Cases the guide cannot build",
 GO = CASES_DATA["guide_only"]
 
 
+def manual_link(folder):
+    """Download button for the step-by-step manual (written by validation/tools/make_manuals.py), if the case has one."""
+    rel = f"validation/files/{folder}/FireTwins_User_Manual_{folder}.docx"
+    f = HERE.parent / "site" / rel
+    if not f.exists():
+        return ""
+    return (f'<p><a class="btn" href="{{ROOT}}{rel}">User manual: build this case step by step (Word, {round(f.stat().st_size / 1024)} KB)</a></p>'
+            '<p class="small">Screenshots are from the FireTwins window; the dialogs were filled by a script. The manual does not validate the case.</p>')
+
+
 def go_page(sec, g):
     c = next(x for x in ALL_CASES if x["sec"] == sec)
     li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
@@ -416,6 +426,7 @@ def go_page(sec, g):
   <h2>What this found in FireTwins</h2>
   <ul>{li(g['gaps'])}</ul>
   <h2>Download</h2>
+  {manual_link(g['folder'])}
   <p><a class="btn" href="{{ROOT}}{g['zip']}">Generated inputs, build script and comparison report (zip, {g['zip_kb']} KB)</a></p>
   <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
   <h2>Repeat it</h2>
@@ -498,6 +509,7 @@ def case_page(key, c):
   <p class="lead2">{c['blurb']}</p>
 </section>
 <section class="wrap section prose">
+  {manual_link(c['folder'])}
   <h2>Level 1: input reproduction</h2>
   <p><strong>{k} of {n} input files show no real difference</strong> between the file FireTwins generated and the official reference input. Both files are normalised first: references merged, keywords sorted, numbers written alike, and FDS default values, names and identical ramps hidden. What remains is a real difference.</p>
   <ul>
