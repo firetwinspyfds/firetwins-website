@@ -372,8 +372,8 @@
    "name": "Frankman Vegetation Experiments",
    "topic": "Wildland and vegetation",
    "ref_files": 1,
-   "stage": 2,
-   "result": "Differences found: about 70 (1 files)",
+   "stage": 4,
+   "result": "Differences found: about 70 (1 files); results: does not agree, median difference 45 %",
    "page": "frankman-vegetation.html",
    "guide_only": true,
    "sim": {
@@ -915,8 +915,8 @@
    "name": "Restivo Compartment Air Flow Experiment",
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 1,
-   "stage": 2,
-   "result": "Differences found: 19 real, 10 benign (1 files)",
+   "stage": 4,
+   "result": "Differences found: 19 real, 10 benign (1 files); results: partial agreement, RMS 0.05 to 0.16 m/s",
    "page": "restivo-air-flow.html",
    "guide_only": true,
    "sim": {
@@ -1958,6 +1958,91 @@
    "gaps": [
     "Surface HORIZONTAL (free convection of horizontal cylinders) is not a typed field. It is written through the additional keywords box, so the file is correct, but it has no checkbox."
    ],
+   "measured": {
+    "verdict": "FDS with our input gives a lower peak temperature rise than measured: the median difference is 45 %. This does not agree with the experiment. Our input contains values the guide does not give (plate temperature, particle length and layout, cell size), so the gap does not show a fault in FDS.",
+    "img": "frankman-results.png",
+    "alt": "Peak temperature rise of the 12 fuel elements, experiment and FDS. FDS is lower for 11 of 12.",
+    "head": [
+     "Element",
+     "Experiment (°C)",
+     "Our run (°C)",
+     "Difference"
+    ],
+    "rows": [
+     [
+      "SmEx15",
+      "62",
+      "22.2",
+      "-64 %"
+     ],
+     [
+      "SmEx25",
+      "27",
+      "17.0",
+      "-37 %"
+     ],
+     [
+      "SmEx35",
+      "25",
+      "11.9",
+      "-53 %"
+     ],
+     [
+      "SmEx45",
+      "9",
+      "9.0",
+      "+0 %"
+     ],
+     [
+      "LgEx15",
+      "98",
+      "57.7",
+      "-41 %"
+     ],
+     [
+      "LgEx25",
+      "47",
+      "32.3",
+      "-31 %"
+     ],
+     [
+      "LgEx35",
+      "33",
+      "19.5",
+      "-41 %"
+     ],
+     [
+      "LgEx45",
+      "22",
+      "12.8",
+      "-42 %"
+     ],
+     [
+      "Pine15",
+      "87",
+      "27.5",
+      "-68 %"
+     ],
+     [
+      "Pine25",
+      "47",
+      "18.2",
+      "-61 %"
+     ],
+     [
+      "Pine35",
+      "27",
+      "13.1",
+      "-51 %"
+     ],
+     [
+      "Pine45",
+      "18",
+      "9.4",
+      "-48 %"
+     ]
+    ]
+   },
    "zip": "validation/files/frankman/frankman_guide_only.zip",
    "zip_kb": 4
   },
@@ -2612,6 +2697,43 @@
    "gaps": [
     "Bounded (XB) devices wrote an XYZ as well, which FDS rejects: fixed by leaving XYZ out for line devices (already done in the writer)"
    ],
+   "measured": {
+    "verdict": "The flow pattern is reproduced, but the velocities differ: RMS differences are 0.05 to 0.16 m/s, against an inlet velocity of 0.455 m/s. We do not count this as agreement. Our input uses a single 0.1 m mesh and runs 300 s; the guide gives neither. This case is not a blind test: the NIST input was printed to the screen by mistake before ours was written.",
+    "img": "restivo-results.png",
+    "alt": "Axial velocity along four lines, experiment and FDS. The shapes agree; FDS differs most along the ceiling.",
+    "head": [
+     "Line",
+     "Peak, experiment (m/s)",
+     "Peak, our run (m/s)",
+     "RMS difference (m/s)"
+    ],
+    "rows": [
+     [
+      "Floor line (z = 0.084 m)",
+      "0.099",
+      "0.302",
+      "0.046"
+     ],
+     [
+      "Ceiling line (z = 2.916 m)",
+      "0.490",
+      "0.455",
+      "0.158"
+     ],
+     [
+      "Vertical line, x = 3 m",
+      "0.358",
+      "0.255",
+      "0.069"
+     ],
+     [
+      "Vertical line, x = 6 m",
+      "0.286",
+      "0.253",
+      "0.052"
+     ]
+    ]
+   },
    "zip": "validation/files/restivo/restivo_guide_only.zip",
    "zip_kb": 3
   },

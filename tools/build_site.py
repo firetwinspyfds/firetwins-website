@@ -288,7 +288,7 @@ add("validation/index.html", "Validation",
     <div class="stat"><b>{n_res}</b>results compared with the experiment</div>
     <div class="stat"><b>{n_sparse}</b>cannot be built from the guide alone</div>
   </div>
-  <p class="small">Of the {n_res} cases compared with an experiment, one (Aalto Woods) is partial: 14 of its 16 inputs. Status as of {STATUS_DATE}.</p>
+  <p class="small">Of the {n_res} cases compared with an experiment, one (Aalto Woods) is partial: 14 of its 16 inputs. The guide-only cases Frankman vegetation and Restivo air flow do not agree well enough to count as validated. Status as of {STATUS_DATE}.</p>
 
   <h2>How a case moves forward</h2>
   <ol class="ladder">
@@ -406,6 +406,16 @@ def go_page(sec, g):
     c = next(x for x in ALL_CASES if x["sec"] == sec)
     li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
     causes = "".join(f"<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td></tr>" for a, b in g["causes"])
+    m = g.get("measured")
+    sim, measured = _simtxt(c), ""
+    if m:
+        sim = f"We then ran our input with FDS {FDS_VERSION} and compared the output with the measured data (below)."
+        th = "".join(f"<th>{html.escape(x)}</th>" for x in m["head"])
+        body = "".join("<tr>" + "".join(f"<td>{html.escape(x)}</td>" for x in r) + "</tr>" for r in m["rows"])
+        measured = (f'<h2>Comparison with the experiment</h2><p>{html.escape(m["verdict"])}</p>'
+                    f'<figure class="plot"><img src="{{ROOT}}validation/img/{m["img"]}" loading="lazy" alt="{html.escape(m["alt"])}"></figure>'
+                    f'<div class="table-wrap"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+                    '<p class="small">Measured data: NIST experimental database (firemodels/exp).</p>')
     add(f"validation/{c['page']}", f"{c['name']} validation",
         f"{c['name']}: input built from the FDS Validation Guide alone and compared with the official NIST input.",
         f"""
@@ -417,12 +427,13 @@ def go_page(sec, g):
 </section>
 <section class="wrap section">
   <h2>Result</h2>
-  <p>We built {html.escape(g['built'])} from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. {_simtxt(c)}</p>
+  <p>We built {html.escape(g['built'])} from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. {sim}</p>
   <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody>{causes}</tbody></table></div>
   <div class="cards two-cards">
     <article class="card"><h3>What the guide gives</h3><ul>{li(g['given'])}</ul></article>
     <article class="card"><h3>What the guide leaves open</h3><ul>{li(g['open'])}</ul></article>
   </div>
+  {measured}
   <h2>What this found in FireTwins</h2>
   <ul>{li(g['gaps'])}</ul>
   <h2>Download</h2>

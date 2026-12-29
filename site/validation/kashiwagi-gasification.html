@@ -43,6 +43,7 @@
     <article class="card"><h3>What the guide gives</h3><ul><li>Domain, grid, boundary conditions, coflow, radiation angles, solid-phase settings and run time</li><li>Density, conductivity law, specific heat of moisture, pine, char and ash</li><li>The four reactions with rate constants, activation energies, reaction orders, yields and heats of reaction</li><li>Moisture content 5 % by mass; flux 25 or 40 kW/m2; oxygen 0, 10.5 and 21 %</li></ul></article>
     <article class="card"><h3>What the guide leaves open</h3><ul><li>Where the block sits in the domain</li><li>Formula and heat of combustion of the fuel vapour</li><li>Positions of the in-depth thermocouples (they are in the cited paper)</li><li>Output; some model switches</li></ul></article>
   </div>
+  
   <h2>What this found in FireTwins</h2>
   <ul><li>Per-reaction products of a material (species and material yields for each reaction) and the oxygen order of each reaction have no typed fields; they were written as extra keywords. A material with a conductivity ramp also gets CONDUCTIVITY written unless it equals the model default, but FDS says none should be given. Both are open fixes.</li></ul>
   <h2>Download</h2>

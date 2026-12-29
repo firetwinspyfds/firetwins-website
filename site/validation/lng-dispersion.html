@@ -43,6 +43,7 @@
     <article class="card"><h3>What the guide gives</h3><ul><li>Ambient temperature, pressure and humidity per test (table)</li><li>Monin-Obukhov parameters: Obukhov length, friction velocity, roughness, theta* (table)</li><li>Fixed mass flux 0.167 kg/m2/s of natural gas at -162 C from a circular pool of the tabulated diameter</li><li>Falcon: four separated spills</li></ul></article>
     <article class="card"><h3>What the guide leaves open</h3><ul><li>Domain and cell size, the wind reference height, run time</li><li>Positions of the four Falcon spills</li><li>Gas concentration gauge positions</li></ul></article>
   </div>
+  
   <h2>What this found in FireTwins</h2>
   <ul><li>WIND U_STAR and TMP_REF were not typed when this case was first built; typed afterwards (commit 34c599c) and the case now uses them; not tested against the shipped FDS 6.10.1</li><li>No typed periodic flow-only vent or grid stretching (TRNZ) in this build</li></ul>
   <h2>Download</h2>
