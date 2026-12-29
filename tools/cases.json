@@ -46,7 +46,7 @@
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 3,
    "stage": 2,
-   "result": "Differences found: about 300 (1 of 3 files built)",
+   "result": "Differences found: 188 to 487 per file (3 files)",
    "page": "backward-facing-step.html",
    "guide_only": true
   },
@@ -1342,7 +1342,7 @@
   "3.5": {
    "folder": "backward_facing_step",
    "script": "backward_facing_step.py",
-   "built": "1 of 3 files (the h/10 case, backward_facing_step_10)",
+   "built": "3 of 3 files",
    "gen": "fds",
    "what": "Air flows over a backward-facing step in a channel (Jovic and Driver experiment, Reynolds number 5100). The test measures how well FDS predicts the separated flow behind the step.",
    "given": [
@@ -1360,7 +1360,7 @@
    "causes": [
     [
      "Mesh and blocks",
-     "The NIST input splits the channel into blocks with a multiplier; ours is one block."
+     "The NIST inputs split the channel into blocks with a multiplier; ours use one block, at the three resolutions of the guide (h/5, h/10, h/20)."
     ],
     [
      "Inlet",
@@ -1375,7 +1375,7 @@
     "Synthetic Eddy Method inputs (N_EDDY, L_EDDY, VEL_RMS) were not authorable; now they are."
    ],
    "zip": "validation/files/backward_facing_step/backward_facing_step_guide_only.zip",
-   "zip_kb": 6
+   "zip_kb": 13
   },
   "3.6": {
    "folder": "beyler_hood",

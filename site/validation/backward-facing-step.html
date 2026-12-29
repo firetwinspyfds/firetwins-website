@@ -33,12 +33,12 @@
   <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
   <h1>Backward Facing Step <span class="small">(guide section 3.5)</span></h1>
   <p class="lead2">Air flows over a backward-facing step in a channel (Jovic and Driver experiment, Reynolds number 5100). The test measures how well FDS predicts the separated flow behind the step.</p>
-  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: about 300 (1 of 3 files built)</span></p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 188 to 487 per file (3 files)</span></p>
 </section>
 <section class="wrap section">
   <h2>Result</h2>
-  <p>We built 1 of 3 files (the h/10 case, backward_facing_step_10) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
-  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Mesh and blocks</td><td>The NIST input splits the channel into blocks with a multiplier; ours is one block.</td></tr><tr><td>Inlet</td><td>Sub-inlet heights, profile and turbulence settings differ.</td></tr><tr><td>Devices</td><td>Statistics devices and their placement differ.</td></tr></tbody></table></div>
+  <p>We built 3 of 3 files from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Mesh and blocks</td><td>The NIST inputs split the channel into blocks with a multiplier; ours use one block, at the three resolutions of the guide (h/5, h/10, h/20).</td></tr><tr><td>Inlet</td><td>Sub-inlet heights, profile and turbulence settings differ.</td></tr><tr><td>Devices</td><td>Statistics devices and their placement differ.</td></tr></tbody></table></div>
   <div class="cards two-cards">
     <article class="card"><h3>What the guide gives</h3><ul><li>Step height 0.0098 m, channel length and width in step heights</li><li>Inlet and channel heights (expansion ratio 1.2)</li><li>Synthetic Eddy Method inflow, 100 eddies, RMS velocity 0.5 and 1.0 m/s</li><li>Mirror top, periodic sides, open outlet; line devices at four stations</li></ul></article>
     <article class="card"><h3>What the guide leaves open</h3><ul><li>Heights of the three sub-inlets</li><li>The inlet velocity profile (7.2 or 7.72 m/s, ramp)</li><li>Maximum eddy length (guide 0.03 m, NIST input 0.003 m)</li><li>Wall surface, air viscosity, radiation switch, statistics devices</li></ul></article>
@@ -46,8 +46,8 @@
   <h2>What this found in FireTwins</h2>
   <ul><li>Synthetic Eddy Method inputs (N_EDDY, L_EDDY, VEL_RMS) were not authorable; now they are.</li></ul>
   <h2>Download</h2>
-  <p><a class="btn" href="../validation/files/backward_facing_step/FireTwins_User_Manual_backward_facing_step.docx">User manual: build this case step by step (Word, 406 KB)</a></p><p class="small">Screenshots are from the FireTwins window; the dialogs were filled by a script. The manual does not validate the case.</p>
-  <p><a class="btn" href="../validation/files/backward_facing_step/backward_facing_step_guide_only.zip">Generated inputs, build script and comparison report (zip, 6 KB)</a></p>
+  <p><a class="btn" href="../validation/files/backward_facing_step/FireTwins_User_Manual_backward_facing_step.docx">User manual: build this case step by step (Word, 404 KB)</a></p><p class="small">Screenshots are from the FireTwins window; the dialogs were filled by a script. The manual does not validate the case.</p>
+  <p><a class="btn" href="../validation/files/backward_facing_step/backward_facing_step_guide_only.zip">Generated inputs, build script and comparison report (zip, 13 KB)</a></p>
   <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
   <h2>Repeat it</h2>
   <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>
