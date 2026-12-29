@@ -1,6 +1,6 @@
 # Arup_Tunnel: FireTwins-generated vs firemodels/fds Validation input files
 
-## Arup_Tunnel.fds  -  0 real, 174 benign
+## Arup_Tunnel.fds  -  0 real, 125 benign
 
     benign  ours only         TIME                                       T_BEGIN=0
     benign  ours only         MISC                                       GVEC=0,0,-9.81
@@ -26,55 +26,6 @@
     benign  ours only         OBST BURNER XB 49,51,3.8,4.8,0,0.4         COLOR=GRAY
     benign  ours only         OBST BURNER XB 49,51,3.8,4.8,0,0.4         ID=POOL
     benign  ours only         DUMP                                       SMOKE3D=False
-    benign  ours only         PROP BIG TC                                C_FACTOR=0.7
-    benign  ours only         PROP BIG TC                                OFFSET=0.1
-    benign  ours only         PROP BIG TC                                RTI=50
-    benign  ours only         DEVC TF01                                  INITIAL_STATE=False
-    benign  ours only         DEVC TF01                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TF02                                  INITIAL_STATE=False
-    benign  ours only         DEVC TF02                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TF03                                  INITIAL_STATE=False
-    benign  ours only         DEVC TF03                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TF04                                  INITIAL_STATE=False
-    benign  ours only         DEVC TF04                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL01                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL01                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL02                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL02                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL03                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL03                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL04                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL04                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL05                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL05                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL06                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL06                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL07                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL07                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL08                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL08                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TL09                                  INITIAL_STATE=False
-    benign  ours only         DEVC TL09                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP01                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP01                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP10                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP10                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP02                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP02                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP09                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP09                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP05                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP05                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP04                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP04                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP06                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP06                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP08                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP08                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP07                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP07                                  TRIP_DIRECTION=1
-    benign  ours only         DEVC TP03                                  INITIAL_STATE=False
-    benign  ours only         DEVC TP03                                  TRIP_DIRECTION=1
     benign  ours only         MATL CONCRETE                              EMISSIVITY=0.9
     benign  ours only         SURF CONCRETE                              BACKING=VOID
     benign  ours only         SURF CONCRETE                              GEOMETRY=CARTESIAN
