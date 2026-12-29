@@ -223,7 +223,7 @@ add("simulation/index.html", "Consulting services",
 # ---- Validation hub: register of all 111 case sets, read from tools/cases.json (written by validation/tools/export_site_cases.py) ----
 CASES_DATA = json.loads((Path(__file__).resolve().parent / "cases.json").read_text(encoding="utf-8"))
 ALL_CASES = CASES_DATA["cases"]
-STAGE_NAMES = ["Not started", "Generated", "Compared", "Run", "Results compared"]
+STAGE_NAMES = ["Not started", "Generated", "Inputs compared", "Run", "Results compared"]
 n_total = len(ALL_CASES)
 n_gen = sum(c["stage"] >= 1 for c in ALL_CASES)
 n_cmp = sum(c["stage"] >= 2 for c in ALL_CASES)
@@ -283,9 +283,9 @@ add("validation/index.html", "Validation",
   <div class="stats">
     <div class="stat"><b>{n_total}</b>case sets in the guide</div>
     <div class="stat"><b>{n_gen}</b>generated in FireTwins</div>
-    <div class="stat"><b>{n_cmp}</b>compared with the NIST input</div>
+    <div class="stat"><b>{n_cmp}</b>inputs compared with the NIST input</div>
     <div class="stat"><b>{n_match}</b>with no real input difference</div>
-    <div class="stat"><b>{n_res}</b>simulated and compared with the experiment</div>
+    <div class="stat"><b>{n_res}</b>results compared with the experiment</div>
     <div class="stat"><b>{n_sparse}</b>cannot be built from the guide alone</div>
   </div>
   <p class="small">Of the {n_res} cases compared with an experiment, one (Aalto Woods) is partial: 14 of its 16 inputs. Status as of {STATUS_DATE}.</p>
@@ -293,14 +293,14 @@ add("validation/index.html", "Validation",
   <h2>How a case moves forward</h2>
   <ol class="ladder">
     <li><strong>Generated.</strong> We build the FDS input in FireTwins.</li>
-    <li><strong>Compared.</strong> The input is compared line by line with the official NIST input. Every real difference is counted.</li>
+    <li><strong>Inputs compared.</strong> The input file is compared line by line with the official NIST input. Every real difference is counted.</li>
     <li><strong>Run.</strong> FDS simulates the input.</li>
     <li><strong>Results compared.</strong> The simulated results are compared with the experiment and the outcome is published, favourable or not.</li>
   </ol>
   <p class="small"><strong>Guide too sparse</strong> marks a case whose guide section describes the experiment but gives no table, no figure and no dimensions to build an input from. We do not invent values for these. <a href="{{ROOT}}validation/sparse.html">See what each one lacks</a>.</p>
   <p><a href="{{ROOT}}validation/method.html">Read the method, including how we build a case from the guide alone</a></p>
 
-  <h2>Cases compared with the NIST input so far ({n_cmp_rows})</h2>
+  <h2>Cases with inputs compared with the NIST input so far ({n_cmp_rows})</h2>
   <p class="small">Each of these was built in FireTwins and compared line by line with NIST's input (cases 3.5 and later from the guide text and figures alone; the first four with the official input at hand). The numbers are real differences per file (benign ones, such as ordering or rounding, are not counted). A difference is not an error: the guide often leaves a value open. Every case page lists the causes one by one.</p>
   <div class="table-wrap"><table class="register">
     <thead><tr><th>Guide §</th><th>Case</th><th>Topic</th><th>Files</th><th>Result</th></tr></thead>
