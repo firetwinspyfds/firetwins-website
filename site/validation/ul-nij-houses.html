@@ -32,22 +32,22 @@
 <section class="wrap section page-head">
   <p class="eyebrow"><a href="../validation/index.html">Validation</a></p>
   <h1>UL/NIJ House Experiments <span class="small">(guide section 3.94)</span></h1>
-  <p class="lead2">A natural gas burner in an unfurnished one-story ranch house with doors and windows opened in sequence, measuring temperatures, pressures and velocities in the rooms.</p>
-  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 206 to 211 real per file (3 files)</span></p>
+  <p class="lead2">A natural gas burner in two unfurnished houses, a one-story ranch and a two-story colonial, with doors and windows opened in sequence, measuring temperatures, pressures and velocities in the rooms.</p>
+  <p><span class="chip st2">Compared</span> <span class="res warn">Differences found: 201 to 740 real per file (6 files)</span></p>
 </section>
 <section class="wrap section">
   <h2>Result</h2>
-  <p>We built 3 of 6 files (the one-story ranch house tests 1, 2 and 5; the two-story colonial tests not built) from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
-  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Footprint</td><td>NIST has a 14 m by 7.9 m house and walls of 2.5 cm gypsum board; ours follows the 11.92 m by 7.55 m of the drawing dimensions with 10 cm walls</td></tr><tr><td>Burner</td><td>NIST places the burner at x 8.7 to 9.3, y 1.6 to 2.2; ours is an assumed living room position</td></tr><tr><td>Mode</td><td>NIST runs SIMULATION_MODE SVLES with a multiplied mesh; ours is one fine mesh</td></tr><tr><td>Openings</td><td>NIST has door and window surfaces with a timer device for each; ours removes a cover obstruction by a timer device</td></tr></tbody></table></div>
+  <p>We built 6 of 6 files from the validation guide text and its figures alone, then compared each with the official NIST input. The inputs do <strong>not</strong> match. The table groups the differences by cause. Nothing has been simulated, so no result of FDS is shown and the case is not verified.</p>
+  <div class="table-wrap"><table><thead><tr><th>Cause</th><th>What differs</th></tr></thead><tbody><tr><td>Burner</td><td>Assumed position; NIST places it elsewhere.</td></tr><tr><td>Mesh and mode</td><td>NIST uses a multiplied mesh; ours is one fine mesh.</td></tr><tr><td>Geometry</td><td>Our coordinates and wall thickness come from the drawing; NIST&#x27;s footprint and walls differ.</td></tr><tr><td>Leakage</td><td>NIST models it with an HVAC leak; ours has none.</td></tr><tr><td>Openings and devices</td><td>NIST&#x27;s door, window and device definitions differ; ours removes a cover obstruction by a timer device.</td></tr></tbody></table></div>
   <div class="cards two-cards">
-    <article class="card"><h3>What the guide gives</h3><ul><li>250 kW burner, 0.6 m by 0.6 m, surface 0.6 m above the floor</li><li>Ceiling height 2.4 m and the exterior openings with their widths from the floor plan</li><li>Opening times of the front and back doors and windows A to G, and burner-off time, for tests 1, 2 and 5 (table)</li><li>Eight thermocouple tree positions (approximate)</li></ul></article>
-    <article class="card"><h3>What the guide leaves open</h3><ul><li>Burner position (the drawing shows only instrumentation)</li><li>Wall thickness and material, window sill and head heights, door height</li><li>Leakage area of 0.08 m2 at 10 Pa (no typed input)</li><li>Cell size, run time, burner fuel and radiative fraction</li></ul></article>
+    <article class="card"><h3>What the guide gives</h3><ul><li>Burner 0.6 m by 0.6 m, surface 0.6 m above the floor: 250 kW (ranch), 500 kW (colonial)</li><li>Ceiling heights: 2.4 m (ranch); 2.5 m and 2.8 m with a 5.6 m atrium (colonial)</li><li>Floor plans with the exterior openings and instrument positions</li><li>Door and window opening times and burner-off time for ranch tests 1, 2, 5 and colonial tests 1, 4, 6 (tables)</li></ul></article>
+    <article class="card"><h3>What the guide leaves open</h3><ul><li>Burner position (none is visible in either plan)</li><li>Wall, floor and stair construction; sill, head, door and railing heights</li><li>State of the interior doors (built open)</li><li>Leakage area, 0.08 and 0.18 m2 at 10 Pa (no typed input)</li><li>Cell size, run time, burner fuel and radiative fraction, instrument heights</li></ul></article>
   </div>
   <h2>What this found in FireTwins</h2>
-  <ul><li>No typed leakage-area input (LEAK area at a pressure difference)</li><li>The two-story colonial plan was not built (complex plan)</li></ul>
+  <ul><li>No typed leakage-area input (LEAK area at a pressure difference)</li></ul>
   <h2>Download</h2>
-  <p><a class="btn" href="../validation/files/ul_nij/FireTwins_User_Manual_ul_nij.docx">User manual: build this case step by step (Word, 459 KB)</a></p><p class="small">Screenshots are from the FireTwins window; the dialogs were filled by a script. The manual does not validate the case.</p>
-  <p><a class="btn" href="../validation/files/ul_nij/ul_nij_guide_only.zip">Generated inputs, build script and comparison report (zip, 11 KB)</a></p>
+  <p><a class="btn" href="../validation/files/ul_nij/FireTwins_User_Manual_ul_nij.docx">User manual: build this case step by step (Word, 460 KB)</a></p><p class="small">Screenshots are from the FireTwins window; the dialogs were filled by a script. The manual does not validate the case.</p>
+  <p><a class="btn" href="../validation/files/ul_nij/ul_nij_guide_only.zip">Generated inputs, build script and comparison report (zip, 43 KB)</a></p>
   <p class="small">The build script tags every value as given in the guide [G], derived [D] or assumed [A]. The comparison report lists every difference.</p>
   <h2>Repeat it</h2>
   <p>Download the official input from the Validation folder of the FDS repository (firemodels/fds) and compare it with ours. To go further, run both with FDS 6.10.1 and compare the output.</p>

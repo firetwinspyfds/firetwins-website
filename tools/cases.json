@@ -1125,7 +1125,7 @@
    "topic": "Compartments and enclosures",
    "ref_files": 6,
    "stage": 2,
-   "result": "Differences found: 206 to 211 real per file (3 files)",
+   "result": "Differences found: 201 to 740 real per file (6 files)",
    "page": "ul-nij-houses.html",
    "guide_only": true
   },
@@ -2804,45 +2804,49 @@
   "3.94": {
    "folder": "ul_nij",
    "script": "ul_nij.py",
-   "built": "3 of 6 files (the one-story ranch house tests 1, 2 and 5; the two-story colonial tests not built)",
+   "built": "6 of 6 files",
    "gen": "fds",
-   "what": "A natural gas burner in an unfurnished one-story ranch house with doors and windows opened in sequence, measuring temperatures, pressures and velocities in the rooms.",
+   "what": "A natural gas burner in two unfurnished houses, a one-story ranch and a two-story colonial, with doors and windows opened in sequence, measuring temperatures, pressures and velocities in the rooms.",
    "given": [
-    "250 kW burner, 0.6 m by 0.6 m, surface 0.6 m above the floor",
-    "Ceiling height 2.4 m and the exterior openings with their widths from the floor plan",
-    "Opening times of the front and back doors and windows A to G, and burner-off time, for tests 1, 2 and 5 (table)",
-    "Eight thermocouple tree positions (approximate)"
+    "Burner 0.6 m by 0.6 m, surface 0.6 m above the floor: 250 kW (ranch), 500 kW (colonial)",
+    "Ceiling heights: 2.4 m (ranch); 2.5 m and 2.8 m with a 5.6 m atrium (colonial)",
+    "Floor plans with the exterior openings and instrument positions",
+    "Door and window opening times and burner-off time for ranch tests 1, 2, 5 and colonial tests 1, 4, 6 (tables)"
    ],
    "open": [
-    "Burner position (the drawing shows only instrumentation)",
-    "Wall thickness and material, window sill and head heights, door height",
-    "Leakage area of 0.08 m2 at 10 Pa (no typed input)",
-    "Cell size, run time, burner fuel and radiative fraction"
+    "Burner position (none is visible in either plan)",
+    "Wall, floor and stair construction; sill, head, door and railing heights",
+    "State of the interior doors (built open)",
+    "Leakage area, 0.08 and 0.18 m2 at 10 Pa (no typed input)",
+    "Cell size, run time, burner fuel and radiative fraction, instrument heights"
    ],
    "causes": [
     [
-     "Footprint",
-     "NIST has a 14 m by 7.9 m house and walls of 2.5 cm gypsum board; ours follows the 11.92 m by 7.55 m of the drawing dimensions with 10 cm walls"
-    ],
-    [
      "Burner",
-     "NIST places the burner at x 8.7 to 9.3, y 1.6 to 2.2; ours is an assumed living room position"
+     "Assumed position; NIST places it elsewhere."
     ],
     [
-     "Mode",
-     "NIST runs SIMULATION_MODE SVLES with a multiplied mesh; ours is one fine mesh"
+     "Mesh and mode",
+     "NIST uses a multiplied mesh; ours is one fine mesh."
     ],
     [
-     "Openings",
-     "NIST has door and window surfaces with a timer device for each; ours removes a cover obstruction by a timer device"
+     "Geometry",
+     "Our coordinates and wall thickness come from the drawing; NIST's footprint and walls differ."
+    ],
+    [
+     "Leakage",
+     "NIST models it with an HVAC leak; ours has none."
+    ],
+    [
+     "Openings and devices",
+     "NIST's door, window and device definitions differ; ours removes a cover obstruction by a timer device."
     ]
    ],
    "gaps": [
-    "No typed leakage-area input (LEAK area at a pressure difference)",
-    "The two-story colonial plan was not built (complex plan)"
+    "No typed leakage-area input (LEAK area at a pressure difference)"
    ],
    "zip": "validation/files/ul_nij/ul_nij_guide_only.zip",
-   "zip_kb": 11
+   "zip_kb": 43
   },
   "3.92": {
    "folder": "ul_nist_vents",
