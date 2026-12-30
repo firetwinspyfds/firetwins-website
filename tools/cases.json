@@ -469,14 +469,7 @@
    "stage": 2,
    "result": "Differences found: about 125 per file (6 files)",
    "page": "kashiwagi-gasification.html",
-   "guide_only": true,
-   "sim": {
-    "status": "FAILED",
-    "file": "pine_10p5O2_25",
-    "wall_min": 0,
-    "sim_time": "",
-    "note": "ERROR(328): SURF COFLOW SPEC OXYGEN not found. (CHID: pine_10p5O2_25) | ERROR: FDS was improperly set-up - FDS stopped (CHID: pine_10p5O2_25)"
-   }
+   "guide_only": true
   },
   {
    "sec": "3.41",
@@ -786,14 +779,7 @@
    "stage": 2,
    "result": "Differences found: 335 real per file (22 files)",
    "page": "nist-soot-deposition-gauge.html",
-   "guide_only": true,
-   "sim": {
-    "status": "TIMEOUT",
-    "file": "NIST_SDG-10p0-100-p39a",
-    "wall_min": 30,
-    "sim_time": "10.99255",
-    "note": "steps 3600"
-   }
+   "guide_only": true
   },
   {
    "sec": "3.67",
@@ -987,8 +973,8 @@
    "name": "Sippola Aerosol Deposition Experiments",
    "topic": "Airflow, ventilation and dispersion",
    "ref_files": 31,
-   "stage": 2,
-   "result": "Differences found: 119 to 120 real per file (31 files)",
+   "stage": 4,
+   "result": "Differences found: 119 to 120 real per file (31 files); results: does not agree, rough ducts about 100 times low on wall and ceiling",
    "page": "sippola-aerosol-deposition.html",
    "guide_only": true,
    "sim": {
@@ -2091,7 +2077,8 @@
     ]
    ],
    "gaps": [
-    "Per-reaction products of a material (species and material yields for each reaction) and the oxygen order of each reaction have no typed fields; they were written as extra keywords. A material with a conductivity ramp also gets CONDUCTIVITY written unless it equals the model default, but FDS says none should be given. Both are open fixes."
+    "Per-reaction products of a material (species and material yields for each reaction) and the oxygen order of each reaction have no typed fields; they were written as extra keywords. A material with a conductivity ramp also gets CONDUCTIVITY written unless it equals the model default, but FDS says none should be given. Both are open fixes.",
+    "Corrected on 30 December 2026: the files first published for this case did not start in FDS 6.10.1 because the indices of the material reactions were written in the wrong order. The downloads now set up correctly. The Materials dialog cannot yet save this two-reaction material; the user manual says what to correct."
    ],
    "zip": "validation/files/kashiwagi/kashiwagi_guide_only.zip",
    "zip_kb": 15
@@ -2183,7 +2170,8 @@
     ]
    ],
    "gaps": [
-    "The mass transfer coefficient of a liquid material has no typed field; it was written as an extra keyword. The solid-phase thermocouple depth now uses the typed DEVC depth field added in the batch."
+    "The mass transfer coefficient of a liquid surface has no typed field; it is written as an extra keyword. The solid-phase thermocouple depth uses the typed DEVC depth field.",
+    "Corrected on 30 December 2026: the files first published for this case did not start in FDS 6.10.1 because the mass transfer coefficient was written on the material instead of the surface. The downloads now set up correctly."
    ],
    "zip": "validation/files/lemta_ugent/lemta_ugent_guide_only.zip",
    "zip_kb": 12
@@ -2550,8 +2538,9 @@
     ]
    ],
    "gaps": [
-    "Species aerosol and deposition options (AEROSOL, THERMOPHORETIC_DEPOSITION, MEAN_DIAMETER and more) are written only as extra keywords: not typed in the Species model",
-    "Table row to file name mapping is mine"
+    "Species aerosol options (AEROSOL, MEAN_DIAMETER) and the deposition switches are written only as extra keywords, not typed",
+    "Table row to file name mapping is mine",
+    "Corrected on 30 December 2026: the files first published for this case did not start in FDS 6.10.1 because the deposition settings were written on the wrong input line. The downloads now set up correctly."
    ],
    "zip": "validation/files/nist_sdg/nist_sdg_guide_only.zip",
    "zip_kb": 28
@@ -2775,9 +2764,59 @@
     ]
    ],
    "gaps": [
-    "Species aerosol and deposition options are extra keywords, not typed",
-    "No typed periodic-flow vent"
+    "Species aerosol options are extra keywords, not typed",
+    "No typed periodic-flow vent",
+    "Corrected on 30 December 2026: the files first published for this case did not start in FDS 6.10.1 because the deposition settings were written on the wrong input line. The downloads now set up correctly."
    ],
+   "measured": {
+    "verdict": "Our results do not agree with the measurements. The floor is closest. In the rough ducts the wall and ceiling deposition velocities are typically about 100 times too low. A likely reason, which we have not tested, is that our input is a 2 m duct with a simple inlet, while the NIST input models a 14 m periodic duct with forced flow. Our velocity is derived from the slope of the deposited mass and the inlet concentration.",
+    "img": "sippola-results.png",
+    "alt": "Deposition velocity on ceiling, wall and floor, our run against experiment, 31 tests, logarithmic axes.",
+    "head": [
+     "Duct",
+     "Surface",
+     "Median ratio, our run / experiment",
+     "Within a factor of 3"
+    ],
+    "rows": [
+     [
+      "Smooth, tests 1-16",
+      "Ceiling",
+      "2.6",
+      "6 of 16"
+     ],
+     [
+      "Smooth, tests 1-16",
+      "Wall",
+      "0.4",
+      "10 of 16"
+     ],
+     [
+      "Smooth, tests 1-16",
+      "Floor",
+      "0.77",
+      "15 of 16"
+     ],
+     [
+      "Rough, tests 17-31",
+      "Ceiling",
+      "0.0085",
+      "1 of 15"
+     ],
+     [
+      "Rough, tests 17-31",
+      "Wall",
+      "0.0081",
+      "1 of 15"
+     ],
+     [
+      "Rough, tests 17-31",
+      "Floor",
+      "0.21",
+      "6 of 15"
+     ]
+    ]
+   },
    "zip": "validation/files/sippola/sippola_guide_only.zip",
    "zip_kb": 29
   },
